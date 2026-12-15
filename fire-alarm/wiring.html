@@ -294,6 +294,7 @@ svg.board.real .part.selp .selbox{stroke:var(--sel)}
 .qwerty .kp{grid-column:span 2;min-height:24px;font-size:.62rem;padding:0}
 .qwerty .kp.w3{grid-column:span 3}.qwerty .kp.w20{grid-column:span 20}.qwerty .kp.w4{grid-column:span 4}.qwerty .kp.w6{grid-column:span 6}
 .qwerty .gap{grid-column:span 1}
+.part .gas{fill:rgba(235,240,245,.85);opacity:0}.part.on .gas{opacity:1;animation:gasup 1.2s ease-out infinite}@keyframes gasup{0%{transform:translateY(6px) scale(.6);opacity:.9}100%{transform:translateY(-22px) scale(1.6);opacity:0}}.part.fired .rbody{filter:saturate(.35) brightness(.85)}
 .pnl.kdm .skcol{display:none}.pnl.kdm .face{grid-template-columns:minmax(0,1fr)}.pnl.kdm .lcd{font-size:15px;line-height:1.3;padding:8px 10px;height:auto!important;min-height:0!important;align-self:start}.pnl.kdm .face{align-items:start}
 .big-dlg{width:min(1180px,100%)}
 #bigHost .pnl{display:grid;grid-template-columns:230px minmax(0,1fr);grid-template-areas:"band band" "leds face" "piezo face" "ctrl ctrl" "kb kb";gap:12px;padding:16px}
@@ -546,7 +547,8 @@ svg.board .term.snap .hit{fill:rgba(63,209,111,.28)}
       <button type="button" data-do="pImport">เปิดไฟล์จากเครื่อง…</button>
       <hr><button type="button" data-do="appInst">ใช้เป็นแอปบนมือถือ / ใช้ออฟไลน์…</button>
       <hr><button type="button" data-do="exBasic">เปิดตัวอย่าง: ระบบพื้นฐาน</button>
-      <button type="button" data-do="exFull">เปิดตัวอย่าง: ระบบเต็ม</button></div></div>
+      <button type="button" data-do="exFull">เปิดตัวอย่าง: ระบบเต็ม</button>
+      <button type="button" data-do="exFm200">เปิดตัวอย่าง: ระบบดับเพลิง FM-200</button></div></div>
     <div class="menu"><button type="button" aria-haspopup="true">แก้ไข</button><div class="drop" role="menu">
       <button type="button" data-do="undo">ย้อนกลับ <kbd>Ctrl+Z</kbd></button>
       <button type="button" data-do="redo">ทำซ้ำ <kbd>Ctrl+Y</kbd></button>
@@ -736,6 +738,7 @@ svg.board .term.snap .hit{fill:rgba(63,209,111,.28)}
     <li><b>วางอุปกรณ์</b>: คลิกชื่อในคลังอุปกรณ์ หรือลากลงบนแผ่นงาน แล้วลากตัวอุปกรณ์เพื่อจัดตำแหน่ง (บนมือถือ แตะเลือกก่อนแล้วจึงลาก)</li>
     <li><b>ต่อสาย</b>: คลิกปลายขา (วงกลมเล็ก) ตัวแรก แล้วคลิกปลายขาปลายทาง สีสายเลือกได้ที่แถบเครื่องมือ (A = อัตโนมัติ: + แดง, − ดำ)</li>
     <li><b>ตู้รุ่นอื่น NFS2-640 / NFS-320</b> (คู่มือติดตั้ง 52741 / 52745, คู่มือใช้งาน 52743): เลือกรุ่นที่ ตู้ · การ์ด › รุ่นตู้ หรือตอนสร้างแผ่นงานใหม่ · บอร์ดหลักมีแหล่งจ่าย CPS-24 ในตัว ต่อ AC เข้า TB1 และแบตเตอรี่เข้า TB3 ได้เลย · NAC 4 วงจรบนบอร์ด (TB6–TB9) ใช้ EOL 2.2kΩ ทุกวงจร รวมวงจรที่ไม่ใช้ · NFS2-640 ติด LEM-320 ได้อีก 1 loop · หน้าตู้ KDM-R2 จอ 2 บรรทัด: ENTER › 1=PROGRAMMING (รหัส 00000 = โปรแกรม: 0=CLR, 1=AUTO, 8=CHECK, 9=STATUS · รหัส 11111 = Status Change: 1=DISABL, 3=CLR VER, 4=CLR HIST) · 2=READ STATUS (0 = อ่านจุด พิมพ์ *1D001, #1M001, &01, Z01 แล้ว ENTER · 2 = ประวัติ · 4 = ประวัติ Alarm · A = จำนวนจุด) · ปุ่ม BATTERY (/) ดูแรงดันแบต · คู่มือโปรแกรม 52742 ยังไม่มี เมนูโปรแกรมย่อยอื่นจึงใช้หน้าต่าง "แก้โปรแกรม" แทน</li>
+    <li><b>ระบบดับเพลิง FM-200 (Releasing)</b> (Programming Manual ภาคผนวก B, SLC Wiring Manual 7.2.1/7.5): เมนู ไฟล์ › เปิดตัวอย่าง: ระบบดับเพลิง FM-200 · หัวตรวจจับแมป Releasing zone ZR0–ZR9 (Zone map พิมพ์ R1) · ตั้ง Delay 0–60 วินาที, Abort ULI/IRI/NYC/AHJ, Cross zone NO/YES/ZONE/HEAT, Soak time ในช่องคุณสมบัติของอุปกรณ์ · FCM-1-REL ต่อ Solenoid 24V ได้ 1 ตัว ห้ามใส่ EOL · Type: REL CKT ULC / RELEASE CKT (Solenoid), INST RELEASE (เสียงเตือนก่อนปล่อย), REL AUDIBLE (ไฟ/เสียงหลังปล่อย), REL END BELL (หมด Soak), ABORT SWITCH, MAN. RELEASE (ปล่อยทันที), MAN REL DELAY (หน่วง 10 วินาที) · <b>คำเตือนตามคู่มือ</b>: เวลาทดสอบตู้จริง ห้ามใช้ Disable แทนการถอดสาย Solenoid ออก ต้องปลดสายจริง (หรือใช้ MRD-1) ก่อนทดสอบทุกครั้ง</li>
     <li><b>การ์ดในตู้</b>: เพิ่ม/ลด loop (LCM-320 / LEM-320) ด้วยปุ่ม + / − และติดชุดเสียง DVC ได้ที่ "ตู้ NFS2-3030 · การ์ด"</li>
     <li><b>Properties</b>: ตั้ง Loop และ Address ของอุปกรณ์ที่เลือก</li>
     <li><b>ERC</b>: ตรวจวงจรทุกครั้งที่แก้ไข ข้อความแสดงสิ่งที่ตู้จริงจะเห็น สายที่กะพริบคือจุดที่ตู้ตรวจสายขาดไม่ได้</li>
@@ -792,6 +795,9 @@ const TYPES = {
   cm:    {cat:'mod', name:'Control module (FCM-1)', short:'FCM-1', w:150, h:140, addrType:'M', role:'slc',
           terms:[['s+','SLC+',0,50,'l','+'],['s-','SLC−',0,75,'l','-'],['v+','24V+',0,105,'l','+'],['v-','24V−',0,128,'l','-'],['o+','OUT+',150,50,'r','+'],['o-','OUT−',150,75,'r','-']],
           desc:'สั่งงานวงจร NAC เฉพาะจุด ต้องรับไฟ 24V จาก AUX ของ AMPS-24 ขา OUT ต่อฮอร์น/สโตรบ/กระดิ่งตามขั้ว + EOL 47kΩ ½W ห้าม T-tap · จ่ายได้ 2 A (โหลดอิเล็กทรอนิกส์) หรือ 1 A (กระดิ่ง/ฮอร์นแบบกลไก) · ตู้ NFS2-3030 ไม่มี NAC บน CPU จึงต้องใช้ FCM-1 หรือ FCPS-24S (SLC Wiring Manual 7.3)'},
+  crel:  {cat:'mod', name:'Releasing module (FCM-1-REL)', short:'FCM-1-REL', w:150, h:140, addrType:'M', role:'slc',
+          terms:[['s+','SLC+',0,50,'l','+'],['s-','SLC−',0,75,'l','-'],['v+','24V+',0,105,'l','+'],['v-','24V−',0,128,'l','-'],['o+','SOL+',150,50,'r','+'],['o-','SOL−',150,75,'r','-']],
+          desc:'โมดูลสั่งปล่อยสารดับเพลิง (Releasing) ต่อ Solenoid 24V ได้ 1 ตัว ไม่ต้องใส่ EOL ตู้ตรวจสายผ่านขดลวด Solenoid · รับไฟ 24V Non-resettable จากตู้ · ใช้ได้เฉพาะ Loop แบบ FlashScan · ตั้ง Type REL CKT ULC หรือ RELEASE CKT และแมป Releasing zone (ZR) · SLC Wiring Manual 7.2.1, 7.5'},
   fzm:   {cat:'mod', name:'Zone module (FZM-1)', short:'FZM-1', w:150, h:140, addrType:'M', role:'slc',
           terms:[['s+','SLC+',0,50,'l','+'],['s-','SLC−',0,75,'l','-'],['v+','24V+',0,105,'l','+'],['v-','24V−',0,128,'l','-'],['z+','ZONE+',150,50,'r','+'],['z-','ZONE−',150,75,'r','-']],
           desc:'โมดูลโซน Conventional: แปลงหัวควันแบบ 2 สาย (ไม่มี Address) ให้เป็น 1 จุดบน SLC ต้องรับไฟ 24V จาก AUX ขา ZONE ต่อหัว Conventional ขนานกันตามขั้ว + EOL 3.9kΩ ที่หัวตัวสุดท้าย (ตรวจค่า ELR กับคู่มือ) ทั้งโซนมี Address เดียว คือ Address ของโมดูล'},
@@ -808,6 +814,9 @@ const TYPES = {
   flow:  {cat:'field', name:'Flow switch', short:'WATERFLOW', w:130, h:80, terms:TC, role:'contact', ev:'FIRE', desc:'สวิตช์ตรวจน้ำไหลในท่อสปริงเกลอร์ หน้าสัมผัส NO ต่อเข้า Monitor module แจ้งเป็น Fire alarm'},
   tamper:{cat:'field', name:'Tamper switch', short:'VALVE TAMPER', w:130, h:80, terms:TC, role:'contact', ev:'SUPV', desc:'สวิตช์ตรวจวาล์วถูกปิด ต่อเข้า Monitor module แจ้งเป็น Supervisory ไม่สั่งกริ่ง'},
   hs:    {cat:'field', name:'Horn/Strobe', short:'HORN/STROBE', w:130, h:80, terms:T2, role:'nac', desc:'ฮอร์นพร้อมไฟกะพริบ มีขั้ว + / − ต่อบน Control module (FCM-1) หรือ Remote power supply (FCPS-24S)'},
+  abort: {cat:'field', name:'สวิตช์ Abort (FM-200)', short:'ABORT', w:130, h:80, terms:TC, role:'contact', ev:'ABORT', desc:'สวิตช์หน่วงการปล่อยสาร กดค้างไว้ระหว่างนับถอยหลังเพื่อไม่ให้ปล่อยสาร ต่อเข้า FMM-1 (Type ABORT SWITCH) + EOL 47kΩ แล้วแมป Releasing zone เดียวกับหัวตรวจจับ · ในจำลอง: แตะ 1 ครั้ง = กดค้าง แตะอีกครั้ง = ปล่อยมือ'},
+  mrel:  {cat:'field', name:'สวิตช์ปล่อยสารด้วยมือ (Manual release)', short:'MANUAL RELEASE', w:130, h:80, terms:TC, role:'contact', ev:'FIRE', desc:'คันโยกปล่อยสาร FM-200 ด้วยมือ ต่อเข้า FMM-1 (Type MAN. RELEASE = ปล่อยทันที หรือ MAN REL DELAY = หน่วง 10 วินาที) + EOL 47kΩ · Abort ใช้ไม่ได้กับการปล่อยด้วยมือ'},
+  fm200: {cat:'field', name:'ถัง FM-200 + Solenoid 24V', short:'FM-200 CYLINDER', w:130, h:180, terms:[['+','+',0,42,'l','+'],['-','−',0,64,'l','-']], role:'sol', desc:'ถังสารดับเพลิง FM-200 (HFC-227ea, NFPA 2001) พร้อม Solenoid actuator 24VDC ต่อกับขา SOL+/SOL− ของ FCM-1-REL ได้ 1 ตัวต่อโมดูล ไม่ใส่ EOL · ปล่อยสารแล้วถังจะว่าง ต้องเติมใหม่ (ในจำลอง: หยุดจำลองเพื่อเติม)'},
   strobe:{cat:'field', name:'Strobe', short:'STROBE', w:130, h:80, terms:T2, role:'nac', desc:'ไฟกะพริบอย่างเดียว ใช้เตือนผู้บกพร่องทางการได้ยิน ต่อบนวงจร NAC'},
   bell:  {cat:'field', name:'กระดิ่ง (Bell)', short:'BELL 24V', w:130, h:80, terms:T2, role:'nac', desc:'กระดิ่ง 24VDC มีไดโอดกันกลับ ต่อบนวงจร NAC'},
   spk:   {cat:'field', name:'ลำโพง 25V', short:'SPEAKER', w:130, h:80, terms:T2, role:'spk', desc:'ลำโพงประกาศที่มีหม้อแปลง 25V ต่อเฉพาะวงจรลำโพงของชุด DVC-EM / DAA2'},
@@ -969,7 +978,7 @@ const fmtR = v => v >= 1000 ? v / 1000 + 'kΩ' : v + 'Ω';
 function sinkTerms(p) { const r = T(p).role; return p.t === 'psu' ? ['in+', 'in-'] : r === 'contact' ? ['c1', 'c2'] : ['+', '-']; }
 const accepts = (o, r) => [].concat(o.accept).includes(r);
 const sinkRole = p => p.t === 'psu' ? 'nac' : T(p).role;
-const ROLE_TH = {nac:'อุปกรณ์ NAC (ฮอร์น/สโตรบ/กระดิ่ง)', spk:'ลำโพง', contact:'หน้าสัมผัส (แมนนวล/Flow/Tamper)', zone:'หัวควัน Conventional'};
+const ROLE_TH = {sol:'Solenoid ถังดับเพลิง', nac:'อุปกรณ์ NAC (ฮอร์น/สโตรบ/กระดิ่ง)', spk:'ลำโพง', contact:'หน้าสัมผัส (แมนนวล/Flow/Tamper)', zone:'หัวควัน Conventional'};
 
 function loopsList() {   // loop numbers come from SW1 on each LCM-320; the LEM-320 behind it is the next number
   const L = [], n = facpLayout().nLCM;
@@ -988,6 +997,7 @@ function outPorts() {
   for (const p of parts) {
     if (p.t === 'mm') O.push({id:p.id, title:`${nameOf(p)} ${addrStr(p)} · IDC`, label:addrStr(p), sp:p.id + '.i+', sn:p.id + '.i-', eol:47000, accept:'contact', owner:p});
     if (p.t === 'fzm') O.push({id:p.id, title:`${nameOf(p)} ${addrStr(p)} · ZONE`, label:addrStr(p), sp:p.id + '.z+', sn:p.id + '.z-', eol:3900, accept:['zone', 'contact'], owner:p});
+    if (p.t === 'crel') O.push({id:p.id, title:`${nameOf(p)} ${addrStr(p)} · SOLENOID`, label:addrStr(p), sp:p.id + '.o+', sn:p.id + '.o-', eol:0, accept:'sol', owner:p, rel:true});
     if (p.t === 'cm') O.push({id:p.id, title:`${nameOf(p)} ${addrStr(p)} · OUT`, label:addrStr(p), sp:p.id + '.o+', sn:p.id + '.o-', eol:47000, accept:'nac', owner:p});
     if (p.t === 'psu') {
       O.push({id:p.id + '.1', title:`${nameOf(p)} · OUT1`, label:'PSU OUT1', sp:p.id + '.o1+', sn:p.id + '.o1-', eol:47000, accept:'nac', psu:p, optional:true});
@@ -1011,7 +1021,7 @@ function analyzeOut(o, f) {
     return out;
   }
   const eols = parts.filter(p => T(p) && T(p).role === 'eol' && across(f, p.id + '.a', p.id + '.b', o.sp, o.sn));
-  const sinks = parts.filter(p => p.t === 'psu' || (T(p) && ['nac', 'spk', 'contact', 'zone'].includes(T(p).role)));
+  const sinks = parts.filter(p => p.t === 'psu' || (T(p) && ['nac', 'spk', 'contact', 'zone', 'sol'].includes(T(p).role)));
   for (const d of sinks) {
     const [tp, tn] = sinkTerms(d);
     const kp = d.id + '.' + tp, kn = d.id + '.' + tn;
@@ -1024,7 +1034,14 @@ function analyzeOut(o, f) {
       out.devOK.push(d);
     } else if ([S, N].includes(f(kp)) || [S, N].includes(f(kn))) { out.items.push(['err', `${nameOf(d)} ต่อไม่ครบ 2 ขั้ว`]); out.state = 'err'; }
   }
-  if (!eols.length) { out.items.push(['err', `ไม่พบ EOL คร่อมปลายวงจร ตู้แจ้ง OPEN (ต้องใช้ ${fmtR(o.eol)})`]); out.panel.push(['TROUBLE', o.label + ' OPEN CIRCUIT']); out.state = 'err'; }
+  if (o.rel) {   // FCM-1-REL: the solenoid coil is the supervision path, one solenoid, no EOL
+    const sol = out.devOK.filter(d => T(d).role === 'sol');
+    if (eols.length) { out.items.push(['err', 'FCM-1-REL ห้ามใส่ EOL คร่อมวงจร Solenoid (ตู้ตรวจสายผ่านขดลวด Solenoid)']); out.panel.push(['TROUBLE', o.label + ' SHORT CIRCUIT']); out.state = 'err'; }
+    else if (!sol.length) { out.items.push(['err', 'ไม่มี Solenoid บนวงจร ตู้แจ้ง OPEN']); out.panel.push(['TROUBLE', o.label + ' OPEN CIRCUIT']); out.state = 'err'; }
+    else if (sol.length > 1) { out.items.push(['err', 'FCM-1-REL ต่อ Solenoid 24V ได้ 1 ตัวเท่านั้น (SLC Wiring Manual 7.5)']); out.state = 'err'; }
+    else out.items.push(['ok', 'Solenoid 1 ตัว ตู้ตรวจสายขาด/ลัดผ่านขดลวด']);
+  }
+  else if (!eols.length) { out.items.push(['err', `ไม่พบ EOL คร่อมปลายวงจร ตู้แจ้ง OPEN (ต้องใช้ ${fmtR(o.eol)})`]); out.panel.push(['TROUBLE', o.label + ' OPEN CIRCUIT']); out.state = 'err'; }
   else if (eols.length > 1) { out.items.push(['err', 'มี EOL มากกว่า 1 ตัวต่อขนานกัน ค่าความต้านทานผิด']); out.panel.push(['TROUBLE', o.label + ' OPEN CIRCUIT']); out.state = 'err'; }
   else if (T(eols[0]).val !== o.eol) { out.items.push(['err', `ใช้ EOL ผิดค่า (${fmtR(T(eols[0]).val)}) วงจรนี้ต้องใช้ ${fmtR(o.eol)}`]); out.panel.push(['TROUBLE', o.label + ' OPEN CIRCUIT']); out.state = 'err'; }
   else out.items.push(['ok', `EOL ${fmtR(o.eol)} คร่อมปลายวงจร`]);
@@ -1291,7 +1308,7 @@ function analyze() {
     let st = r.state;
     if (o.owner) {
       const resp = R.resp[o.owner.id];
-      if (o.owner.t === 'cm' || o.owner.t === 'fzm') {
+      if (o.owner.t === 'cm' || o.owner.t === 'fzm' || o.owner.t === 'crel') {
         R.power[o.owner.id] = powered(o.owner);
         if (R.power[o.owner.id]) r.items.unshift(['ok', 'มีไฟ 24VDC จาก AUX ของ AMPS-24']);
         else { r.items.unshift(['err', powerRev(o.owner) ? 'ไฟ 24V เข้าโมดูลกลับขั้ว' : 'ไม่มีไฟ 24VDC เข้าโมดูล สั่งแล้วอุปกรณ์จะไม่ทำงาน']); if (resp) R.panel.push(['TROUBLE', `${addrStr(o.owner)} MOD EXT PWR LOSS`]); st = 'err'; }
@@ -1399,7 +1416,7 @@ function simulate(R) {
   const works = r => r && !r.shorted && r.state !== 'skip';
   const active = new Set();
   if (nacOn) ['P.sp', 'P.n1', 'P.n2', 'P.n3', 'P.n4'].forEach(id => { if (works(R.outs[id])) active.add(id); });
-  parts.filter(p => p.t === 'cm').forEach(p => { if (O.on.has(p.id) && works(R.outs[p.id]) && R.power[p.id]) active.add(p.id); });
+  parts.filter(p => p.t === 'cm' || p.t === 'crel').forEach(p => { if (O.on.has(p.id) && works(R.outs[p.id]) && R.power[p.id]) active.add(p.id); });
   for (let k = 0; k < 3; k++) for (const p of parts.filter(q => q.t === 'psu')) {
     if ([...active].some(id => R.outs[id].devOK.includes(p))) { S.psuOn.add(p.id); ['.1', '.2'].forEach(s => { if (works(R.outs[p.id + s])) active.add(p.id + s); }); }
   }
@@ -1419,8 +1436,8 @@ let gParts, gWires, gRubber, gTerms, gGrid;
 let showGrid = true, liveRoots = new Set(), hotRoots = new Set(), netNow = null;
 const isHeat = p => p.t === 'heat' || p.t === 'convh';
 const ACTLBL = {apull:'PULLED', pull:'PULLED', flow:'FLOW', tamper:'CLOSED'};
-const PREFIX = {apull:'AMCP', beam:'BD', refl:'RF', convh:'CHD', conv:'CD', fzm:'ZM', eol39:'R', smoke:'SD', heat:'HD', multi:'MD', duct:'DD', mm:'MM', cm:'CM', rm:'RM', iso:'ISO', pull:'MCP', flow:'FS', tamper:'TS', hs:'HS', strobe:'ST', bell:'BL', spk:'LS', ahu:'AHU', elev:'EL', ann:'ANN', psu:'PS', bat:'BT', eol47:'R', eol22:'R'};
-const VAL = {refl:'5–70 m', convh:'NON-ADDR 57°C', conv:'NON-ADDR', eol39:'3.9kΩ', smoke:'PHOTO', heat:'57°C ROR', multi:'PHOTO+HEAT', duct:'DUCT SMOKE', iso:'FAULT ISO', pull:'NO CONTACT', flow:'NO CONTACT', tamper:'NO CONTACT', hs:'24VDC', strobe:'24VDC 15cd', bell:'24VDC', spk:'25V 1W', ahu:'CTRL 24VAC', elev:'DRY INPUT', ann:'RS-485', psu:'24VDC 6A', bat:'12V 7Ah', eol47:'47kΩ', eol22:'2.2kΩ'};
+const PREFIX = {crel:'REL', abort:'AB', mrel:'MR', fm200:'CYL', apull:'AMCP', beam:'BD', refl:'RF', convh:'CHD', conv:'CD', fzm:'ZM', eol39:'R', smoke:'SD', heat:'HD', multi:'MD', duct:'DD', mm:'MM', cm:'CM', rm:'RM', iso:'ISO', pull:'MCP', flow:'FS', tamper:'TS', hs:'HS', strobe:'ST', bell:'BL', spk:'LS', ahu:'AHU', elev:'EL', ann:'ANN', psu:'PS', bat:'BT', eol47:'R', eol22:'R'};
+const VAL = {crel:'RELEASE 1A', abort:'NO CONTACT', mrel:'NO CONTACT', fm200:'SOLENOID 24VDC', refl:'5–70 m', convh:'NON-ADDR 57°C', conv:'NON-ADDR', eol39:'3.9kΩ', smoke:'PHOTO', heat:'57°C ROR', multi:'PHOTO+HEAT', duct:'DUCT SMOKE', iso:'FAULT ISO', pull:'NO CONTACT', flow:'NO CONTACT', tamper:'NO CONTACT', hs:'24VDC', strobe:'24VDC 15cd', bell:'24VDC', spk:'25V 1W', ahu:'CTRL 24VAC', elev:'DRY INPUT', ann:'RS-485', psu:'24VDC 6A', bat:'12V 7Ah', eol47:'47kΩ', eol22:'2.2kΩ'};
 function refdes(p) {
   if (p.t === 'facp') return 'U1';
   const pre = PREFIX[p.t];
@@ -1611,7 +1628,7 @@ function drawReal(p, ty, g) {
       [[-12, 0], [0, -0.5], [12, -1]].forEach(([dx, d]) => el('circle', {class:'smoke', cx:65 + dx, cy:18, r:6, style:`animation-delay:${d}s`}, g));
       break;
     }
-    case 'mm': case 'cm': case 'rm': case 'fzm': case 'iso': {
+    case 'mm': case 'cm': case 'crel': case 'rm': case 'fzm': case 'iso': {
       rr(g, 6, 2, w - 12, h - 4, 7, 'url(#gFace)', '#b9bec4', {class:'rbody'});
       el('circle', {cx:cx, cy:9, r:2.2, fill:'#c3c8ce'}, g); el('circle', {cx:cx, cy:h - 9, r:2.2, fill:'#c3c8ce'}, g);
       rt(g, cx, 22, ty.short, 9, '#3a4048', {'text-anchor':'middle', 'font-weight':600});
@@ -1658,6 +1675,23 @@ function drawReal(p, ty, g) {
       el('circle', {cx:74, cy:26, r:16, fill:'none', stroke:'#b3261e', 'stroke-width':4, class:'rbody'}, g);
       for (let i = 0; i < 4; i++) el('line', {x1:74, y1:26, x2:74, y2:11, stroke:'#b3261e', 'stroke-width':2.4, transform:`rotate(${i * 90 + 45} 74 26)`}, g);
       rr(g, 98, 30, 26, 22, 3, 'url(#gGrey)', '#5a6068'); rt(g, 111, 44, 'TS', 7, '#fff', {'text-anchor':'middle'});
+      break;
+    }
+    case 'abort': case 'mrel': {
+      const ab = p.t === 'abort';
+      rr(g, 6, 3, 118, 74, 6, ab ? '#f4c430' : '#2b62b8', ab ? '#8a6d10' : '#173a73', {class:'rbody'});
+      rt(g, 65, 16, ab ? 'ABORT' : 'AGENT RELEASE', 8.5, ab ? '#222' : '#fff', {'text-anchor':'middle', 'font-weight':700});
+      if (ab) { el('circle', {class:'handle', cx:65, cy:44, r:18, fill:'#2b2f34', stroke:'#000'}, g); rt(g, 65, 47, 'PUSH', 7, '#f4c430', {'text-anchor':'middle', 'font-weight':700}); rt(g, 65, 72, 'HOLD TO ABORT', 6, '#333', {'text-anchor':'middle'}); }
+      else { rr(g, 40, 24, 50, 34, 4, '#173a73', '#0d2447'); rr(g, 44, 28, 42, 16, 3, '#f5f5f5', '#9a9a9a', {class:'handle'}); rt(g, 65, 40, 'PULL', 8, '#173a73', {'text-anchor':'middle', 'font-weight':700, class:'rtxt handle'}); rt(g, 65, 72, 'FM-200', 6.5, '#dbe6ff', {'text-anchor':'middle'}); }
+      break;
+    }
+    case 'fm200': {
+      rr(g, 30, 34, 70, 140, 30, 'url(#gRed)', '#7a0f14', {class:'rbody'});
+      rr(g, 52, 16, 26, 20, 3, '#9aa1a9', '#4f555c'); rr(g, 46, 4, 38, 14, 3, '#2b2f34', '#000'); rt(g, 65, 14, 'SOLENOID', 5.5, '#fff', {'text-anchor':'middle'});
+      rr(g, 40, 80, 50, 46, 3, '#f5f5f5', '#9a9a9a'); rt(g, 65, 96, 'FM-200', 9, '#b31b22', {'text-anchor':'middle', 'font-weight':700}); rt(g, 65, 108, 'HFC-227ea', 6, '#333', {'text-anchor':'middle'}); rt(g, 65, 119, 'CLEAN AGENT', 5.5, '#333', {'text-anchor':'middle'});
+      el('circle', {cx:65, cy:56, r:9, fill:'#f2f2f2', stroke:'#555'}, g); el('line', {class:'gauge', x1:65, y1:56, x2:p.fired ? 58 : 71, y2:p.fired ? 61 : 50, stroke:'#b31b22', 'stroke-width':1.6}, g);
+      [[-14, 0], [0, -0.4], [14, -0.8]].forEach(([dx, d]) => el('circle', {class:'gas', cx:65 + dx, cy:8, r:9, style:`animation-delay:${d}s`}, g));
+      el('text', {class:'addr', x:65, y:170, 'text-anchor':'middle', id:'st-' + p.id, fill:'#fff'}, g).textContent = p.fired ? 'DISCHARGED' : 'CHARGED';
       break;
     }
     case 'hs': case 'strobe': {
@@ -2412,6 +2446,7 @@ function renderInsp() {
     kv += `<label for="iLoop">Loop</label><select id="iLoop">${Array.from({length:nL}, (_, i) => i + 1).map(i => `<option value="${i}" ${p.loop === i ? 'selected' : ''}>Loop ${i} · ${loopCard(i)}${i > CARDS.loops + 1 ? ' (ยังไม่ติด)' : ''}</option>`).join('')}</select>`;
     kv += `<label for="iAddr">Address (${ty.addrType})</label><input id="iAddr" type="number" min="1" max="159" value="${p.addr}">`;
     kv += `<span></span><span class="note">TENS ${Math.floor(p.addr / 10)} · ONES ${p.addr % 10} — หรือคลิกปุ่มหมุนบนตัวอุปกรณ์ (มุมมองของจริง)</span>`;
+    if (ty.role === 'slc') kv += rzInsp(p);
   }
   if (isAnalog(p)) {
     const S = sensTab(p), heat = S.unit === '°C';
@@ -2462,6 +2497,7 @@ $('insp').addEventListener('input', ev => {
     $('iLvlTxt').innerHTML = lvlNote(p); if ($('iDirtTxt')) $('iDirtTxt').innerHTML = dirtNote(p);
     return;
   }
+  if (/^iRz/.test(ev.target.id)) { if (rzInspChange(p, ev.target.id, ev.target.value)) { save(); changed({keepInsp:true}); renderInsp(); } return; }
   if (ev.target.id === 'iAddr') p.addr = parseInt(ev.target.value, 10) || 0;
   else if (ev.target.id === 'iLoop') p.loop = +ev.target.value;
   else if (ev.target.id === 'iBase') { setBase(p, ev.target.value); changed(); return; }
@@ -2584,6 +2620,7 @@ menubar.addEventListener('click', ev => {
   else if (k === 'pExport') exportFile(null, projName());
   else if (k === 'pImport') $('fileIn').click();
   else if (k === 'appInst') appDialog();
+  else if (k === 'exFm200') { if (EX.on || INST.on) hint('ออกจากโหมดฝึกก่อน'); else buildFm200(); }
   else if (k === 'pgTable') openProgram();
   else if (k === 'exercise') exStartDialog();
   else if (k === 'install') instStartDialog();
@@ -2673,7 +2710,7 @@ const CODES_M = [...new Set(['mm', 'apull', 'fzm', 'cm', 'rm'].flatMap(t => TYPE
 function defaultCode(p) {
   if (p.t !== 'mm') return TYPECODES[p.t][0];
   const sink = parts.find(c => T(c) && T(c).role === 'contact' && wires.some(w => (w.a.startsWith(c.id + '.') && w.b.startsWith(p.id + '.')) || (w.b.startsWith(c.id + '.') && w.a.startsWith(p.id + '.'))));
-  return sink ? ({pull:'PULL STATION', flow:'WATERFLOW', tamper:'TAMPER'})[sink.t] : 'MONITOR';
+  return sink ? ({pull:'PULL STATION', flow:'WATERFLOW', tamper:'TAMPER', abort:'ABORT SWITCH', mrel:'MAN. RELEASE'})[sink.t] : 'MONITOR';
 }
 const progEntry = p => defaultEntry(p);
 const ADJS = ['', 'NORTH', 'SOUTH', 'EAST', 'WEST', 'UPPER', 'LOWER', 'FRONT', 'REAR', 'MAIN', '1ST FLOOR', '2ND FLOOR', '3RD FLOOR', '4TH FLOOR', 'BASEMENT', 'ROOF'];
@@ -2700,6 +2737,7 @@ function progReport(R) {
 function syncActive(R) {
   const fire = (key, src, p) => {
     const pr = PROG[key]; if (!pr || !pr.on) return;
+    if (pr.type === 'ABORT SWITCH') return;   // tracking input read by the releasing zone (Appendix B.3)
     if ((pr.zmap || []).length && pr.zmap.every(z => z == null || PSET.zdis.includes(z)) && pr.zmap.some(z => z != null)) return;   // all its zones disabled
     const supv = SUPV_CODES.includes(pr.type);
     if (PX.walk) { if (walkParticipates(key) && !['SMOKE CONVEN', 'HEAT DETECT'].includes(pr.type)) walkHit(p, key, supv ? 'SUPV' : 'ALARM'); return; }
@@ -2777,7 +2815,7 @@ function keyReset() {
   if (needPower() || PX.resetting || localOff()) return;
   plog('RESET', 'SYSTEM RESET');
   parts.forEach(p => { p.force = null; p.verT = 0; }); firstAlarmT = 0; PX.latchT.clear();
-  PX.resetting = true; PX.events = []; PX.silenced = false; PX.drill = false; PX.view = 0;
+  PX.resetting = true; PX.events = []; PX.silenced = false; PX.drill = false; PX.view = 0; RZ = {};
   render();
   setTimeout(() => {
     PX.resetting = false; render();
@@ -2833,6 +2871,7 @@ function lcdLines() {
     return ((x === e ? '>' : ' ') + (x.acked ? ' ' : '*') + TSHORT[x.type].padEnd(6) + (addr ? addr.padEnd(8) : '') + txt).slice(0, PW).padEnd(PW);
   });
   if (n > 9) list.push(PL(`  ... ${n - 9} MORE (PRESS NEXT)`));
+  const rb = rzBanner(); if (rb.length) list.unshift(...rb.map(x => PL('** ' + x)));
   return fill([PL((e.acked ? '' : '*') + e.type, e.l1), PL(e.l2), PL(e.l3, PX.silenced ? 'SILENCED' : PX.drill ? 'DRILL' : ''), PL(stamp(e.t), `${pz(i, 3)} OF ${pz(n, 3)}`), sep, ...list, foot]);
 }
 const PLEDS = [
@@ -2873,7 +2912,7 @@ function scr(rows, keys = {}) {
 }
 const progHead = () => [ctr(PX.events.some(e => e.type !== 'TROUBLE') ? 'ALARM/EVENT' : 'TROUBLE'), ctr('PROGRAM MODE ACTIVATED'), '', ctr(dateLine())];
 const isDet = k => /^L\d+D/.test(k);
-const fsOf = t => ({smoke:'PHOTO', heat:'HEAT', multi:'ACCLIMATE', duct:'PHOTO', beam:'BEAM', mm:'MONITOR', apull:'MANUAL STATION', fzm:'ZONE MONITOR', cm:'CONTROL', rm:'RELAY'})[t] || 'NONE';
+const fsOf = t => ({crel:'CONTROL', smoke:'PHOTO', heat:'HEAT', multi:'ACCLIMATE', duct:'PHOTO', beam:'BEAM', mm:'MONITOR', apull:'MANUAL STATION', fzm:'ZONE MONITOR', cm:'CONTROL', rm:'RELAY'})[t] || 'NONE';
 const FS_D = ['PHOTO', 'HEAT', 'ACCLIMATE', 'BEAM', 'ION', 'LASER', 'NONE'];
 const FS_M = ['MONITOR', 'MANUAL STATION', 'ZONE MONITOR', 'CONTROL', 'RELAY', 'NONE'];
 const TC_D = ['SMOKE(PHOTO)', 'SMOKE(DUCTP)', 'SUP L(PHOTO)', 'SUP T(PHOTO)', 'HEAT', 'HEAT(FIXED)', 'HEAT (ROR)', 'SMOKE ACCLIM', 'SMOKE(BEAM)', 'SMOKE (ION)'];
@@ -2887,8 +2926,9 @@ Object.assign(TYPECODES, {
   mm:TC_MON, apull:['PULL STATION', 'MONITOR'], fzm:['SMOKE CONVEN', 'SMOKE DETECT', 'HEAT DETECT', 'MONITOR'], cm:TC_CTL, rm:['RELAY', 'CONTROL', 'NONRESET CTL'],
 });
 SUPV_CODES.length = 0; SUPV_CODES.push(...SUPV_TC);
-const modKind = t => ['cm', 'rm'].includes(t) ? 'CONTROL' : 'MONITOR';
-const blankEntry = (key, t) => ({t:t || null, type:'', fs:t ? fsOf(t) : 'NONE', mtype:t ? modKind(t) : 'MONITOR', label:'', ext:'', zmap:[['cm', 'rm'].includes(t) ? 0 : Math.min(99, +/^L(\d+)/.exec(key)[1])], ver:false, local:false, cam:0, pre:'ALERT', sil:t === 'cm' ? 'YES - RESOUND FIRE' : 'NO', walk:false, inh:false, sens:t && ANALOG[t] ? {oa:SENS[ANALOG[t]].dA, ua:SENS[ANALOG[t]].dA, op:SENS[ANALOG[t]].dP, up:SENS[ANALOG[t]].dP} : {oa:7, ua:7, op:5, up:5}, on:true});
+TC_MON.push('ABORT SWITCH', 'MAN. RELEASE', 'MAN REL DELAY'); TC_CTL.push('REL AUDIBLE', 'REL END BELL', 'INST RELEASE'); TYPECODES.crel = ['REL CKT ULC', 'RELEASE CKT'];
+const modKind = t => ['cm', 'rm', 'crel'].includes(t) ? 'CONTROL' : 'MONITOR';
+const blankEntry = (key, t) => ({t:t || null, type:'', fs:t ? fsOf(t) : 'NONE', mtype:t ? modKind(t) : 'MONITOR', label:'', ext:'', zmap:[t === 'crel' ? 'ZR1' : ['cm', 'rm'].includes(t) ? 0 : Math.min(99, +/^L(\d+)/.exec(key)[1])], ver:false, local:false, cam:0, pre:'ALERT', sil:t === 'cm' ? 'YES - RESOUND FIRE' : 'NO', walk:false, inh:false, sens:t && ANALOG[t] ? {oa:SENS[ANALOG[t]].dA, ua:SENS[ANALOG[t]].dA, op:SENS[ANALOG[t]].dP, up:SENS[ANALOG[t]].dP} : {oa:7, ua:7, op:5, up:5}, on:true});
 function normEntry(key, pr) {   // older saved programs -> manual-style fields
   const b = blankEntry(key, pr.t);
   const e = {...b, ...pr};
@@ -2974,7 +3014,7 @@ function pmScreen() {
       return scr(r, {1:`OCC ALARM = ${E.sens.oa}`, 2:`OCC PREALARM = ${E.sens.op}`, 6:`UNOCC ALARM = ${E.sens.ua}`, 7:`UNOCC PREALARM = ${E.sens.up}`, 9:'ACCEPT', 10:'BACK'}); }
     case 'zmap': {
       const r = []; r[0] = ctr(`${isDet(P.key) ? 'DETECTOR' : 'MODULE'} ZONE MAP`); r[1] = ctr(P.key); r[2] = two('ZONE', 'SELECTION');
-      for (let i = 0; i < 10; i++) { const z = E.zmap[i]; r[3 + i] = `${P.zpos === i ? '>' : ' '}${pz(i + 1)} ${z == null ? 'ZXXX   (UNMAPPED)' : typeof z === 'string' ? z.padEnd(7) + '(' + ({L:'LOGIC', T:'TROUBLE', F:'SPECIAL'})[z[1]] + ' ZONE)' : 'Z' + pz(z, 3) + '   (ZONE)'}` + (P.zpos === i && P.zbuf ? '  ' + P.zbuf + '_' : ''); }
+      for (let i = 0; i < 10; i++) { const z = E.zmap[i]; r[3 + i] = `${P.zpos === i ? '>' : ' '}${pz(i + 1)} ${z == null ? 'ZXXX   (UNMAPPED)' : typeof z === 'string' ? z.padEnd(7) + '(' + ({L:'LOGIC', T:'TROUBLE', F:'SPECIAL', R:'RELEASE'})[z[1]] + ' ZONE)' : 'Z' + pz(z, 3) + '   (ZONE)'}` + (P.zpos === i && P.zbuf ? '  ' + P.zbuf + '_' : ''); }
       r[13] = 'ARROWS: POSITION  NEXT SEL: ZONE/UNMAP'; r[14] = 'TYPE ZONE NO. (L=ZL, T=ZT, F=ZF)';
       return scr(r, {9:'ACCEPT', 10:'BACK'});
     }
@@ -3356,9 +3396,9 @@ function pmKey(k) {
     case 'zmap': {
       if (k === 'UP' || k === 'DOWN') { P.zpos = (P.zpos + (k === 'DOWN' ? 1 : 9)) % 10; P.zbuf = ''; renderPanel(); }
       else if (k === 'NEXT' || k === 'PREV') { E.zmap[P.zpos] = E.zmap[P.zpos] == null ? 0 : null; renderPanel(); }
-      else if (/^[LTF]$/.test(k) && !P.zbuf) { P.zbuf = k; renderPanel(); }
-      else if (/^\d$/.test(k)) { const pre = /^[LTF]/.test(P.zbuf) ? P.zbuf[0] : ''; P.zbuf = pre + (P.zbuf.slice(pre.length) + k).slice(pre === 'L' ? -4 : -3); const n = +P.zbuf.slice(pre.length); E.zmap[P.zpos] = pre ? 'Z' + pre + n : Math.min(999, n); renderPanel(); }
-      else if (k === 'BKSP') { P.zbuf = P.zbuf.slice(0, -1); const pre = /^[LTF]/.test(P.zbuf) ? P.zbuf[0] : ''; const n = P.zbuf.slice(pre.length); E.zmap[P.zpos] = n ? (pre ? 'Z' + pre + +n : +n) : null; renderPanel(); }
+      else if (/^[LTFR]$/.test(k) && !P.zbuf) { P.zbuf = k; renderPanel(); }
+      else if (/^\d$/.test(k)) { const pre = /^[LTFR]/.test(P.zbuf) ? P.zbuf[0] : ''; P.zbuf = pre + (P.zbuf.slice(pre.length) + k).slice(pre === 'L' ? -4 : pre === 'R' ? -1 : -3); const n = +P.zbuf.slice(pre.length); E.zmap[P.zpos] = pre ? 'Z' + pre + n : Math.min(999, n); renderPanel(); }
+      else if (k === 'BKSP') { P.zbuf = P.zbuf.slice(0, -1); const pre = /^[LTFR]/.test(P.zbuf) ? P.zbuf[0] : ''; const n = P.zbuf.slice(pre.length); E.zmap[P.zpos] = n ? (pre ? 'Z' + pre + +n : +n) : null; renderPanel(); }
       else if (k === 'ENTER') pmSoft(9);
       break;
     }
@@ -3429,6 +3469,7 @@ function activeZones() {
   if (parts.some(p => p.verT)) z.add('ZF10');
   if (Object.values(PROG).some(p => !p.on)) z.add('ZF15');
   if (PX.drill) { z.add('ZF16'); }
+  Object.entries(RZ).forEach(([n, S]) => { if (S.rel) z.add('ZR' + n); });
   PSET.zdis.forEach(n => z.delete('Z' + n));
   eqZones(z);
   return z;
@@ -3438,11 +3479,13 @@ const zmapHit = (pr, Z) => (pr.zmap || []).some(n => n != null && Z.has(typeof n
 function outputState(R) {
   const Z = activeZones(), on = new Set(), now = Date.now();
   const pulse = PX.walk && PX.walk.pulseUntil > now;
-  for (const p of parts.filter(q => q.t === 'cm' || q.t === 'rm')) {
+  for (const p of parts.filter(q => q.t === 'cm' || q.t === 'rm' || q.t === 'crel')) {
     const k = addrStr(p), pr = PROG[k];
     if (!R.resp[p.id] || !pr || !pr.on) continue;
     if (p.force === 'off') continue;
     if (p.force === 'on') { on.add(p.id); continue; }
+    if (REL_TYPES.includes(pr.type)) { if (relOutAct(pr)) on.add(p.id); continue; }   // releasing outputs: non-silenceable, no walk test, no drill
+    if (p.t === 'crel') continue;
     if (pulse && pr.walk) { on.add(p.id); continue; }
     if (PX.walk) continue;                                            // walk test suspends normal CBE
     const sil = (pr.sil || (p.t === 'rm' ? 'NO' : 'YES - RESOUND FIRE')) !== 'NO';
@@ -4918,7 +4961,7 @@ function toggleRun() {
   b.classList.toggle('on', simOn);
   b.querySelector('.lbl').textContent = simOn ? 'หยุดจำลอง' : 'เริ่มจำลอง';
   b.querySelector('svg').innerHTML = simOn ? '<rect x="6" y="6" width="12" height="12"/>' : '<path d="M7 4l13 8-13 8z"/>';
-  if (!simOn) { parts.forEach(q => { q.act = false; q.lvl = undefined; q.initUntil = 0; q.wasResp = undefined; q.actT = 0; q.reported = false; }); PX.latchT.clear(); drawAll(); PX.events = []; PX.silenced = false; PX.drill = false; PX.resetting = false; plog('POWER', 'PANEL POWER DOWN'); clearInterval(runTimer); $('testMsg').textContent = 'หยุดจำลองแล้ว (ตู้ไม่มีไฟ) กด ▶ เริ่มจำลอง เพื่อทดสอบใหม่'; }
+  if (!simOn) { RZ = {}; parts.forEach(q => { q.fired = false; q.act = false; q.lvl = undefined; q.initUntil = 0; q.wasResp = undefined; q.actT = 0; q.reported = false; }); PX.latchT.clear(); drawAll(); PX.events = []; PX.silenced = false; PX.drill = false; PX.resetting = false; plog('POWER', 'PANEL POWER DOWN'); clearInterval(runTimer); $('testMsg').textContent = 'หยุดจำลองแล้ว (ตู้ไม่มีไฟ) กด ▶ เริ่มจำลอง เพื่อทดสอบใหม่'; }
   else { runStart = Date.now(); runTimer = setInterval(simClock, 1000); $('testMsg').textContent = 'ตู้มีไฟแล้ว: คลิกที่หัวควันเพื่อพ่นควัน หรือคลิกที่แมนนวลเพื่อดึง แล้วใช้ปุ่มหน้าตู้ ACK / SIGNAL SILENCE / RESET'; }
   simClock(); renderTests(); render();
 }
@@ -4976,6 +5019,7 @@ function render() {
   parts.forEach(p => {
     const g = $('part-' + p.id); if (!g || p.t === 'facp') return;
     g.classList.toggle('on', S.sound.has(p.id));
+    if (p.t === 'fm200') { if (S.sound.has(p.id) && !p.fired) { p.fired = true; plog('INFO', `${refdes(p)} FM-200 DISCHARGED (FIELD)`); } g.classList.toggle('fired', !!p.fired); const st = $('st-' + p.id); if (st) st.textContent = p.fired ? (S.sound.has(p.id) ? 'DISCHARGING' : 'DISCHARGED') : 'CHARGED'; }
     g.classList.toggle('act', !!p.act);
     if (isAnalog(p)) { const al = $('act-' + p.id); if (al) al.textContent = p.act ? (isHeat(p) ? 'HEAT! ' : 'SMOKE! ') + fmtLvl(p) : levelOf(p) > sensTab(p).base ? fmtLvl(p) : ''; }
     if (p.t === 'beam') { const bl = $('beam-' + p.id); if (bl) bl.classList.toggle('act', !!p.act); }
@@ -5928,9 +5972,9 @@ const KLEDS = [
   ['SIGNALS SILENCED', '#ffc93a', () => PX.silenced ? 'on' : ''],
   ['POINT DISABLED', '#ffc93a', () => Object.values(PROG).some(p => !p.on) ? 'on' : ''],
   ['CONTROLS ACTIVE', '#ffc93a', () => (PX.drill || (phas('FIRE ALARM') && !PX.silenced) || (lastOut && lastOut.on && lastOut.on.size)) ? 'on' : ''],
-  ['PRE-DISCHARGE', '#ff2a3d', () => ''],
-  ['DISCHARGE', '#ff2a3d', () => ''],
-  ['ABORT ACTIVE', '#ffc93a', () => ''],
+  ['PRE-DISCHARGE', '#ff2a3d', () => rzPre() ? 'blink' : ''],
+  ['DISCHARGE', '#ff2a3d', () => rzRel() ? 'on' : ''],
+  ['ABORT ACTIVE', '#ffc93a', () => rzAbort() ? 'on' : ''],
 ];
 var KM = null;   // KDM-R2 menu state, null = event / system-normal display
 const KPW = {prog:'00000', stat:'11111'};
@@ -5992,6 +6036,7 @@ function kdmScreen() {
   if (PX.flash && Date.now() < PX.flash.until) return K2(PX.flash.lines[0], PX.flash.lines[1]);
   if (KM) return kMenu();
   if (!PX.events.length) return PX.drill ? K2('MANUAL EVACUATE  (DRILL)', `${kT()} ${kDay()}`) : K2(`SYSTEM NORMAL        ${kT()} ${kDay()}`, '');
+  const rb = rzBanner(); if (rb.length && Math.floor(Date.now() / 2000) % 2 === 0) return K2('RELEASING ZONE STATUS', rb[0]);
   const n = PX.events.length, un = PX.events.findIndex(e => !e.acked);
   const i = un >= 0 ? Math.min(PX.view, n - 1) : (PX.view + Math.floor(Date.now() / 3000)) % n;   // acknowledged events step every 3 s
   return kEvent(PX.events[i]);
@@ -6127,6 +6172,167 @@ function buildKeypad() {
   else $('keypad').innerHTML = row('1234567890') + row('QWERTYUIOP') + '<span class="gap"></span>' + row('ASDFGHJKL') + '<span class="gap"></span>' +
     k('ESC', 'ESC', 'esc w3') + row('ZXCVBNM') + k('⌫', 'BKSP', 'fn w3') + row(',().:/-*#+') +
     k('PREV SEL', 'PREV', 'fn w3') + k('NEXT SEL', 'NEXT', 'fn w3') + k('SPACE', ' ', 'fn w6') + k('◄', 'LEFT', 'fn') + k('▲', 'UP', 'fn') + k('▼', 'DOWN', 'fn') + k('►', 'RIGHT', 'fn') + k('ENTER', 'ENTER', 'ent w20');
+}
+
+/* ================= FM-200 clean-agent releasing (NFPA 2001) =================
+   Releasing zones ZR0-ZR9 after the NFS2-3030 Programming Manual 52545 Appendix B (Delay Time 0-60 s,
+   Abort Switch ULI / IRI / NYC / AHJ, Cross Zone NO / YES / ZONE / HEAT, Soak Time 0-9999 s) and type codes
+   ABORT SWITCH, MAN. RELEASE, MAN REL DELAY (monitor) and REL CKT ULC, RELEASE CKT, REL AUDIBLE,
+   REL END BELL, INST RELEASE (control). The FCM-1-REL (SLC Wiring Manual 51253 7.2.1 / 7.5) drives one 24V
+   solenoid, supervised through the solenoid itself, FlashScan only. The same releasing logic is used on the
+   NFS2-640 / NFS-320 (FCM-1-REL is listed for those panels too). */
+var RZ = {};
+const REL_OUT = ['REL CKT ULC', 'RELEASE CKT'];
+const REL_TYPES = [...REL_OUT, 'REL AUDIBLE', 'REL END BELL', 'INST RELEASE'];
+const rzCfg = z => Object.assign({delay:0, abort:'ULI', cross:'NO', soak:0}, (PSET.rz || {})[z] || {});
+const rzOf = pr => (pr && pr.zmap || []).map(n => /^ZR(\d)$/.exec(n)).filter(Boolean).map(m => +m[1]);
+function abortHeld(z) {
+  return parts.some(m => {
+    if (m.t !== 'mm' || !result || !result.resp[m.id]) return false;
+    const pr = PROG[addrStr(m)];
+    if (!pr || !pr.on || pr.type !== 'ABORT SWITCH' || !rzOf(pr).includes(z)) return false;
+    const o = result.outs[m.id];
+    return !!(o && (o.shorted || o.devOK.some(d => d.act)));
+  });
+}
+function rzRelease(z, why) {
+  const S = RZ[z]; if (S.rel) return;
+  Object.assign(S, {rel:true, relT:Date.now(), deadline:null, manT:0});
+  plog('FIRE ALARM', `RELEASING ZONE ZR${pz(z)} · AGENT RELEASE (${why})`);
+}
+function rzTick() {
+  if (!running || PX.resetting || !result) return false;
+  const now = Date.now(); let ch = false;
+  const zs = new Set(); Object.values(PROG).forEach(pr => rzOf(pr).forEach(z => zs.add(z)));
+  const fires = [...new Set(PX.events.filter(e => e.type === 'FIRE ALARM').map(e => SRCKEY[e.src] || ptKey(e.l3 || '')).filter(k => k && PROG[k]))];
+  for (const z of zs) {
+    const C = rzCfg(z), S = RZ[z] || (RZ[z] = {});
+    const mine = fires.filter(k => rzOf(PROG[k]).includes(z));
+    const man = mine.filter(k => PROG[k].type === 'MAN. RELEASE'), mand = mine.filter(k => PROG[k].type === 'MAN REL DELAY');
+    const init = mine.filter(k => !['MAN. RELEASE', 'MAN REL DELAY', 'SECOND SHOT'].includes(PROG[k].type));
+    S.n = init.length;
+    let cond;
+    if (C.cross === 'YES') cond = init.length >= 2;
+    else if (C.cross === 'ZONE') cond = new Set(init.map(k => (PROG[k].zmap || []).find(n => typeof n === 'number'))).size >= 2;
+    else if (C.cross === 'HEAT') { const h = init.filter(k => { const p = partAt(k); return p && isHeat(p); }).length; cond = h >= 1 && init.length > h; }
+    else cond = init.length >= 1;
+    const ab = abortHeld(z);
+    if (ab !== !!S.abort) { S.abort = ab; plog('INFO', `ABORT SWITCH ${ab ? 'ACTIVE' : 'RESTORED'} · ZR${pz(z)}`); ch = true; }
+    if (S.rel) {
+      if (C.soak > 0 && !S.soakDone && now - S.relT >= C.soak * 1000) { S.soakDone = true; plog('INFO', `ZR${pz(z)} SOAK TIME EXPIRED · RELEASE CIRCUITS OFF`); ch = true; }
+      continue;
+    }
+    if (man.length) { rzRelease(z, 'MAN. RELEASE'); ch = true; continue; }   // manual release: no delay, abort has no effect
+    if (mand.length && !S.manT) { S.manT = now + 10000; plog('INFO', `ZR${pz(z)} MAN REL DELAY · 10 SEC`); ch = true; }
+    if (S.manT && now >= S.manT) { rzRelease(z, 'MAN REL DELAY'); ch = true; continue; }
+    if (cond && !S.cond) { S.cond = true; S.deadline = now + C.delay * 1000; plog('INFO', `ZR${pz(z)} RELEASE CONDITIONS MET · DELAY ${C.delay} SEC`); ch = true; }
+    if (!S.cond) continue;
+    if (ab && S.deadline != null && now < S.deadline) { S.held = true; S.deadline = null; ch = true; }      // abort held: countdown stops
+    if (!ab && S.held) {
+      S.held = false;
+      const t = C.abort === 'NYC' ? Math.min(C.delay + 90, 120) : C.abort === 'AHJ' ? C.delay : 10;     // ULI / IRI: 10-second timer
+      S.deadline = now + t * 1000; plog('INFO', `ZR${pz(z)} ABORT RELEASED · ${C.abort} TIMER ${t} SEC`); ch = true;
+    }
+    if (S.deadline != null && now >= S.deadline) { rzRelease(z, C.delay ? 'DELAY EXPIRED' : 'NO DELAY'); ch = true; }
+  }
+  return ch;
+}
+function rzBanner() {
+  const now = Date.now(), out = [];
+  for (const [z, S] of Object.entries(RZ)) {
+    const Z = `ZR${pz(+z)}`;
+    if (S.rel) out.push(S.soakDone ? `${Z} RELEASE COMPLETE (SOAK END)` : `${Z} AGENT RELEASED`);
+    else if (S.held || (S.abort && S.cond)) out.push(`${Z} ABORT ACTIVE · RELEASE HELD`);
+    else if (S.deadline != null) out.push(`${Z} RELEASE IN ${Math.max(0, Math.ceil((S.deadline - now) / 1000))} SEC`);
+    else if (S.manT) out.push(`${Z} MANUAL RELEASE IN ${Math.max(0, Math.ceil((S.manT - now) / 1000))} SEC`);
+    else if (S.n && rzCfg(+z).cross !== 'NO') out.push(`${Z} 1ST ALARM · WAIT CROSS ZONE`);
+    else if (S.abort) out.push(`${Z} ABORT SWITCH ACTIVE`);
+  }
+  return out;
+}
+const rzPre = () => Object.values(RZ).some(S => S.cond && !S.rel);
+const rzRel = () => Object.values(RZ).some(S => S.rel);
+const rzAbort = () => Object.values(RZ).some(S => S.abort);
+function relOutAct(pr) {   // releasing type codes: by releasing-zone state, never silenced
+  return rzOf(pr).some(z => { const S = RZ[z]; if (!S) return false;
+    if (REL_OUT.includes(pr.type)) return S.rel && !S.soakDone;
+    if (pr.type === 'REL AUDIBLE') return !!S.rel;
+    if (pr.type === 'REL END BELL') return !!S.soakDone;
+    if (pr.type === 'INST RELEASE') return !!(S.cond || S.rel);
+    return false; });
+}
+setInterval(() => { if (rzTick()) render(); else if (Object.keys(RZ).length && running) renderPanel(); }, 500);
+// inspector helpers: releasing zone of a point and the zone settings
+function rzInsp(p) {
+  const pr = PROG[addrStr(p)]; if (!pr) return '';
+  const cur = rzOf(pr)[0];
+  let h = `<label for="iRz">Releasing zone</label><select id="iRz"><option value="">ไม่ใช้</option>${Array.from({length:10}, (_, i) => `<option value="${i}" ${cur === i ? 'selected' : ''}>ZR${pz(i)}</option>`).join('')}</select>`;
+  if (cur != null && (p.t === 'crel' || REL_TYPES.includes(pr.type))) {
+    const C = rzCfg(cur);
+    h += `<label for="iRzD">Delay time (s)</label><input id="iRzD" type="number" min="0" max="60" value="${C.delay}">
+      <label for="iRzA">Abort switch</label><select id="iRzA">${['ULI', 'IRI', 'NYC', 'AHJ'].map(x => `<option ${x === C.abort ? 'selected' : ''}>${x}</option>`).join('')}</select>
+      <label for="iRzC">Cross zone</label><select id="iRzC">${['NO', 'YES', 'ZONE', 'HEAT'].map(x => `<option ${x === C.cross ? 'selected' : ''}>${x}</option>`).join('')}</select>
+      <label for="iRzS">Soak time (s)</label><input id="iRzS" type="number" min="0" max="9999" value="${C.soak}">
+      <span></span><span class="note">ค่าของ ZR${pz(cur)} ใช้ร่วมกันทุกจุดที่แมปโซนนี้ (Programming Manual ภาคผนวก B.1)</span>`;
+  }
+  return h;
+}
+function rzInspChange(p, id, v) {
+  const pr = PROG[addrStr(p)]; if (!pr) return false;
+  if (id === 'iRz') {
+    pr.zmap = (pr.zmap || []).filter(n => !/^ZR\d$/.test(n));
+    if (v !== '') { if (pr.zmap.length >= 10) pr.zmap.pop(); pr.zmap.push('ZR' + v); }
+    if (!pr.zmap.length) pr.zmap = [null];
+    return true;
+  }
+  const z = rzOf(pr)[0]; if (z == null) return false;
+  PSET.rz = PSET.rz || {}; const C = PSET.rz[z] = rzCfg(z);
+  if (id === 'iRzD') C.delay = Math.max(0, Math.min(60, +v || 0));
+  else if (id === 'iRzA') C.abort = v;
+  else if (id === 'iRzC') C.cross = v;
+  else if (id === 'iRzS') C.soak = Math.max(0, Math.min(9999, +v || 0));
+  else return false;
+  savePanel(); return true;
+}
+// example: FM-200 room protection (cross-zoned smoke detectors, abort + manual release, pre-discharge and discharge signals)
+function buildFm200() {
+  parts = [{id:'P', t:'facp', x:20, y:20, n:1}]; wires = []; wseq = 1; alarm = null; selP = null; selW = null; RZ = {};
+  CARDS.loops = 0; CARDS.dvc = false; CARDS.aps = false; CARDS.sw = []; KM = null;
+  const A = (t, x, y, e) => addPart(t, x + FW - 300, y, e), kdm = isKdm();
+  const s1 = A('smoke', 370, 30, {addr:1}), s2 = A('smoke', 520, 30, {addr:2}), s3 = A('smoke', 670, 30, {addr:3});
+  const mA = A('mm', 880, 30, {addr:1}), mR = A('mm', 880, 175, {addr:2}), cP = A('cm', 880, 330, {addr:3}), cD = A('cm', 880, 500, {addr:4}), rl = A('crel', 880, 680, {addr:5}), rm = A('rm', 880, 890, {addr:6});
+  const ab = A('abort', 1100, 20), e1 = A('eol47', 1110, 110), mr = A('mrel', 1100, 175), e2 = A('eol47', 1110, 265);
+  const hP = A('hs', 1100, 330), e3 = A('eol47', 1110, 420), stD = A('strobe', 1100, 500), e4 = A('eol47', 1110, 590);
+  const cyl = A('fm200', 1100, 690), ahu = A('ahu', 1100, 900);
+  const by = facpLayout().H + 60, b1 = A('bat', 380, by), b2 = A('bat', 560, by);
+  const L = [], W2 = (a, b, c) => L.push({a, b, color:c || null});
+  const chain = [s1, s2, s3, mA, mR, cP, cD, rl, rm];
+  for (const pol of ['+', '-']) { W2(slcTerm(1, 'b') + pol, chain[0].id + '.s' + pol); for (let i = 0; i < chain.length - 1; i++) W2(chain[i].id + '.s' + pol, chain[i + 1].id + '.s' + pol); }
+  [[mA, ab, e1], [mR, mr, e2]].forEach(([m, c, e]) => { W2(m.id + '.i+', c.id + '.c1', 'red'); W2(c.id + '.c1', e.id + '.a', 'red'); W2(m.id + '.i-', c.id + '.c2', 'blk'); W2(c.id + '.c2', e.id + '.b', 'blk'); });
+  [cP, cD, rl].forEach(c => { W2('P.x+', c.id + '.v+'); W2('P.x-', c.id + '.v-'); });
+  for (const pol of ['+', '-']) {
+    W2(cP.id + '.o' + pol, hP.id + '.' + pol); W2(hP.id + '.' + pol, e3.id + (pol === '+' ? '.a' : '.b'));
+    W2(cD.id + '.o' + pol, stD.id + '.' + pol); W2(stD.id + '.' + pol, e4.id + (pol === '+' ? '.a' : '.b'));
+    W2(rl.id + '.o' + pol, cyl.id + '.' + pol);
+  }
+  W2(rm.id + '.c', ahu.id + '.r1'); W2(rm.id + '.nc', ahu.id + '.r2');
+  W2('P.t+', b1.id + '.+'); W2(b1.id + '.-', b2.id + '.+'); W2(b2.id + '.-', 'P.t-');
+  if (kdm) for (let i = 1; i <= 4; i++) { const e = A('eol22', 370 + (i - 1) * 150, by - 120); for (const pol of ['+', '-']) W2(`P.n${i}${pol}`, e.id + (pol === '+' ? '.a' : '.b')); }
+  rebuildTerms();
+  wires = L.map(w => ({id:wseq++, a:w.a, b:w.b, color:w.color || autoColor(w.a), cut:false}));
+  wireInternal(); programAll();
+  const set = (p, o) => Object.assign(PROG[addrStr(p)], o);
+  [s1, s2, s3].forEach((s, i) => set(s, {label:'FM-200 ROOM', ext:'SERVER RM', zmap:[1, 'ZR1'], zone:1}));
+  set(mA, {type:'ABORT SWITCH', label:'ABORT STATION', zmap:['ZR1'], zone:0});
+  set(mR, {type:'MAN. RELEASE', label:'MANUAL RELEASE', zmap:['ZR1'], zone:0});
+  set(cP, {type:'INST RELEASE', label:'PRE-DISCHARGE HORN', zmap:['ZR1'], zone:0, sil:'NO'});
+  set(cD, {type:'REL AUDIBLE', label:'DISCHARGE STROBE', zmap:['ZR1'], zone:0, sil:'NO'});
+  set(rl, {type:'REL CKT ULC', label:'FM-200 SOLENOID', zmap:['ZR1'], zone:0, sil:'NO'});
+  set(rm, {type:'RELAY', label:'AHU SHUTDOWN', zmap:[1], zone:1});
+  PSET.rz = PSET.rz || {}; PSET.rz[1] = {delay:30, abort:'ULI', cross:'YES', soak:0}; savePanel();
+  changed();
+  curProj = null; savedSnap = null; try { localStorage.removeItem(CURKEY); } catch (e) {} projDirty();
+  hint(`ตัวอย่างระบบ FM-200 (${MD().name}): หัวควัน 3 ตัวแบบ Cross zone → ZR01 (Delay 30 วินาที, Abort ULI) · หัวที่ 1 = Alarm ขั้นที่ 1 (AHU หยุด) · หัวที่ 2 = Pre-discharge ฮอร์นดัง นับถอยหลัง 30 วินาที → FCM-1-REL สั่ง Solenoid ปล่อยสาร + ไฟ DISCHARGE · กด Abort ค้างเพื่อหยุดนับ ปล่อยแล้วนับใหม่ 10 วินาที · Manual release ปล่อยสารทันที`);
 }
 
 /* ================= boot ================= */
