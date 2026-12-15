@@ -294,6 +294,21 @@ svg.board.real .part.selp .selbox{stroke:var(--sel)}
 .qwerty .kp{grid-column:span 2;min-height:24px;font-size:.62rem;padding:0}
 .qwerty .kp.w3{grid-column:span 3}.qwerty .kp.w20{grid-column:span 20}.qwerty .kp.w4{grid-column:span 4}.qwerty .kp.w6{grid-column:span 6}
 .qwerty .gap{grid-column:span 1}
+#v3d{position:fixed;inset:0;z-index:950;display:flex;flex-direction:column;background:#1c222a;color:#e8edf3;font-family:"IBM Plex Sans Thai",sans-serif}
+#v3d[hidden]{display:none}
+.v3bar{display:flex;align-items:center;gap:6px;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top));background:#26364a;flex-wrap:wrap}
+.v3bar b{font-size:15px}.v3sub{font-size:12px;opacity:.75}.v3sp{flex:1}
+#v3d button{font:inherit;font-size:13px;min-height:36px;padding:4px 12px;border-radius:8px;border:1px solid #4a5b70;background:#33475f;color:#fff;cursor:pointer}
+#v3d button[aria-pressed="false"]{opacity:.55}#v3d .v3x{min-width:40px;font-size:16px}
+.v3wrap{position:relative;flex:1;min-height:0}#v3c{display:block;width:100%;height:100%}
+.v3msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;pointer-events:none;font-size:15px}
+.v3msg:empty{display:none}.v3leg{position:absolute;left:10px;top:8px;font-size:11px;opacity:.6;pointer-events:none}
+.v3foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:8px 10px;padding-bottom:max(8px,env(safe-area-inset-bottom));background:#151a20;border-top:1px solid #2c3846}
+.v3lcd{margin:0;font:13px/1.3 "IBM Plex Mono",monospace;background:#b9cf52;color:#1d2410;border-radius:6px;padding:6px 8px;white-space:pre;overflow:hidden;text-overflow:ellipsis;min-height:2.6em}
+.v3lcd.fire{box-shadow:0 0 0 3px #ff2a3d}.v3lcd.tbl{box-shadow:0 0 0 3px #ffc93a}
+.v3keys{display:flex;gap:6px}#v3d .v3keys .k-ack{background:#1f7a3a}#v3d .v3keys .k-sil{background:#a3780f}#v3d .v3keys .k-reset{background:#2f5d9a}
+.v3info{grid-column:1/-1;font-size:12px;opacity:.8;min-height:1.3em}
+@media (max-width:640px){.v3foot{grid-template-columns:1fr}.v3keys button{flex:1}.v3lcd{font-size:11px}.v3sub{display:none}}
 .part .gas{fill:rgba(235,240,245,.85);opacity:0}.part.on .gas{opacity:1;animation:gasup 1.2s ease-out infinite}@keyframes gasup{0%{transform:translateY(6px) scale(.6);opacity:.9}100%{transform:translateY(-22px) scale(1.6);opacity:0}}.part.fired .rbody{filter:saturate(.35) brightness(.85)}
 .pnl.kdm .skcol{display:none}.pnl.kdm .face{grid-template-columns:minmax(0,1fr)}.pnl.kdm .lcd{font-size:15px;line-height:1.3;padding:8px 10px;height:auto!important;min-height:0!important;align-self:start}.pnl.kdm .face{align-items:start}
 .big-dlg{width:min(1180px,100%)}
@@ -562,6 +577,7 @@ svg.board .term.snap .hit{fill:rgba(63,209,111,.28)}
       <button type="button" data-do="zFit">พอดีหน้าจอ</button>
       <hr><button type="button" data-do="vReal">อุปกรณ์แบบของจริง</button>
       <button type="button" data-do="vSch">อุปกรณ์แบบสัญลักษณ์</button>
+      <hr><button type="button" data-do="v3d">มุมมองห้อง 3D</button>
       <hr><button type="button" data-do="grid">แสดง/ซ่อนกริด</button></div></div>
     <div class="menu"><button type="button" aria-haspopup="true">จำลอง</button><div class="drop" role="menu">
       <button type="button" data-do="runBtn">เริ่ม / หยุดจำลอง <kbd>F5</kbd></button>
@@ -595,6 +611,7 @@ svg.board .term.snap .hit{fill:rgba(63,209,111,.28)}
     <div class="tgrp" role="group" aria-label="มุมมองอุปกรณ์">
       <button class="tb" type="button" id="vReal" aria-pressed="true" title="แสดงอุปกรณ์แบบของจริง"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span class="lbl">ของจริง</span></button>
       <button class="tb" type="button" id="vSch" aria-pressed="false" title="แสดงเป็นสัญลักษณ์ผังวงจร"><svg viewBox="0 0 24 24"><rect x="5" y="6" width="14" height="12"/><path d="M1 10h4M1 14h4M19 10h4M19 14h4"/></svg><span class="lbl">สัญลักษณ์</span></button>
+      <button class="tb" type="button" id="v3Btn" title="มุมมองห้อง 3 มิติ"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg><span class="lbl">3D</span></button>
     </div>
     <div class="tgrp"><span class="note" style="margin-right:4px">สาย</span><div class="swatches" id="swatches" role="group" aria-label="สีสาย"></div></div>
     <div class="tgrp">
@@ -739,6 +756,7 @@ svg.board .term.snap .hit{fill:rgba(63,209,111,.28)}
     <li><b>ต่อสาย</b>: คลิกปลายขา (วงกลมเล็ก) ตัวแรก แล้วคลิกปลายขาปลายทาง สีสายเลือกได้ที่แถบเครื่องมือ (A = อัตโนมัติ: + แดง, − ดำ)</li>
     <li><b>ตู้รุ่นอื่น NFS2-640 / NFS-320</b> (คู่มือติดตั้ง 52741 / 52745, คู่มือใช้งาน 52743): เลือกรุ่นที่ ตู้ · การ์ด › รุ่นตู้ หรือตอนสร้างแผ่นงานใหม่ · บอร์ดหลักมีแหล่งจ่าย CPS-24 ในตัว ต่อ AC เข้า TB1 และแบตเตอรี่เข้า TB3 ได้เลย · NAC 4 วงจรบนบอร์ด (TB6–TB9) ใช้ EOL 2.2kΩ ทุกวงจร รวมวงจรที่ไม่ใช้ · NFS2-640 ติด LEM-320 ได้อีก 1 loop · หน้าตู้ KDM-R2 จอ 2 บรรทัด: ENTER › 1=PROGRAMMING (รหัส 00000 = โปรแกรม: 0=CLR, 1=AUTO, 8=CHECK, 9=STATUS · รหัส 11111 = Status Change: 1=DISABL, 3=CLR VER, 4=CLR HIST) · 2=READ STATUS (0 = อ่านจุด พิมพ์ *1D001, #1M001, &01, Z01 แล้ว ENTER · 2 = ประวัติ · 4 = ประวัติ Alarm · A = จำนวนจุด) · ปุ่ม BATTERY (/) ดูแรงดันแบต · คู่มือโปรแกรม 52742 ยังไม่มี เมนูโปรแกรมย่อยอื่นจึงใช้หน้าต่าง "แก้โปรแกรม" แทน</li>
     <li><b>ระบบดับเพลิง FM-200 (Releasing)</b> (Programming Manual ภาคผนวก B, SLC Wiring Manual 7.2.1/7.5): เมนู ไฟล์ › เปิดตัวอย่าง: ระบบดับเพลิง FM-200 · หัวตรวจจับแมป Releasing zone ZR0–ZR9 (Zone map พิมพ์ R1) · ตั้ง Delay 0–60 วินาที, Abort ULI/IRI/NYC/AHJ, Cross zone NO/YES/ZONE/HEAT, Soak time ในช่องคุณสมบัติของอุปกรณ์ · FCM-1-REL ต่อ Solenoid 24V ได้ 1 ตัว ห้ามใส่ EOL · Type: REL CKT ULC / RELEASE CKT (Solenoid), INST RELEASE (เสียงเตือนก่อนปล่อย), REL AUDIBLE (ไฟ/เสียงหลังปล่อย), REL END BELL (หมด Soak), ABORT SWITCH, MAN. RELEASE (ปล่อยทันที), MAN REL DELAY (หน่วง 10 วินาที) · <b>คำเตือนตามคู่มือ</b>: เวลาทดสอบตู้จริง ห้ามใช้ Disable แทนการถอดสาย Solenoid ออก ต้องปลดสายจริง (หรือใช้ MRD-1) ก่อนทดสอบทุกครั้ง</li>
+    <li><b>มุมมองห้อง 3D</b>: ปุ่ม 3D บนแถบเครื่องมือ หรือ มุมมอง › มุมมองห้อง 3D · ระบบจัดอุปกรณ์ในแบบลงห้องให้อัตโนมัติ (หัวตรวจจับบนฝ้า แมนนวล/Abort ข้างประตู Horn/Strobe บนผนังด้านข้าง ตู้ โมดูล และ Power supply บนผนังด้านหลัง ถัง FM-200 มุมห้องพร้อมท่อไปหัวฉีด) · ทำงานตามการจำลองเดียวกับแผ่นงาน: ควันใต้หัวตรวจจับ ไฟ Strobe กะพริบพร้อมกัน วงเสียงจากฮอร์น พัดลม AHU หยุด สาร FM-200 พ่นเต็มห้อง · ลากเพื่อหมุน สองนิ้ว/ล้อเมาส์เพื่อซูม แตะอุปกรณ์เพื่อสั่งทำงาน · ปุ่ม ACK / SILENCE / RESET ด้านล่างใช้งานหน้าตู้ได้โดยไม่ต้องออกจาก 3D</li>
     <li><b>การ์ดในตู้</b>: เพิ่ม/ลด loop (LCM-320 / LEM-320) ด้วยปุ่ม + / − และติดชุดเสียง DVC ได้ที่ "ตู้ NFS2-3030 · การ์ด"</li>
     <li><b>Properties</b>: ตั้ง Loop และ Address ของอุปกรณ์ที่เลือก</li>
     <li><b>ERC</b>: ตรวจวงจรทุกครั้งที่แก้ไข ข้อความแสดงสิ่งที่ตู้จริงจะเห็น สายที่กะพริบคือจุดที่ตู้ตรวจสายขาดไม่ได้</li>
@@ -2114,6 +2132,7 @@ board.addEventListener('pointerout', ev => { if (ev.target.closest('.wire-hit') 
 const TOUCH = window.matchMedia && matchMedia('(pointer:coarse)').matches;
 const HINT = TOUCH ? 'ต่อสาย: ลากนิ้วจากขั้วสกรูไปขั้วปลายทาง · ย้ายอุปกรณ์: แตะค้างแล้วลาก · ซูม: ถ่างสองนิ้ว / แตะสองครั้ง / ปุ่ม − +' : 'คลิกขั้วสกรูตัวแรก แล้วคลิกขั้วปลายทางเพื่อลากสาย · ลากตัวอุปกรณ์เพื่อย้าย · คลิกสายเพื่อลบหรือจำลองสายขาด · Esc ยกเลิก';
 function hint(t) {
+  if (t && V3 && V3.open && $('v3info')) $('v3info').textContent = t;
   $('hint').textContent = t || HINT;
   const m = $('mhint'); if (!m) return;
   if (!document.body.classList.contains('mob')) { m.textContent = t || HINT; return; }
@@ -2628,6 +2647,7 @@ menubar.addEventListener('click', ev => {
   else if (k === 'howto') modal('วิธีใช้โปรแกรม', $('howtoTpl').innerHTML);
   else if (k === 'autoAddr') autoAddress();
   else if (k === 'vReal' || k === 'vSch') setView(k === 'vReal' ? 'real' : 'sch');
+  else if (k === 'v3d') open3D();
   else if (k === 'grid') { showGrid = !showGrid; gGrid.style.display = showGrid ? '' : 'none'; }
   else if ($(k) && !$(k).disabled) $(k).click();
   else hint('เลือกสายหรืออุปกรณ์บนแผ่นงานก่อน');
@@ -2693,6 +2713,7 @@ function triggerDevice(id) {
   else if (ev) hint(`${refdes(p)} ${det ? ((isHeat(p) ? 'ร้อนเกินกำหนด' : 'มีควัน') + (T(p).role === 'zone' ? ' (ตู้เห็นเป็นทั้งโซนของ ' + ev.l3 + ')' : '')) : p.t === 'pull' || p.t === 'apull' ? 'ถูกดึง' : 'ทำงาน'} → ตู้รับเหตุ ${ev.type} แล้ว กด ACK / SIGNAL SILENCE ที่หน้าตู้ แล้วคลิก ${refdes(p)} อีกครั้งเพื่อคืนสภาพก่อน RESET`);
   else if (p.act && progKeyOf(p) && partAt(progKeyOf(p)) && partAt(progKeyOf(p)).initUntil > Date.now()) hint(`${refdes(p)} ทำงาน แต่ ${progKeyOf(p)} กำลัง Detector Initialization (ภาคผนวก F.1) อีก ${Math.ceil((partAt(progKeyOf(p)).initUntil - Date.now()) / 1000)} วินาที ระหว่างนี้หัวยังไม่ป้องกันอัคคีภัย`);
   else if (p.act && p.actT && !p.reported) { hint(`${refdes(p)} ทำงาน ตู้กำลังรอ ${pollMode(partAt(progKeyOf(p)) ? partAt(progKeyOf(p)).loop : p.loop, (progKeyOf(p) || 'D')[progKeyOf(p) ? progKeyOf(p).search(/[DM]/) : 0]) === 'CLIP' ? 'CLIP poll ถึง Address นี้' : 'FlashScan poll'} (ดูแท็บ SLC Poll)`); setTimeout(() => { if (p.reported) hint(`${refdes(p)} → ตู้รับเหตุแล้ว กด ACK / SIGNAL SILENCE ที่หน้าตู้`); }, (p.reportAt || Date.now()) - Date.now() + 100); }
+  else if (p.t === 'abort' && p.act) { const zs = Object.keys(RZ).length ? Object.keys(RZ).map(z => 'ZR' + pz(+z)).join(', ') : 'Releasing zone'; hint(`${refdes(p)} กดค้างอยู่: สวิตช์ Abort ไม่แจ้งเหตุที่ตู้ แต่หยุดการนับถอยหลังปล่อยสารของ ${zs} (แตะอีกครั้ง = ปล่อยมือ ตู้จะนับใหม่ตามแบบ Abort ที่ตั้งไว้)`); }
   else if (EX.on) hint(`${refdes(p)} ทำงานแล้ว · ดูผลที่หน้าตู้`);
   else if (progKeyOf(p) && !PROG[progKeyOf(p)]) hint(`${refdes(p)} ทำงานแล้ว แต่ ${progKeyOf(p)} ยังไม่ได้ลงโปรแกรมในตู้ ตู้จึงไม่สนใจ → กด PROGRAM ที่หน้าตู้ › AUTOPROGRAM`);
   else if (progKeyOf(p) && !PROG[progKeyOf(p)].on) hint(`${refdes(p)} ทำงานแล้ว แต่ ${progKeyOf(p)} ถูก Disable ในโปรแกรมตู้ ตู้จึงไม่รับเหตุ → PROGRAM › DISABLE/ENABLE`);
@@ -4972,6 +4993,7 @@ function simClock() {
 }
 $('runBtn').addEventListener('click', toggleRun);
 $('vReal').addEventListener('click', () => setView('real'));
+$('v3Btn').addEventListener('click', () => open3D());
 $('vSch').addEventListener('click', () => setView('sch'));
 $('rstBtn').addEventListener('click', keyReset);
 
@@ -6333,6 +6355,537 @@ function buildFm200() {
   changed();
   curProj = null; savedSnap = null; try { localStorage.removeItem(CURKEY); } catch (e) {} projDirty();
   hint(`ตัวอย่างระบบ FM-200 (${MD().name}): หัวควัน 3 ตัวแบบ Cross zone → ZR01 (Delay 30 วินาที, Abort ULI) · หัวที่ 1 = Alarm ขั้นที่ 1 (AHU หยุด) · หัวที่ 2 = Pre-discharge ฮอร์นดัง นับถอยหลัง 30 วินาที → FCM-1-REL สั่ง Solenoid ปล่อยสาร + ไฟ DISCHARGE · กด Abort ค้างเพื่อหยุดนับ ปล่อยแล้วนับใหม่ 10 วินาที · Manual release ปล่อยสารทันที`);
+}
+
+/* ================= 3D room view (three.js r149, loaded on demand) =================
+   The devices on the sheet are placed in a room by kind (ceiling detectors on a grid, manual stations by the door,
+   notification appliances on the side walls, the panel / power supply / modules on the back wall, FM-200 cylinder
+   in a corner piped to a ceiling nozzle, AHU, riser, elevator). Everything is driven by the same simulation state
+   as the 2D sheet; tapping a device in the room does exactly what tapping it on the sheet does. */
+const THREE_SRC = 'three.min.js';
+var V3 = null;
+function load3D() {
+  if (window.THREE) return Promise.resolve();
+  return new Promise((ok, no) => {
+    const s = document.createElement('script'); s.src = THREE_SRC;
+    s.onload = () => window.THREE ? ok() : no(new Error('THREE missing')); s.onerror = () => no(new Error('load failed'));
+    document.head.append(s);
+  });
+}
+function v3Dom() {
+  let o = $('v3d'); if (o) return o;
+  o = document.createElement('div'); o.id = 'v3d'; o.hidden = true; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'มุมมอง 3D');
+  o.innerHTML = `<div class="v3bar"><b>มุมมอง 3D</b><span class="v3sub" id="v3sub"></span><span class="v3sp"></span>
+    <button type="button" data-v3="run" id="v3run">▶ เริ่มจำลอง</button>
+    <button type="button" data-v3="cam" title="สลับมุมกล้อง">มุมกล้อง</button>
+    <button type="button" data-v3="lbl" id="v3lbl" aria-pressed="true" title="แสดง/ซ่อนป้ายชื่ออุปกรณ์">ป้ายชื่อ</button>
+    <button type="button" data-v3="close" class="v3x" aria-label="ปิดมุมมอง 3D">✕</button></div>
+    <div class="v3wrap"><canvas id="v3c"></canvas><div class="v3msg" id="v3msg"></div><div class="v3leg" id="v3leg"></div></div>
+    <div class="v3foot"><pre class="v3lcd" id="v3lcd"></pre>
+      <div class="v3keys"><button type="button" data-v3="ack" class="k-ack">ACK</button><button type="button" data-v3="sil" class="k-sil">SILENCE</button><button type="button" data-v3="reset" class="k-reset">RESET</button></div>
+      <div class="v3info" id="v3info"></div></div>`;
+  document.body.append(o);
+  o.addEventListener('click', e => {
+    const b = e.target.closest('[data-v3]'); if (!b) return;
+    const k = b.dataset.v3;
+    if (k === 'close') close3D();
+    else if (k === 'run') $('runBtn').click();
+    else if (k === 'ack') $('kAck').click();
+    else if (k === 'sil') $('kSil').click();
+    else if (k === 'reset') $('kReset').click();
+    else if (k === 'cam') v3NextCam();
+    else if (k === 'lbl' && V3) { V3.lbl = !V3.lbl; b.setAttribute('aria-pressed', V3.lbl); V3.labels.forEach(s => s.visible = V3.lbl); }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && V3 && V3.open) { e.stopPropagation(); close3D(); } }, true);
+  return o;
+}
+const V3HELP = 'ลากเพื่อหมุน · ล้อเมาส์หรือสองนิ้วเพื่อซูม · คลิกขวาหรือ Shift+ลากเพื่อเลื่อน · แตะอุปกรณ์เพื่อสั่งทำงานขณะจำลอง';
+async function open3D() {
+  const o = v3Dom(); o.hidden = false; document.body.classList.add('v3on');
+  $('v3info').textContent = V3HELP;
+  if (!window.THREE) $('v3msg').textContent = 'กำลังโหลดโมดูล 3D…';
+  try { await load3D(); }
+  catch (e) { $('v3msg').textContent = 'โหลดโมดูล 3D ไม่ได้: ครั้งแรกต้องต่ออินเทอร์เน็ต หรือใช้แอปที่ติดตั้งแล้ว / ไฟล์ออฟไลน์ ซึ่งมีโมดูล 3D อยู่ในตัว'; return; }
+  if (o.hidden) return;
+  $('v3msg').textContent = '';
+  try { v3Init(); } catch (e) { $('v3msg').textContent = 'เครื่องนี้แสดงผล 3D (WebGL) ไม่ได้'; return; }
+  V3.open = true; V3.sig = ''; v3Build(); v3Size(); v3CamPreset(V3.camI); v3Frame();
+}
+function close3D() {
+  const o = $('v3d'); if (o) o.hidden = true; document.body.classList.remove('v3on');
+  if (V3) { V3.open = false; cancelAnimationFrame(V3.raf); }
+}
+function v3Init() {
+  if (V3) return;
+  const T3 = THREE, cv = $('v3c');
+  const R = new T3.WebGLRenderer({canvas:cv, antialias:true, powerPreference:'high-performance'});
+  R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); R.outputEncoding = T3.sRGBEncoding;
+  const scene = new T3.Scene(); scene.background = new T3.Color(0x1c222a);
+  const cam = new T3.PerspectiveCamera(50, 1, 0.05, 300);
+  scene.add(new T3.HemisphereLight(0xffffff, 0x50586a, 0.75));
+  const dl = new T3.DirectionalLight(0xffffff, 0.55); dl.position.set(6, 12, 9); scene.add(dl);
+  const amb = new T3.AmbientLight(0xffffff, 0.15); scene.add(amb);
+  V3 = {R, scene, cam, amb, root:null, sig:'', lbl:true, labels:[], items:[], pickables:[], fx:[], orbit:{th:0.75, ph:1.05, r:14, tx:4, ty:1.2, tz:3}, camI:0, raf:0, open:false, strobes:[], texT:0, last:performance.now()};
+  for (let i = 0; i < 3; i++) { const L = new T3.PointLight(0xffffff, 0, 10, 1.6); scene.add(L); V3.strobes.push(L); }
+  v3Controls(cv);
+  if (window.ResizeObserver) new ResizeObserver(v3Size).observe(cv.parentNode); else window.addEventListener('resize', v3Size);
+}
+function v3Size() {
+  if (!V3) return;
+  const w = $('v3c').parentNode, W = w.clientWidth, H = w.clientHeight; if (!W || !H) return;
+  V3.R.setSize(W, H, false); V3.cam.aspect = W / H; V3.cam.updateProjectionMatrix();
+}
+/* ---------- camera ---------- */
+const v3ClampR = r => Math.max(0.8, Math.min(V3.maxR || 40, r));
+function v3Pan(dx, dy) {
+  const O = V3.orbit, k = O.r * 0.0016, c = Math.cos(O.th), s = Math.sin(O.th), L = V3.L;
+  O.tx += -dx * k * c - dy * k * s; O.tz += dx * k * s - dy * k * c;
+  if (L) { O.tx = Math.max(-1, Math.min(L.W + 1, O.tx)); O.tz = Math.max(-1, Math.min(L.D + 1, O.tz)); }
+}
+function v3Controls(cv) {
+  const P = new Map(); let down = null, pinch = null;
+  cv.style.touchAction = 'none';
+  cv.addEventListener('pointerdown', e => {
+    try { cv.setPointerCapture(e.pointerId); } catch (x) {}
+    P.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    if (P.size === 1) down = {x:e.clientX, y:e.clientY, moved:false, btn:e.button}; else { if (down) down.moved = true; pinch = null; }
+  });
+  cv.addEventListener('pointermove', e => {
+    const q = P.get(e.pointerId); if (!q || !V3) return;
+    const dx = e.clientX - q.x, dy = e.clientY - q.y; q.x = e.clientX; q.y = e.clientY; const O = V3.orbit;
+    if (P.size === 1) {
+      if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) down.moved = true;
+      if (down && (down.btn === 2 || e.shiftKey)) v3Pan(dx, dy);
+      else { O.th -= dx * 0.008; O.ph = Math.max(0.12, Math.min(1.55, O.ph - dy * 0.008)); }
+    } else if (P.size === 2) {
+      const [a, b] = [...P.values()], d = Math.hypot(a.x - b.x, a.y - b.y), c = {x:(a.x + b.x) / 2, y:(a.y + b.y) / 2};
+      if (pinch && d > 10) { O.r = v3ClampR(O.r * pinch.d / d); v3Pan(c.x - pinch.c.x, c.y - pinch.c.y); }
+      pinch = {d, c};
+    }
+  });
+  const up = e => {
+    const had = P.has(e.pointerId); P.delete(e.pointerId); if (P.size < 2) pinch = null;
+    if (had && e.type === 'pointerup' && down && !down.moved && !P.size && down.btn === 0) v3Pick(e);
+    if (!P.size) down = null;
+  };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  cv.addEventListener('wheel', e => { e.preventDefault(); if (V3) V3.orbit.r = v3ClampR(V3.orbit.r * Math.exp(e.deltaY * 0.0012)); }, {passive:false});
+  cv.addEventListener('contextmenu', e => e.preventDefault());
+}
+const V3CAMS = [['ภาพรวมห้อง', L => ({th:-0.62, ph:1.0, r:Math.max(L.W, L.D) * 1.2, tx:L.W / 2, ty:0.9, tz:L.D / 2})],
+  ['มองจากด้านบน', L => ({th:0.001, ph:0.13, r:Math.max(L.W, L.D) * 1.35, tx:L.W / 2, ty:0, tz:L.D / 2})],
+  ['หน้าตู้แจ้งเหตุ', L => ({th:0, ph:1.42, r:2.2, tx:L.facp.x, ty:L.facp.y, tz:0.2})],
+  ['ยืนในห้อง', L => ({th:Math.PI * 0.8, ph:1.45, r:2.5, tx:L.W * 0.55, ty:1.6, tz:L.D * 0.55})]];
+function v3CamPreset(i) {
+  if (!V3 || !V3.L) return;
+  V3.camI = i % V3CAMS.length; Object.assign(V3.orbit, V3CAMS[V3.camI][1](V3.L));
+  if (V3.camI < 2) V3.orbit.r *= Math.max(1, 1.1 / (V3.cam.aspect || 1));   // portrait phone: step back so the room fits
+  $('v3sub').textContent = V3CAMS[V3.camI][0];
+}
+function v3NextCam() { v3CamPreset((V3 ? V3.camI : 0) + 1); }
+function v3Pick(e) {
+  const T3 = THREE, r = V3.R.domElement.getBoundingClientRect();
+  const m = new T3.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+  const rc = new T3.Raycaster(); rc.setFromCamera(m, V3.cam);
+  const hit = rc.intersectObjects(V3.pickables, true).find(h => h.object.visible && h.object.type === 'Mesh');
+  let o = hit && hit.object; while (o && !o.userData.pid) o = o.parent;
+  if (!o) { $('v3info').textContent = V3HELP; return; }
+  const p = byId(o.userData.pid); if (!p) return;
+  if (p.t === 'facp') { v3CamPreset(2); $('v3info').textContent = `${MD().name} · ใช้ปุ่ม ACK / SILENCE / RESET ด้านล่าง หรือปิดมุมมอง 3D เพื่อใช้แป้นหน้าตู้เต็มรูปแบบ`; return; }
+  const a = actLabel(p);
+  $('v3info').textContent = `${refdes(p)} · ${nameOf(p)}` + (a ? (simOn ? ` · ${a}` : ' · กด ▶ เริ่มจำลองก่อน แล้วแตะอีกครั้งเพื่อสั่งงาน') : '');
+  if (a && simOn) triggerDevice(p.id);
+}
+/* ---------- helpers ---------- */
+function v3Mat(c, o) { return new THREE.MeshStandardMaterial(Object.assign({color:c, roughness:0.6, metalness:0.05}, o || {})); }
+function v3Box(w, h, d, mat, x = 0, y = 0, z = 0) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); return m; }
+function v3Cyl(rt, rb, h, mat, x = 0, y = 0, z = 0, seg = 24) { const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat); m.position.set(x, y, z); return m; }
+function v3Canvas(w, h, draw) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; t.userData = {c, draw}; return t;
+}
+function v3Redraw(t, draw) { const c = t.userData.c, g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height); draw(g, c.width, c.height); t.needsUpdate = true; }
+function v3Plate(w, h, tex, x = 0, y = 0, z = 0, emissive) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({map:tex, roughness:0.7, emissive:emissive ? 0xffffff : 0x000000, emissiveMap:emissive ? tex : null, emissiveIntensity:emissive ? 0.9 : 0}));
+  m.position.set(x, y, z); return m;
+}
+function v3Text(g, lines, w, h, o = {}) {
+  g.fillStyle = o.bg || '#fff'; g.fillRect(0, 0, w, h);
+  g.fillStyle = o.fg || '#111'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  const n = lines.length; lines.forEach((t, i) => { g.font = `${i === 0 && o.big ? 700 : 600} ${Math.round(h / (n + 0.8) * (i === 0 && o.big ? 1 : 0.72))}px "IBM Plex Sans Thai", sans-serif`; g.fillText(t, w / 2, h * (i + 0.9) / (n + 0.8)); });
+}
+function v3Label(text, y) {
+  const t = v3Canvas(256, 64, (g, w, h) => { g.fillStyle = 'rgba(20,26,34,.82)'; const r = 14; g.beginPath(); g.roundRect ? g.roundRect(2, 2, w - 4, h - 4, r) : g.rect(2, 2, w - 4, h - 4); g.fill(); g.fillStyle = '#fff'; g.font = '600 34px "IBM Plex Mono", monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, w / 2, h / 2 + 2); });
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({map:t, depthTest:false, transparent:true, sizeAttenuation:false})); s.scale.set(0.072, 0.018, 1); s.position.y = y; s.renderOrder = 10;
+  s.visible = V3.lbl; V3.labels.push(s); return s;
+}
+let v3Soft = null;
+function v3SoftTex() {
+  if (v3Soft) return v3Soft;
+  v3Soft = v3Canvas(64, 64, (g, w) => { const gr = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.45, 'rgba(255,255,255,.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, w); });
+  return v3Soft;
+}
+function v3Dispose(o) { o.traverse(n => { if (n.geometry) n.geometry.dispose(); if (n.material) [].concat(n.material).forEach(m => { if (m.map && m.map !== v3Soft) m.map.dispose(); m.dispose(); }); }); }
+/* ---------- layout ---------- */
+const V3CEIL = ['smoke', 'heat', 'multi', 'conv', 'convh'];
+function v3Layout() {
+  const has = t => parts.some(p => p.t === t);
+  const ceil = parts.filter(p => V3CEIL.includes(p.t)), n = Math.max(1, ceil.length);
+  const cols = Math.ceil(Math.sqrt(n * 1.3)), rows = Math.ceil(n / cols);
+  const H = 3, W = Math.max(9, cols * 3.2 + 2.5), D = Math.max(7.5, rows * 3.2 + 2.5);
+  const L = {W, D, H, items:[], nozzles:[], cyls:[], racks:has('fm200'), facp:{x:1.4, y:1.45}};
+  const add = (p, kind, x, y, z, wall) => L.items.push({p, kind, x, y, z, wall});
+  ceil.forEach((p, i) => add(p, 'ceil', (i % cols + 0.5) * W / cols, H, (Math.floor(i / cols) + 0.5) * D / rows));
+  // back wall (z = 0): panel, annunciators, power supplies, SLC modules
+  add(parts.find(p => p.t === 'facp'), 'facp', L.facp.x, L.facp.y, 0, 'back');
+  let bx = 2.3;
+  parts.filter(p => p.t === 'ann').forEach(p => { add(p, 'ann', bx, 1.5, 0, 'back'); bx += 0.45; });
+  parts.filter(p => p.t === 'psu').forEach(p => { add(p, 'psu', bx + 0.15, 1.4, 0, 'back'); bx += 0.65; });
+  const mods = parts.filter(p => T(p) && T(p).cat === 'mod'), per = Math.max(4, Math.floor((W - bx - 0.6) / 0.3));
+  mods.forEach((p, i) => add(p, 'mod', bx + 0.25 + (i % per) * 0.3, 2.55 - Math.floor(i / per) * 0.3, 0, 'back'));
+  // front wall (z = D): door, manual stations, abort / manual release
+  L.door = {x:W * 0.25};
+  let fx = L.door.x + 0.9;
+  parts.filter(p => ['pull', 'apull', 'abort', 'mrel'].includes(p.t)).forEach(p => { add(p, 'manual', fx, 1.25, D, 'front'); fx += 0.5; });
+  // side walls: notification appliances
+  const nac = parts.filter(p => ['hs', 'strobe', 'bell', 'spk'].includes(p.t)), nl = Math.ceil(nac.length / 2) || 1;
+  nac.forEach((p, i) => { const left = i % 2 === 0, k = Math.floor(i / 2); add(p, 'nac', left ? 0 : W, 2.3, (k + 0.5) * D / nl, left ? 'left' : 'right'); });
+  // elevator (left wall), beam detectors (left -> right), duct + AHU (right side), riser, FM-200
+  parts.filter(p => p.t === 'elev').forEach((p, i) => add(p, 'elev', 0, 0, D * 0.5 + i * 1.6, 'left'));
+  parts.filter(p => p.t === 'beam').forEach((p, i) => add(p, 'beam', 0, H - 0.45, D * (0.3 + 0.12 * i), 'left'));
+  parts.filter(p => p.t === 'refl').forEach((p, i) => add(p, 'refl', W, H - 0.45, D * (0.3 + 0.12 * i), 'right'));
+  L.duct = has('ahu') || has('duct');
+  parts.filter(p => p.t === 'duct').forEach((p, i) => add(p, 'duct', W - 1.05, H - 0.5, 1.2 + i * 0.9, 'duct'));
+  parts.filter(p => p.t === 'ahu').forEach((p, i) => add(p, 'ahu', W - 0.55, 0, D * 0.42 + i * 1.6, 'right'));
+  L.riser = has('flow') || has('tamper');
+  parts.filter(p => p.t === 'flow').forEach((p, i) => add(p, 'flow', W - 0.35, 1.7 + i * 0.25, 0.35, 'riser'));
+  parts.filter(p => p.t === 'tamper').forEach((p, i) => add(p, 'tamper', W - 0.35, 1.0 + i * 0.2, 0.35, 'riser'));
+  parts.filter(p => p.t === 'fm200').forEach((p, i) => { const c = {x:W - 0.5, z:1.3 + i * 0.55}; L.cyls.push(c); add(p, 'cyl', c.x, 0, c.z, 'floor'); });
+  if (has('fm200')) L.nozzles.push({x:W / 2, z:D / 2});
+  return L;
+}
+const V3ROT = {back:0, front:Math.PI, left:Math.PI / 2, right:-Math.PI / 2};
+/* ---------- room ---------- */
+function v3Room(root, L) {
+  const T3 = THREE, {W, D, H} = L;
+  const tile = v3Canvas(256, 256, (g, w) => { g.fillStyle = '#c9ccd0'; g.fillRect(0, 0, w, w); g.strokeStyle = '#aeb2b8'; g.lineWidth = 4; g.strokeRect(0, 0, w, w); });
+  tile.wrapS = tile.wrapT = T3.RepeatWrapping; tile.repeat.set(W / 0.6, D / 0.6);
+  const floor = new T3.Mesh(new T3.PlaneGeometry(W, D), new T3.MeshStandardMaterial({map:tile, roughness:0.85})); floor.rotation.x = -Math.PI / 2; floor.position.set(W / 2, 0, D / 2); root.add(floor);
+  const ct = v3Canvas(128, 128, (g, w) => { g.fillStyle = '#eceae4'; g.fillRect(0, 0, w, w); g.strokeStyle = '#c8c5bd'; g.lineWidth = 3; g.strokeRect(0, 0, w, w); });
+  ct.wrapS = ct.wrapT = T3.RepeatWrapping; ct.repeat.set(W / 0.6, D / 0.6);
+  const ceil = new T3.Mesh(new T3.PlaneGeometry(W, D), new T3.MeshStandardMaterial({map:ct, roughness:0.9, side:T3.DoubleSide})); ceil.rotation.x = Math.PI / 2; ceil.position.set(W / 2, H, D / 2); root.add(ceil);
+  V3.ceil = ceil;
+  const wm = () => v3Mat(0xe6e1d6, {roughness:0.9, side:T3.DoubleSide});
+  V3.walls = [];
+  const wall = (w, x, z, ry, n) => { const m = new T3.Mesh(new T3.PlaneGeometry(w, H), wm()); m.position.set(x, H / 2, z); m.rotation.y = ry; m.userData.n = n; root.add(m); V3.walls.push(m); return m; };
+  wall(W, W / 2, 0, 0, [0, 1]); wall(W, W / 2, D, Math.PI, [0, -1]); wall(D, 0, D / 2, Math.PI / 2, [1, 0]); wall(D, W, D / 2, -Math.PI / 2, [-1, 0]);
+  // skirting + door + exit sign on the front wall
+  const door = new T3.Group(); door.position.set(L.door.x, 0, D); door.rotation.y = Math.PI; root.add(door);
+  door.add(v3Box(1.1, 2.15, 0.06, v3Mat(0x6b4a2f), 0, 1.075, 0.03)); door.add(v3Box(0.04, 0.3, 0.05, v3Mat(0xb8bcc2, {metalness:0.6}), 0.42, 1.05, 0.07));
+  const ex = v3Canvas(256, 96, (g, w, h) => v3Text(g, ['EXIT', 'ทางออก'], w, h, {bg:'#0f8a3e', fg:'#fff', big:true}));
+  door.add(v3Plate(0.42, 0.16, ex, 0, 2.38, 0.04, true));
+  door.userData.wall = 'front'; V3.doorG = door;
+  // ceiling lights (hidden with the ceiling when looking from above)
+  const lights = new T3.Group(); root.add(lights); V3.lights = lights;
+  for (let i = 0; i < Math.round(W / 3); i++) for (let j = 0; j < Math.round(D / 3); j++)
+    lights.add(v3Box(0.6, 0.02, 0.6, v3Mat(0xffffff, {emissive:0xfff8e8, emissiveIntensity:0.6}), (i + 0.5) * W / Math.round(W / 3), H - 0.011, (j + 0.5) * D / Math.round(D / 3)));
+  // server racks in a protected room
+  if (L.racks) for (let i = 0; i < 3; i++) {
+    const r = new T3.Group(); r.position.set(W * 0.38 + i * 0.75, 0, D * 0.62); root.add(r);
+    r.add(v3Box(0.6, 2.0, 1.0, v3Mat(0x1e2226, {metalness:0.3}), 0, 1.0, 0));
+    for (let k = 0; k < 8; k++) r.add(v3Box(0.5, 0.012, 0.01, v3Mat(0x000000, {emissive:k % 3 ? 0x2ad16b : 0x3aa0ff, emissiveIntensity:0.8}), 0, 0.3 + k * 0.2, -0.505));
+  }
+  if (L.duct) root.add(v3Box(0.55, 0.35, D - 1.2, v3Mat(0xb9c0c7, {metalness:0.5, roughness:0.4}), W - 1.05, H - 0.25, (D - 1.2) / 2 + 0.3));
+  if (L.riser) { root.add(v3Cyl(0.08, 0.08, H, v3Mat(0xc62828), W - 0.35, H / 2, 0.35)); root.add(v3Cyl(0.11, 0.11, 0.16, v3Mat(0xa81d1d), W - 0.35, 1.0, 0.35)); }
+  const pm = v3Mat(0x9aa0a6, {metalness:0.7, roughness:0.3}), py = H - 0.12;
+  for (const c of L.cyls) for (const nz of L.nozzles) {   // agent piping: cylinder riser -> along the ceiling -> nozzle
+    root.add(v3Box(Math.abs(nz.x - c.x) + 0.05, 0.05, 0.05, pm, (nz.x + c.x) / 2, py, c.z));
+    root.add(v3Box(0.05, 0.05, Math.abs(nz.z - c.z) + 0.05, pm, nz.x, py, (nz.z + c.z) / 2));
+  }
+  for (const nz of L.nozzles) {
+    root.add(v3Cyl(0.03, 0.03, 0.2, v3Mat(0x9aa0a6, {metalness:0.7}), nz.x, H - 0.1, nz.z));
+    root.add(v3Cyl(0.06, 0.04, 0.06, v3Mat(0xb0b4b8, {metalness:0.7}), nz.x, H - 0.22, nz.z));
+  }
+}
+/* ---------- device models ---------- */
+const V3RED = 0xc8202a;
+function v3Led(g, x, y, z, r = 0.009) { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 10, 8), new THREE.MeshStandardMaterial({color:0x222222, emissive:0x000000})); m.position.set(x, y, z); g.add(m); return m; }
+function v3Rings(g, z, R = 0.12) {
+  const rs = [0, 1].map(i => { const m = new THREE.Mesh(new THREE.TorusGeometry(R, 0.006, 6, 40), new THREE.MeshBasicMaterial({color:0xffd34d, transparent:true, opacity:0, depthWrite:false})); m.position.z = z; g.add(m); return m; });
+  return rs;
+}
+function v3Make(it) {
+  const T3 = THREE, p = it.p, g = new T3.Group(), u = g.userData; u.pid = p.id; u.kind = it.kind;
+  g.position.set(it.x, it.y, it.z); if (it.wall && V3ROT[it.wall] != null) g.rotation.y = V3ROT[it.wall];
+  const white = v3Mat(0xf2f2ef, {roughness:0.5});
+  switch (it.kind) {
+    case 'ceil': {
+      const heat = isHeat(p);
+      g.add(v3Cyl(0.075, 0.075, 0.02, white, 0, -0.01, 0, 32));
+      g.add(v3Cyl(0.066, 0.06, 0.05, white, 0, -0.045, 0, 32));
+      if (heat) { g.add(v3Cyl(0.014, 0.014, 0.03, v3Mat(0x222222), 0, -0.085, 0)); g.add(v3Cyl(0.04, 0.04, 0.02, v3Mat(0xdddddd, {wireframe:true}), 0, -0.08, 0, 10)); }
+      else g.add(v3Cyl(0.058, 0.058, 0.018, v3Mat(0xd8d8d4), 0, -0.078, 0, 32));
+      u.led = v3Led(g, 0.05, -0.06, 0.03);
+      if (heat) { const gl = new T3.Mesh(new T3.SphereGeometry(0.4, 20, 14), new T3.MeshBasicMaterial({color:0xff6a00, transparent:true, opacity:0, depthWrite:false})); gl.position.y = -0.35; g.add(gl); u.glow = gl; }
+      else u.smoke = v3Smoke(g);
+      g.add(v3Label(refdes(p), -0.2));
+      break;
+    }
+    case 'manual': {
+      const col = p.t === 'abort' ? 0xf2c230 : p.t === 'mrel' ? 0x2b62b8 : V3RED;
+      g.add(v3Box(0.13, 0.18, 0.05, v3Mat(col), 0, 0, 0.025));
+      const tx = p.t === 'abort' ? ['ABORT', 'กดค้างไว้'] : p.t === 'mrel' ? ['AGENT', 'RELEASE'] : ['FIRE', 'ดึงลง'];
+      g.add(v3Plate(0.11, 0.05, v3Canvas(200, 90, (c, w, h) => v3Text(c, tx, w, h, {bg:p.t === 'abort' ? '#f2c230' : p.t === 'mrel' ? '#2b62b8' : '#c8202a', fg:p.t === 'abort' ? '#111' : '#fff', big:true})), 0, 0.06, 0.0505));
+      if (p.t === 'abort') { const b = v3Cyl(0.03, 0.03, 0.03, v3Mat(0x1d1f22), 0, -0.025, 0.06); b.rotation.x = Math.PI / 2; g.add(b); u.btn = b; }
+      else { const h = v3Box(0.08, 0.035, 0.025, v3Mat(p.t === 'mrel' ? 0xf4f4f4 : 0xffffff), 0, -0.02, 0.062); g.add(h); u.handle = h; }
+      u.led = v3Led(g, 0.045, -0.07, 0.052, 0.006);
+      g.add(v3Label(refdes(p), 0.16));
+      break;
+    }
+    case 'nac': {
+      const red = p.t !== 'strobe' && p.t !== 'spk';
+      if (p.t === 'bell') { const d = new T3.Mesh(new T3.SphereGeometry(0.1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), v3Mat(V3RED, {metalness:0.4, roughness:0.35})); d.rotation.x = Math.PI / 2; g.add(d); u.shake = d; }
+      else if (p.t === 'spk') { const s = v3Cyl(0.1, 0.1, 0.03, white, 0, 0, 0.015, 32); s.rotation.x = Math.PI / 2; g.add(s); const gr = v3Cyl(0.075, 0.075, 0.005, v3Mat(0x9a9a9a, {wireframe:true}), 0, 0, 0.032, 16); gr.rotation.x = Math.PI / 2; g.add(gr); }
+      else {
+        g.add(v3Box(0.13, 0.19, 0.06, v3Mat(red ? V3RED : 0xf2f2ef), 0, 0, 0.03));
+        if (p.t === 'hs') { const gr = v3Cyl(0.035, 0.035, 0.01, v3Mat(0x2a2a2a), 0, 0.04, 0.062, 20); gr.rotation.x = Math.PI / 2; g.add(gr); }
+        g.add(v3Plate(0.08, 0.03, v3Canvas(160, 60, (c, w, h) => v3Text(c, ['FIRE'], w, h, {bg:red ? '#c8202a' : '#f2f2ef', fg:red ? '#fff' : '#c8202a'})), 0, -0.01, 0.0605));
+        u.lens = v3Box(0.08, 0.045, 0.03, new T3.MeshStandardMaterial({color:0xf4f6ff, roughness:0.2, transparent:true, opacity:0.85, emissive:0x000000}), 0, -0.06, 0.07); g.add(u.lens);
+        u.strobe = true;
+      }
+      if (p.t !== 'strobe') u.rings = v3Rings(g, 0.08);
+      g.add(v3Label(refdes(p), 0.17));
+      break;
+    }
+    case 'facp': {
+      const kdm = isKdm(), w = kdm ? 0.5 : 0.62, h = kdm ? 0.62 : 0.82;
+      g.add(v3Box(w, h, 0.16, v3Mat(kdm ? 0xa41f24 : 0x2a2e33, {metalness:0.25, roughness:0.45}), 0, 0, 0.08));
+      g.add(v3Box(w - 0.04, h - 0.04, 0.01, v3Mat(kdm ? 0xb8262c : 0x34393f, {metalness:0.25, roughness:0.45}), 0, 0, 0.165));
+      u.tex = v3Canvas(512, 420, v3PanelDraw);
+      g.add(v3Plate(w - 0.1, (w - 0.1) * 420 / 512, u.tex, 0, h * 0.08, 0.171, true));
+      g.add(v3Label(MD().name, h / 2 + 0.08));
+      break;
+    }
+    case 'ann': {
+      g.add(v3Box(0.22, 0.28, 0.05, v3Mat(0x2f3338), 0, 0, 0.025));
+      u.tex = v3Canvas(200, 120, (c, w, h) => v3Text(c, ['ANN', '—'], w, h, {bg:'#11240f', fg:'#9cff7a'}));
+      g.add(v3Plate(0.18, 0.11, u.tex, 0, 0.05, 0.051, true));
+      g.add(v3Label(refdes(p), 0.2));
+      break;
+    }
+    case 'psu': {
+      g.add(v3Box(0.42, 0.48, 0.13, v3Mat(0x8a1d22, {metalness:0.2}), 0, 0, 0.065));
+      g.add(v3Plate(0.3, 0.08, v3Canvas(240, 64, (c, w, h) => v3Text(c, ['FCPS-24S'], w, h, {bg:'#8a1d22', fg:'#fff'})), 0, 0.12, 0.131));
+      u.led = v3Led(g, 0.15, -0.18, 0.132);
+      g.add(v3Label(refdes(p), 0.32));
+      break;
+    }
+    case 'mod': {
+      g.add(v3Box(0.12, 0.12, 0.05, v3Mat(0x7d838a), 0, 0, 0.025));
+      g.add(v3Box(0.1, 0.1, 0.012, white, 0, 0, 0.056));
+      u.led = v3Led(g, 0.0, 0.03, 0.064, 0.007);
+      g.add(v3Label(refdes(p), 0.11));
+      break;
+    }
+    case 'beam': case 'refl': {
+      if (it.kind === 'beam') { g.add(v3Box(0.2, 0.26, 0.16, v3Mat(0xe9e9e4), 0, 0, 0.08)); const l = v3Cyl(0.05, 0.05, 0.02, v3Mat(0x1b1d20, {roughness:0.2}), 0, 0, 0.165, 20); l.rotation.x = Math.PI / 2; g.add(l); u.led = v3Led(g, 0.07, -0.1, 0.162); }
+      else g.add(v3Box(0.26, 0.26, 0.015, v3Mat(0xd5d9de, {metalness:0.7, roughness:0.15}), 0, 0, 0.008));
+      g.add(v3Label(refdes(p), 0.22));
+      break;
+    }
+    case 'duct': {
+      g.add(v3Box(0.32, 0.12, 0.16, v3Mat(0xd9dbd8), 0, -0.24, 0));
+      g.add(v3Cyl(0.012, 0.012, 0.25, v3Mat(0x888888), -0.1, -0.1, 0));
+      u.led = v3Led(g, 0.12, -0.27, 0.081);
+      u.smoke = v3Smoke(g, 0.25);
+      g.add(v3Label(refdes(p), -0.42));
+      break;
+    }
+    case 'ahu': {
+      g.add(v3Box(1.6, 1.7, 0.9, v3Mat(0x9aa3ab, {metalness:0.35, roughness:0.45}), 0, 0.85, -0.05));
+      const ring = v3Cyl(0.5, 0.5, 0.06, v3Mat(0x3a3f45), 0, 0.95, 0.42, 32); ring.rotation.x = Math.PI / 2; g.add(ring);
+      const fan = new T3.Group(); fan.position.set(0, 0.95, 0.47); g.add(fan); u.fan = fan;
+      for (let i = 0; i < 4; i++) { const b = v3Box(0.42, 0.12, 0.015, v3Mat(0xcfd4d9, {metalness:0.5})); b.position.x = 0.21; const a = new T3.Group(); a.rotation.z = i * Math.PI / 2; a.add(b); b.rotation.x = 0.35; fan.add(a); }
+      fan.add(v3Cyl(0.06, 0.06, 0.06, v3Mat(0x222222), 0, 0, 0, 16).rotateX(Math.PI / 2));
+      u.tex = v3Canvas(256, 72, (c, w, h) => v3Text(c, ['AHU-1'], w, h, {bg:'#222', fg:'#fff'}));
+      g.add(v3Plate(0.6, 0.17, u.tex, 0, 1.55, 0.405, true));
+      g.add(v3Label(refdes(p), 1.95));
+      break;
+    }
+    case 'elev': {
+      g.add(v3Box(1.4, 2.35, 0.05, v3Mat(0x80868c, {metalness:0.5}), 0, 1.175, 0.025));
+      u.doorL = v3Box(0.6, 2.1, 0.03, v3Mat(0xc4c9ce, {metalness:0.7, roughness:0.25}), -0.3, 1.05, 0.065); u.doorR = v3Box(0.6, 2.1, 0.03, v3Mat(0xc4c9ce, {metalness:0.7, roughness:0.25}), 0.3, 1.05, 0.065);
+      g.add(u.doorL, u.doorR);
+      u.tex = v3Canvas(256, 72, (c, w, h) => v3Text(c, ['▲ 1'], w, h, {bg:'#111', fg:'#ff5a3c'}));
+      g.add(v3Plate(0.4, 0.11, u.tex, 0, 2.25, 0.055, true));
+      g.add(v3Label(refdes(p), 2.5));
+      break;
+    }
+    case 'flow': case 'tamper': {
+      g.rotation.y = -Math.PI / 2;
+      g.add(v3Box(0.12, 0.14, 0.12, v3Mat(it.kind === 'flow' ? 0x37474f : 0x546e7a), 0, 0, 0.13));
+      u.led = v3Led(g, 0, 0.02, 0.195, 0.012);
+      g.add(v3Label(refdes(p), 0.16));
+      break;
+    }
+    case 'cyl': {
+      const red = v3Mat(V3RED, {metalness:0.35, roughness:0.35});
+      g.add(v3Cyl(0.19, 0.19, 1.15, red, 0, 0.6, 0, 32));
+      const top = new T3.Mesh(new T3.SphereGeometry(0.19, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2), red); top.position.y = 1.175; g.add(top);
+      g.add(v3Cyl(0.05, 0.06, 0.12, v3Mat(0x9aa1a9, {metalness:0.8, roughness:0.25}), 0, 1.4, 0));
+      g.add(v3Box(0.08, 0.09, 0.08, v3Mat(0x1d1f22), 0.07, 1.42, 0));
+      const pipe = v3Mat(0x9aa0a6, {metalness:0.7, roughness:0.3});
+      g.add(v3Cyl(0.025, 0.025, V3.L.H - 1.45, pipe, 0, 1.45 + (V3.L.H - 1.45) / 2, 0));
+      u.gaugeTex = v3Canvas(128, 128, (c, w) => v3Gauge(c, w, 1));
+      const gp = v3Plate(0.1, 0.1, u.gaugeTex, -0.06, 1.3, 0.13); gp.rotation.y = -0.3; g.add(gp);
+      u.tex = v3Canvas(256, 160, (c, w, h) => v3Text(c, ['FM-200', 'HFC-227ea', 'CHARGED'], w, h, {bg:'#f5f5f5', fg:'#b31b22', big:true}));
+      const lp = v3Plate(0.24, 0.15, u.tex, 0, 0.75, 0.192); g.add(lp);
+      g.add(v3Label(refdes(p), 1.75));
+      break;
+    }
+    default: return null;
+  }
+  return g;
+}
+function v3Gauge(c, w, f) {
+  c.fillStyle = '#f4f4f4'; c.beginPath(); c.arc(w / 2, w / 2, w / 2 - 2, 0, 7); c.fill(); c.strokeStyle = '#333'; c.lineWidth = 4; c.stroke();
+  c.lineWidth = 10; c.strokeStyle = '#2bb24c'; c.beginPath(); c.arc(w / 2, w / 2, w / 2 - 16, -2.4 + 3.2, -2.4 + 4.8); c.stroke();
+  c.strokeStyle = '#d33'; c.beginPath(); c.arc(w / 2, w / 2, w / 2 - 16, -2.4, -2.4 + 1.0); c.stroke();
+  const a = -2.4 + 4.8 * f; c.strokeStyle = '#111'; c.lineWidth = 5; c.beginPath(); c.moveTo(w / 2, w / 2); c.lineTo(w / 2 + Math.cos(a) * w * 0.36, w / 2 + Math.sin(a) * w * 0.36); c.stroke();
+}
+function v3PanelDraw(g, w, h) {
+  g.fillStyle = '#1b1e22'; g.fillRect(0, 0, w, h);
+  const lcd = ($('lcd') ? $('lcd').textContent : '').split('\n'), on = running, kdm = isKdm();
+  g.fillStyle = on ? '#b9cf52' : '#3a4224'; g.fillRect(16, 16, w - 32, 250);
+  g.fillStyle = '#1d2410'; g.font = `${kdm ? 600 : 500} ${kdm ? 21 : 17}px "IBM Plex Mono", monospace`; g.textBaseline = 'top';
+  if (on) lcd.slice(0, kdm ? 2 : 11).forEach((t, i) => g.fillText(t.slice(0, 40), 26, 26 + i * (kdm ? 34 : 21.5)));
+  const leds = [...document.querySelectorAll('#leds .led')].slice(0, 12);
+  leds.forEach((d, i) => {
+    const x = 30 + (i % 3) * 160, y = 290 + Math.floor(i / 3) * 30, lit = d.classList.contains('lit') && (!d.classList.contains('blink') || Math.floor(Date.now() / 500) % 2);
+    g.fillStyle = lit ? (d.style.getPropertyValue('--c') || '#3f3') : '#3a3d42'; g.beginPath(); g.arc(x, y + 8, 8, 0, 7); g.fill();
+    g.fillStyle = '#d7dbe0'; g.font = '500 14px "IBM Plex Mono", monospace'; g.fillText(d.textContent.trim().slice(0, 15), x + 14, y + 1);
+  });
+}
+/* ---------- particles ---------- */
+function v3Smoke(g, spread = 0.7) {
+  const N = 70, pos = new Float32Array(N * 3), seed = [];
+  for (let i = 0; i < N; i++) { seed.push({a:Math.random() * 6.3, r:Math.random() * spread, y:-0.1 - Math.random() * 1.6, s:0.2 + Math.random() * 0.4}); }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const pts = new THREE.Points(geo, new THREE.PointsMaterial({color:0xa3a8ae, size:0.55, map:v3SoftTex(), transparent:true, opacity:0, depthWrite:false}));
+  pts.userData.seed = seed; pts.userData.spread = spread; pts.frustumCulled = false; g.add(pts); return pts;
+}
+function v3SmokeTick(pts, on, dt) {
+  const m = pts.material; m.opacity += ((on ? 0.55 : 0) - m.opacity) * Math.min(1, dt * 1.5); pts.visible = m.opacity > 0.01;
+  if (!pts.visible) return;
+  const a = pts.geometry.attributes.position, S = pts.userData.seed;
+  S.forEach((q, i) => { q.y += q.s * dt; q.a += dt * 0.6; if (q.y > -0.05) { q.y = -1.7; q.r = Math.random() * pts.userData.spread; }
+    const rr = q.r * (0.4 + (q.y + 1.7) / 1.7 * 0.9); a.setXYZ(i, Math.cos(q.a) * rr, q.y, Math.sin(q.a) * rr); });
+  a.needsUpdate = true;
+}
+function v3Fog(root, L) {
+  const N = 900, pos = new Float32Array(N * 3).fill(-99);
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const pts = new THREE.Points(geo, new THREE.PointsMaterial({color:0xeef3f8, size:0.9, map:v3SoftTex(), transparent:true, opacity:0.0, depthWrite:false}));
+  pts.frustumCulled = false; root.add(pts);
+  return {pts, N, n:0, v:Array.from({length:N}, () => ({x:0, y:0, z:0})), lvl:0};
+}
+function v3FogTick(F, L, emit, keep, dt) {
+  const a = F.pts.geometry.attributes.position, nz = L.nozzles[0];
+  if (!keep) { F.lvl = Math.max(0, F.lvl - dt * 0.4); if (!F.lvl) { F.n = 0; for (let i = 0; i < F.N; i++) a.setXYZ(i, -99, -99, -99); a.needsUpdate = true; } }
+  if (emit && nz) {
+    F.lvl = Math.min(1, F.lvl + dt * 0.35);
+    for (let k = 0; k < 18 && F.n < F.N; k++, F.n++) {
+      const t = Math.random() * 6.3, s = 2.5 + Math.random() * 3;
+      a.setXYZ(F.n, nz.x, L.H - 0.25, nz.z); Object.assign(F.v[F.n], {x:Math.cos(t) * s, y:-Math.random() * 2.2, z:Math.sin(t) * s});
+    }
+  }
+  F.pts.material.opacity = 0.13 * F.lvl + (emit ? 0.08 : 0); F.pts.visible = F.lvl > 0.01;
+  for (let i = 0; i < F.n; i++) {
+    const v = F.v[i]; let x = a.getX(i) + v.x * dt, y = a.getY(i) + v.y * dt, z = a.getZ(i) + v.z * dt;
+    const d = Math.pow(0.35, dt); v.x = v.x * d + (Math.random() - 0.5) * 0.3 * dt; v.z = v.z * d + (Math.random() - 0.5) * 0.3 * dt; v.y = v.y * d - 0.12 * dt;
+    if (x < 0.2 || x > L.W - 0.2) { v.x = -v.x; x = Math.max(0.2, Math.min(L.W - 0.2, x)); }
+    if (z < 0.2 || z > L.D - 0.2) { v.z = -v.z; z = Math.max(0.2, Math.min(L.D - 0.2, z)); }
+    if (y < 0.25) { y = 0.25; v.y = Math.abs(v.y) * 0.3 + 0.05; } if (y > L.H - 0.2) { y = L.H - 0.2; v.y = -0.05; }
+    a.setXYZ(i, x, y, z);
+  }
+  a.needsUpdate = true;
+}
+/* ---------- build + frame ---------- */
+function v3Sig() { return CARDS.model + '|' + parts.map(p => p.id + ':' + p.t).join(','); }
+function v3Build() {
+  const sig = v3Sig(); if (sig === V3.sig && V3.root) return; V3.sig = sig;
+  if (V3.root) { V3.scene.remove(V3.root); v3Dispose(V3.root); }
+  const root = new THREE.Group(); V3.root = root; V3.scene.add(root);
+  V3.items = []; V3.labels = []; V3.pickables = [];
+  const L = v3Layout(); V3.L = L; V3.maxR = Math.max(L.W, L.D) * 2.6;
+  v3Room(root, L);
+  for (const it of L.items) { if (!it.p) continue; const g = v3Make(it); if (!g) continue; root.add(g); V3.items.push(g); V3.pickables.push(g); }
+  V3.fog = L.nozzles.length ? v3Fog(root, L) : null;
+  V3.beams = parts.filter(p => p.t === 'beam').map((p, i) => {
+    const z = L.D * (0.3 + 0.12 * i), m = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, L.W - 0.3, 6), new THREE.MeshBasicMaterial({color:0xff3030, transparent:true, opacity:0.18, depthWrite:false}));
+    m.rotation.z = Math.PI / 2; m.position.set(L.W / 2, L.H - 0.45, z); root.add(m); return {p, m};
+  });
+  $('v3leg').textContent = `ห้อง ${L.W.toFixed(1)} × ${L.D.toFixed(1)} × ${L.H} ม. · อุปกรณ์ ${V3.items.length - 1} ชิ้น`;
+}
+function v3Frame() {
+  if (!V3 || !V3.open) return;
+  V3.raf = requestAnimationFrame(v3Frame);
+  const now = performance.now(), dt = Math.min(0.1, (now - V3.last) / 1000), t = now / 1000; V3.last = now;
+  if (Math.floor(t * 2) !== V3.sigT) { V3.sigT = Math.floor(t * 2); if (v3Sig() !== V3.sig) v3Build(); }
+  const O = V3.orbit, cam = V3.cam, L = V3.L;
+  cam.position.set(O.tx + O.r * Math.sin(O.ph) * Math.sin(O.th), O.ty + O.r * Math.cos(O.ph), O.tz + O.r * Math.sin(O.ph) * Math.cos(O.th));
+  cam.lookAt(O.tx, O.ty, O.tz);
+  // cut-away: hide the walls (and the ceiling) between the camera and the room
+  for (const w of V3.walls) { const [nx, nz] = w.userData.n; w.visible = (cam.position.x - w.position.x) * nx + (cam.position.z - w.position.z) * nz > -0.05; }
+  V3.ceil.visible = V3.lights.visible = cam.position.y < L.H - 0.05; if (V3.doorG) V3.doorG.visible = cam.position.z < L.D + 0.05;
+  const S = lastS || {sound:new Set(), active:new Set(), relayOn:new Set()}, snd = S.sound || new Set(), R = result || {resp:{}, relays:[]};
+  const flash = (t % 1) < 0.1, sl = []; let anyEmit = false, anyFired = false;
+  for (const g of V3.items) {
+    const u = g.userData, p = byId(u.pid); if (!p) continue;
+    const resp = running && R.resp && R.resp[p.id];
+    if (u.led) { const c = p.act || (S.active && S.active.has && S.active.has(p.id)) ? 0xff2020 : resp && (t + (p.addr || 0) * 0.37) % 5 < 0.15 ? 0x22ff55 : running && u.kind === 'psu' ? 0x22ff55 : 0x000000; u.led.material.emissive.setHex(c); }
+    if (u.smoke) v3SmokeTick(u.smoke, !!p.act, dt);
+    if (u.glow) { const tg = p.act ? 0.28 + Math.sin(t * 6) * 0.06 : 0; u.glow.material.opacity += (tg - u.glow.material.opacity) * Math.min(1, dt * 3); u.glow.visible = u.glow.material.opacity > 0.01; }
+    if (u.handle) u.handle.position.y = p.act ? -0.06 : -0.02;
+    if (u.btn) { u.btn.position.z = p.act ? 0.05 : 0.06; u.btn.material.emissive.setHex(p.act ? 0x661111 : 0); }
+    const on = snd.has(p.id);
+    if (u.lens) { const f = on && flash; u.lens.material.emissive.setHex(f ? 0xffffff : 0); u.lens.material.emissiveIntensity = f ? 3 : 0; if (on && sl.length < 3) sl.push(g); }
+    if (u.rings) u.rings.forEach((r, i) => { const ph = (t * 1.2 + i * 0.5) % 1; r.visible = on; r.scale.setScalar(1 + ph * 3); r.material.opacity = on ? 0.7 * (1 - ph) : 0; });
+    if (u.shake) u.shake.rotation.z = on ? Math.sin(t * 60) * 0.05 : 0;
+    if (u.kind === 'ahu') {
+      const r = (R.relays || []).find(x => x.p.id === p.id), act = r && r.src && S.relayOn && S.relayOn.has(r.src.id);
+      const run = !r || r.mode === 'bypass' || (r.mode === 'nc' && !act) || (r.mode === 'no' && act);
+      u.spd = (u.spd || 0) + ((run ? 9 : 0) - (u.spd || 0)) * Math.min(1, dt * 1.2); u.fan.rotation.z -= u.spd * dt;
+      if (u.st !== run) { u.st = run; v3Redraw(u.tex, (c, w, h) => v3Text(c, [run ? 'FAN RUN' : 'FAN STOP'], w, h, {bg:'#222', fg:run ? '#6dff8b' : '#ff5a3c'})); }
+    }
+    if (u.kind === 'elev') {
+      const r = (R.relays || []).find(x => x.p.id === p.id), act = r && r.src && S.relayOn && S.relayOn.has(r.src.id);
+      const rec = !!r && r.mode !== 'bypass' && ((r.mode === 'nc' && !act) || (r.mode === 'no' && act));
+      if (u.st !== rec) { u.st = rec; v3Redraw(u.tex, (c, w, h) => v3Text(c, [rec ? 'RECALL ▼ 1' : '▲ 1'], w, h, {bg:'#111', fg:'#ff5a3c'})); }
+      const o = rec ? 0.55 : 0; u.doorL.position.x += (-0.3 - o - u.doorL.position.x) * Math.min(1, dt * 2); u.doorR.position.x += (0.3 + o - u.doorR.position.x) * Math.min(1, dt * 2);
+    }
+    if (u.kind === 'cyl') {
+      if (on) anyEmit = true; if (p.fired) anyFired = true;
+      const st = on ? 'DISCHARGING' : p.fired ? 'DISCHARGED' : 'CHARGED';
+      if (u.st !== st) { u.st = st; v3Redraw(u.tex, (c, w, h) => v3Text(c, ['FM-200', 'HFC-227ea', st], w, h, {bg:'#f5f5f5', fg:'#b31b22', big:true})); }
+      const gf = p.fired ? (on ? 0.45 : 0.05) : 0.92;
+      if (u.gf !== gf) { u.gf = gf; v3Redraw(u.gaugeTex, (c, w) => v3Gauge(c, w, gf)); }
+    }
+    if (u.kind === 'ann' && Math.floor(t * 2) !== u.tt) { u.tt = Math.floor(t * 2); const x = $('annt-' + p.id), s = x ? x.textContent : ''; if (s !== u.s) { u.s = s; v3Redraw(u.tex, (c, w, h) => v3Text(c, ['ANN', s || '—'], w, h, {bg:'#11240f', fg:/FIRE/.test(s) ? '#ff6b5a' : '#9cff7a'})); } }
+    if (u.kind === 'facp' && t - V3.texT > 0.3) { V3.texT = t; v3Redraw(u.tex, v3PanelDraw); }
+  }
+  V3.strobes.forEach((Lt, i) => { const g = sl[i]; if (!g) { Lt.intensity = 0; return; } g.updateMatrixWorld(); Lt.position.set(0, -0.06, 0.4).applyMatrix4(g.matrixWorld); Lt.intensity = flash ? 2.2 : 0; });
+  (V3.beams || []).forEach(b => { b.m.material.opacity = b.p.act ? 0.55 + Math.sin(t * 10) * 0.2 : running ? 0.16 : 0.05; });
+  if (V3.fog) v3FogTick(V3.fog, L, anyEmit, anyFired, dt);
+  // footer: panel display and run button
+  if (Math.floor(t * 4) !== V3.ft) {
+    V3.ft = Math.floor(t * 4);
+    const rows = ($('lcd') ? $('lcd').textContent : '').split('\n').filter(x => x.trim());
+    $('v3lcd').textContent = running ? rows.slice(0, isKdm() ? 2 : 3).join('\n') : simOn ? 'ตู้ยังไม่มีไฟเลี้ยง (ตรวจไฟ AC / แบตเตอรี่)' : 'ยังไม่ได้เริ่มจำลอง · กด ▶ เริ่มจำลอง';
+    $('v3lcd').className = 'v3lcd' + (running && phas('FIRE ALARM') ? ' fire' : running && (phas('SUPERVISORY') || phas('TROUBLE')) ? ' tbl' : '');
+    $('v3run').textContent = simOn ? '■ หยุดจำลอง' : '▶ เริ่มจำลอง';
+  }
+  V3.R.render(V3.scene, cam);
 }
 
 /* ================= boot ================= */
