@@ -285,6 +285,7 @@ svg.board.real .part.selp .selbox{stroke:var(--sel)}
 .qwerty .kp{grid-column:span 2;min-height:24px;font-size:.62rem;padding:0}
 .qwerty .kp.w3{grid-column:span 3}.qwerty .kp.w20{grid-column:span 20}.qwerty .kp.w4{grid-column:span 4}.qwerty .kp.w6{grid-column:span 6}
 .qwerty .gap{grid-column:span 1}
+.pnl.kdm .skcol{display:none}.pnl.kdm .face{grid-template-columns:minmax(0,1fr)}.pnl.kdm .lcd{font-size:15px;line-height:1.3;padding:8px 10px;height:auto!important;min-height:0!important;align-self:start}.pnl.kdm .face{align-items:start}
 .big-dlg{width:min(1180px,100%)}
 #bigHost .pnl{display:grid;grid-template-columns:230px minmax(0,1fr);grid-template-areas:"band band" "leds face" "piezo face" "ctrl ctrl" "kb kb";gap:12px;padding:16px}
 #bigHost .pnl-band{grid-area:band}
@@ -519,7 +520,7 @@ svg.board .term.snap .hit{fill:rgba(63,209,111,.28)}
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 12h5l2-5 4 10 2-5h7"/></svg>
     <b>FACP Wiring Lab</b>
     <span class="file" id="fileName">ระบบพื้นฐาน.fsim</span>
-    <span class="model" title="รุ่นตู้ที่จำลอง">NFS2-3030</span>
+    <span class="model" id="tbModel" title="รุ่นตู้ที่จำลอง">NFS2-3030</span>
     <span class="chip net" id="netChip" hidden title="ไม่มีอินเทอร์เน็ต ใช้งานต่อได้ งานบันทึกในเครื่อง">ออฟไลน์</span>
     <span class="sp"></span>
     <button type="button" id="appBtn" title="ใช้เป็นแอป / ใช้ออฟไลน์" aria-label="ใช้เป็นแอป / ใช้ออฟไลน์"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7m-3-3 3 3 3-3"/><path d="M10.5 18.5h3"/></svg></button>
@@ -600,7 +601,7 @@ svg.board .term.snap .hit{fill:rgba(63,209,111,.28)}
         <p class="note" style="padding:4px 10px 8px">คลิกเพื่อวาง หรือลากลงบนแผ่นงาน</p>
       </section>
       <details class="pane" id="cardsBox" open>
-        <summary class="pane-h">ตู้ NFS2-3030 · การ์ด</summary>
+        <summary class="pane-h" id="cardsTtl">ตู้ NFS2-3030 · การ์ด</summary>
         <div class="pane-b"><div class="cardsel" id="cards"></div></div>
       </details>
     </aside>
@@ -618,9 +619,9 @@ svg.board .term.snap .hit{fill:rgba(63,209,111,.28)}
 
     <aside class="dock right" aria-label="แผงคุณสมบัติ">
       <section class="pane"><div class="pane-h">คุณสมบัติ · Properties</div><div class="pane-b insp" id="insp"></div></section>
-      <section class="pane"><div class="pane-h">หน้าตู้ · CPU2-3030D <span class="row" style="gap:4px"><button class="btn" id="bigBtn" type="button" style="text-transform:none;letter-spacing:0">ขยายหน้าตู้</button><button class="btn" id="soundBtn" type="button" aria-pressed="false" style="text-transform:none;letter-spacing:0">เปิดเสียง</button></span></div>
+      <section class="pane"><div class="pane-h">หน้าตู้ · <span id="pnlModel" style="display:contents">CPU2-3030D</span> <span class="row" style="gap:4px"><button class="btn" id="bigBtn" type="button" style="text-transform:none;letter-spacing:0">ขยายหน้าตู้</button><button class="btn" id="soundBtn" type="button" aria-pressed="false" style="text-transform:none;letter-spacing:0">เปิดเสียง</button></span></div>
         <div class="pane-b" id="pnlHome"><div class="pnl" aria-label="หน้าตู้ NFS2-3030">
-          <div class="pnl-band"><b>NFS2-3030</b><span id="pnlCount">CPU2-3030D</span></div>
+          <div class="pnl-band"><b id="pnlName">NFS2-3030</b><span id="pnlCount">CPU2-3030D</span></div>
           <div class="face">
             <div class="skcol" id="skL" role="group" aria-label="Soft keys ซ้าย"></div>
             <div class="lcd off" id="lcd" aria-live="polite"></div>
@@ -668,7 +669,7 @@ svg.board .term.snap .hit{fill:rgba(63,209,111,.28)}
 
 <div class="modal" id="bigModal" hidden>
   <div class="dlg big-dlg" role="dialog" aria-modal="true" aria-label="หน้าตู้ NFS2-3030 ขนาดเต็ม">
-    <div class="dlg-h"><b>NFS2-3030 · CPU2-3030D</b><button type="button" id="bigClose" aria-label="ย่อหน้าตู้กลับ">✕</button></div>
+    <div class="dlg-h"><b id="bigTtl">NFS2-3030 · CPU2-3030D</b><button type="button" id="bigClose" aria-label="ย่อหน้าตู้กลับ">✕</button></div>
     <div class="dlg-b" id="bigHost"></div>
   </div>
 </div>
@@ -725,6 +726,7 @@ svg.board .term.snap .hit{fill:rgba(63,209,111,.28)}
   <ul style="margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px">
     <li><b>วางอุปกรณ์</b>: คลิกชื่อในคลังอุปกรณ์ หรือลากลงบนแผ่นงาน แล้วลากตัวอุปกรณ์เพื่อจัดตำแหน่ง (บนมือถือ แตะเลือกก่อนแล้วจึงลาก)</li>
     <li><b>ต่อสาย</b>: คลิกปลายขา (วงกลมเล็ก) ตัวแรก แล้วคลิกปลายขาปลายทาง สีสายเลือกได้ที่แถบเครื่องมือ (A = อัตโนมัติ: + แดง, − ดำ)</li>
+    <li><b>ตู้รุ่นอื่น NFS2-640 / NFS-320</b> (คู่มือติดตั้ง 52741 / 52745, คู่มือใช้งาน 52743): เลือกรุ่นที่ ตู้ · การ์ด › รุ่นตู้ หรือตอนสร้างแผ่นงานใหม่ · บอร์ดหลักมีแหล่งจ่าย CPS-24 ในตัว ต่อ AC เข้า TB1 และแบตเตอรี่เข้า TB3 ได้เลย · NAC 4 วงจรบนบอร์ด (TB6–TB9) ใช้ EOL 2.2kΩ ทุกวงจร รวมวงจรที่ไม่ใช้ · NFS2-640 ติด LEM-320 ได้อีก 1 loop · หน้าตู้ KDM-R2 จอ 2 บรรทัด: ENTER › 1=PROGRAMMING (รหัส 00000 = โปรแกรม: 0=CLR, 1=AUTO, 8=CHECK, 9=STATUS · รหัส 11111 = Status Change: 1=DISABL, 3=CLR VER, 4=CLR HIST) · 2=READ STATUS (0 = อ่านจุด พิมพ์ *1D001, #1M001, &01, Z01 แล้ว ENTER · 2 = ประวัติ · 4 = ประวัติ Alarm · A = จำนวนจุด) · ปุ่ม BATTERY (/) ดูแรงดันแบต · คู่มือโปรแกรม 52742 ยังไม่มี เมนูโปรแกรมย่อยอื่นจึงใช้หน้าต่าง "แก้โปรแกรม" แทน</li>
     <li><b>การ์ดในตู้</b>: เพิ่ม/ลด loop (LCM-320 / LEM-320) ด้วยปุ่ม + / − และติดชุดเสียง DVC ได้ที่ "ตู้ NFS2-3030 · การ์ด"</li>
     <li><b>Properties</b>: ตั้ง Loop และ Address ของอุปกรณ์ที่เลือก</li>
     <li><b>ERC</b>: ตรวจวงจรทุกครั้งที่แก้ไข ข้อความแสดงสิ่งที่ตู้จริงจะเห็น สายที่กะพริบคือจุดที่ตู้ตรวจสายขาดไม่ได้</li>
@@ -816,9 +818,18 @@ const TYPES = {
 const CATS = [['det','หัวตรวจจับ'],['mod','โมดูล SLC'],['field','อุปกรณ์ปลายทาง'],['aux','อุปกรณ์เสริม']];
 
 /* FACP chassis (NFS2-3030 in a CHS-M3): CPU2-3030D, LCM-320 / LEM-320 loop cards, optional voice, AMPS-24 */
-const CARDS = {loops:0, dvc:false};   // loops = SLC loops beyond Loop 1 (Loop 1 = LCM-320 #1)
+const CARDS = {loops:0, dvc:false, model:'3030'};   // loops = SLC loops beyond Loop 1 (Loop 1 = LCM-320 #1)
 const MAXLOOPS = 10;                  // 5 × LCM-320 + 5 × LEM-320
 const PANEL = 'NFS2-3030';
+const MODELS = {
+  '3030':{name:'NFS2-3030', cpu:'CPU2-3030D', maxLoops:10, kdm:false},
+  '640':{name:'NFS2-640', cpu:'CPU2-640', maxLoops:2, kdm:true},
+  '320':{name:'NFS-320', cpu:'NFS-320', maxLoops:1, kdm:true},
+};
+const MODEL = () => MODELS[CARDS.model] ? CARDS.model : '3030';
+const MD = () => MODELS[MODEL()];
+const isKdm = () => MD().kdm;
+function clampModel() { const m = MD(); CARDS.loops = Math.max(0, Math.min(m.maxLoops - 1, CARDS.loops || 0)); if (m.kdm) { CARDS.dvc = false; CARDS.aps = false; CARDS.sw = []; } }
 /* ================= state ================= */
 let parts = [];  // {id, t, x, y, n, addr?, loop?}
 let wires = [];  // {id, a, b, color, cut, fault}
@@ -846,7 +857,7 @@ function rebuildTerms() {
   }
 }
 function nameOf(p) {
-  if (p.t === 'facp') return 'ตู้ NFS2-3030';
+  if (p.t === 'facp') return 'ตู้ ' + MD().name;
   const same = parts.filter(q => q.t === p.t);
   return T(p).name + (same.length > 1 ? ' #' + p.n : '');
 }
@@ -856,7 +867,7 @@ function addrStr(p) {
   if (ty.addrType === 'A') return 'ANN-' + String(p.addr).padStart(2, '0');
   return `L${p.loop}${ty.addrType}${String(p.addr).padStart(3, '0')}`;
 }
-const label = p => p.t === 'facp' ? 'ตู้ NFS2-3030' : (T(p).addrType ? `${nameOf(p)} ${addrStr(p)}` : nameOf(p));
+const label = p => p.t === 'facp' ? 'ตู้ ' + MD().name : (T(p).addrType ? `${nameOf(p)} ${addrStr(p)}` : nameOf(p));
 
 function nextFree(t, loop) {
   const ty = TYPES[t];
@@ -891,6 +902,7 @@ function loadDoc(s) {
     const c = s.cards || {};
     CARDS.dvc = !!c.dvc; CARDS.aps = !!c.aps; CARDS.sw = Array.isArray(c.sw) ? c.sw : [];
     CARDS.loops = Number.isFinite(c.loops) ? Math.max(0, Math.min(MAXLOOPS - 1, c.loops)) : (c.loop2 ? 1 : 0);
+    CARDS.model = MODELS[c.model] ? c.model : '3030'; clampModel();
     const old = !s.layout;
     if (old) {   // layout 1 -> cabinet layout 2: shift field devices right, rename SLC keys to card terminals, add the internal harness
       parts.forEach(p => { if (p.t !== 'facp') p.x += FW - 300; });
@@ -962,6 +974,7 @@ function loopsList() {   // loop numbers come from SW1 on each LCM-320; the LEM-
 function outPorts() {
   const O = [
   ];   // the CPU2-3030 has no NACs (Installation Manual Fig 2.1, A.3): NACs come from FCM-1 modules or FCPS-24S supplies
+  if (isKdm()) for (let i = 1; i <= 4; i++) O.push({id:'P.n' + i, title:`NAC ${i} (TB${10 - i}) บนบอร์ด ${MD().cpu}`, label:'B0' + i, sp:`P.n${i}+`, sn:`P.n${i}-`, eol:2200, accept:'nac', spare:true});   // 52741/52745: ELR-2.2K on every NAC, used or not
   if (CARDS.dvc) O.push({id:'P.sp', title:'วงจรลำโพง (DVC-EM / DAA2)', label:'SPEAKER CKT 1', sp:'P.sp+', sn:'P.sp-', eol:47000, accept:'spk', optional:true});
   for (const p of parts) {
     if (p.t === 'mm') O.push({id:p.id, title:`${nameOf(p)} ${addrStr(p)} · IDC`, label:addrStr(p), sp:p.id + '.i+', sn:p.id + '.i-', eol:47000, accept:'contact', owner:p});
@@ -1017,6 +1030,7 @@ function analyzeOut(o, f) {
     else out.items.push(['ok', 'สายทุกช่วงถูกตรวจ (ขาดตรงไหนตู้แจ้ง Open)']);
   }
   if (out.devOK.length) out.items.push(['ok', `ต่อถูกต้อง ${out.devOK.length} ตัว: ${out.devOK.map(nameOf).join(', ')}`]);
+  else if (out.state === 'ok' && o.spare) out.items.push(['ok', 'วงจรสำรอง (ไม่ได้ใช้) มี EOL 2.2kΩ ครบ ตู้ไม่แจ้ง Trouble']);
   else if (out.state === 'ok') { out.items.push(['warn', 'ยังไม่มีอุปกรณ์บนวงจรนี้']); out.state = 'warn'; }
   return out;
 }
@@ -1084,11 +1098,12 @@ function analyze() {
       it.push(['err', `${name}: ยังไม่ได้ต่อไฟ AC 220V (L, N, G จากขั้ว AC 220V IN)`]); return false;
     };
     if (acShort) { it.push(['err', 'สาย L กับ N ของไฟ AC ลัดวงจร เบรกเกอร์ตัด']); st = 'err'; }
-    R.acOK = acOf('P.pL', 'P.pN', 'P.pG', 'AMPS-24 / CPS-24E');
+    R.acOK = acOf('P.pL', 'P.pN', 'P.pG', isKdm() ? `TB1 AC บนบอร์ด ${MD().cpu}` : 'AMPS-24 / CPS-24E');
     const b0 = analyzeBat('P.t+', 'P.t-');
     R.ampsOn = R.acOK || b0.volts === 24;
     if (!R.acOK && b0.volts === 24) it.push(['warn', 'ไม่มีไฟ AC ตู้ทำงานด้วยแบตเตอรี่ ตู้แจ้ง AC FAIL']);
-    if (!R.ampsOn) { it.push(['err', 'AMPS-24 ไม่มีทั้งไฟ AC และแบตเตอรี่ 24V ตู้ดับ']); st = 'err'; }
+    if (!R.ampsOn) { it.push(['err', `${isKdm() ? 'แหล่งจ่าย CPS-24 บนบอร์ด' : 'AMPS-24'} ไม่มีทั้งไฟ AC และแบตเตอรี่ 24V ตู้ดับ`]); st = 'err'; }
+    if (isKdm()) { R.cpuPower = R.ampsOn; R.lcmOK[1] = true; if (R.ampsOn) it.push(['ok', `${MD().cpu}: แหล่งจ่ายไฟ CPS-24 และ SLC อยู่บนบอร์ด ไม่มีสาย J13 / สายแพ Loop`]); } else {
     R.cpuPower = R.ampsOn && same('P.j13', 'P.amain');
     if (same('P.j13', 'P.amain')) it.push(['ok', 'สาย 75637: CPU J13 ↔ AMPS-24 TB1 (MAIN 24V)']); else { it.push(['err', 'CPU2-3030 ไม่มีไฟ: ต่อสาย 75637 จาก J13 POWER บน CPU ไป TB1 MAIN 24V บน AMPS-24']); st = 'err'; }
     // ribbon daisy-chain J7 -> J1 (data in), J3 (data out) -> J1 of the next LCM-320
@@ -1105,13 +1120,14 @@ function analyze() {
       if (R.lcmOK[k]) it.push(['ok', `LCM-320 #${k} (Loop ${sw}${lcmHasLem(k) ? '/' + (sw + 1) : ''}) ได้รับ Data จากสายแพ`]);
       else { it.push(['err', `LCM-320 #${k} ไม่ได้รับ Data: ต่อสายแพ 75565 จาก J7 ของ CPU ไป J1 (Data in) ของ LCM ตัวแรก และจาก J3 (Data out) ไป J1 ของตัวถัดไป`]); st = 'err'; }
     }
+    }
     // connector kinds and one cable per header
     for (const w of wires) { const ka = CONNK(w.a), kb = CONNK(w.b); if ((ka || kb) && ka !== kb && TERM[w.a] && TERM[w.b]) { it.push(['err', `ต่อสาย ${TERM[w.a].lb} กับ ${TERM[w.b].lb} ผิดชนิด (ขั้วต่อสายแพ/สายไฟใช้กับขั้วชนิดเดียวกันเท่านั้น)`]); st = 'err'; R.bad.add(w.id); } }
     Object.keys(TERM).filter(CONNK).forEach(k => { if (wires.filter(w => w.a === k || w.b === k).length > 1) { it.push(['err', `${TERM[k].lb} เสียบสายได้เส้นเดียว`]); st = 'err'; } });
     if (CARDS.aps) { R.apsOn = acOf('P.qL', 'P.qN', 'P.qG', 'APS2-6R'); if (!R.apsOn) st = st === 'ok' ? 'warn' : st; } else R.apsOn = false;
     if (R.ampsOn && !R.acOK) R.panel.push(['TROUBLE', 'AC FAIL']);
     if (it.some(x => x[0] === 'warn') && st === 'ok') st = 'warn';
-    add('cab', 'ภายในตู้ (ไฟ AC · AMPS-24 · J13 · สายแพ LCM)', it, st);
+    add('cab', isKdm() ? 'ภายในตู้ (ไฟ AC เข้า TB1)' : 'ภายในตู้ (ไฟ AC · AMPS-24 · J13 · สายแพ LCM)', it, st);
   }
 
   /* ---- main battery ---- */
@@ -1132,8 +1148,8 @@ function analyze() {
     const cfg = (typeof PSET !== 'undefined' && PSET.loops && PSET.loops[L.n]) || {};
     if (!R.cpuPower || !R.lcmOK[L.card]) {
       R.scan[L.n] = {found:[], dup:[], down:true};
-      const why = !R.cpuPower ? 'CPU2-3030 ไม่มีไฟ (ดูหัวข้อ ภายในตู้)' : `${L.lem ? 'LEM-320 / ' : ''}LCM-320 #${L.card} ไม่ได้รับ Data จากสายแพ หรือ SW1 ซ้ำ`;
-      add('slc' + L.n + (L.lem ? 'e' : 'm') + L.card, `SLC Loop ${L.n} (${L.lem ? 'LEM' : 'LCM'}-320 #${L.card})`, [['err', why + ' ทั้ง Loop ไม่สื่อสาร']], 'err');
+      const why = !R.cpuPower ? `${MD().cpu} ไม่มีไฟ (ดูหัวข้อ ภายในตู้)` : `${L.lem ? 'LEM-320 / ' : ''}LCM-320 #${L.card} ไม่ได้รับ Data จากสายแพ หรือ SW1 ซ้ำ`;
+      add('slc' + L.n + (L.lem ? 'e' : 'm') + L.card, `SLC Loop ${L.n} (${isKdm() ? loopCard(L.n) : (L.lem ? 'LEM' : 'LCM') + '-320 #' + L.card})`, [['err', why + ' ทั้ง Loop ไม่สื่อสาร']], 'err');
       if (R.cpuPower) { const a = L.n % 2 ? L.n : L.n - 1; R.panel.push(['TROUBLE', `LOOP ${a}-${a + 1} COMM FAILURE`]); }
       continue;
     }
@@ -1373,7 +1389,7 @@ function simulate(R) {
   const nacOn = (fire && !PX.silenced) || PX.drill || O.pulse;   // panel NACs: general alarm Z000, silenceable
   const works = r => r && !r.shorted && r.state !== 'skip';
   const active = new Set();
-  if (nacOn) ['P.sp'].forEach(id => { if (works(R.outs[id])) active.add(id); });
+  if (nacOn) ['P.sp', 'P.n1', 'P.n2', 'P.n3', 'P.n4'].forEach(id => { if (works(R.outs[id])) active.add(id); });
   parts.filter(p => p.t === 'cm').forEach(p => { if (O.on.has(p.id) && works(R.outs[p.id]) && R.power[p.id]) active.add(p.id); });
   for (let k = 0; k < 3; k++) for (const p of parts.filter(q => q.t === 'psu')) {
     if ([...active].some(id => R.outs[id].devOK.includes(p))) { S.psuOn.add(p.id); ['.1', '.2'].forEach(s => { if (works(R.outs[p.id + s])) active.add(p.id + s); }); }
@@ -1719,6 +1735,7 @@ function drawReal(p, ty, g) {
    Bottom: AMPS-24 main supply board on the CPS-24E power module, AC input block, battery leads */
 const FW = 560;
 function facpLayout() {
+  if (isKdm()) return kdmLayout();
   const nL = CARDS.loops + 1, nLCM = Math.ceil(nL / 2);
   let apsSlot = -1, slots = nLCM;
   if (CARDS.aps) { apsSlot = nLCM % 4 === 3 ? nLCM + 1 : nLCM; slots = apsSlot + 2; }
@@ -1730,9 +1747,10 @@ function facpLayout() {
 }
 const lcmHasLem = k => CARDS.loops + 1 >= k * 2;
 const lcmSw = k => { CARDS.sw = CARDS.sw || []; return CARDS.sw[k - 1] || k * 2 - 1; };
-const loopCard = n => { const L = loopsList().find(x => x.n === n); return L ? (L.lem ? `LEM-320 #${L.card}` : `LCM-320 #${L.card}`) : `LCM-320 #${Math.ceil(n / 2)}`; };
+const loopCard = n => isKdm() ? (n === 1 ? 'TB13 บนบอร์ด' : 'LEM-320') : (() => { const L = loopsList().find(x => x.n === n); return L ? (L.lem ? `LEM-320 #${L.card}` : `LCM-320 #${L.card}`) : `LCM-320 #${Math.ceil(n / 2)}`; })();
 const slcTerm = (n, ab) => { const L = loopsList().find(x => x.n === n); return L ? L[ab][0].slice(0, -1) : `P.c${Math.ceil(n / 2)}${n % 2 ? 'm' : 'e'}${ab}`; };
 function facpTerms() {
+  if (isKdm()) return kdmTerms();
   const Y = facpLayout(), t = [];
   const T_ = (k, lb, x, y, side, pol = '') => t.push([k, lb, x, y, side, pol]);
   // CPU2-3030 top edge: Form-C relays TB4..TB1 and TB7 ACS
@@ -1760,6 +1778,7 @@ const CONNK = k => /^P\.(j13|amain)$/.test(k) ? 'pwr' : /^P\.(j7|c\d+j[13])$/.te
 // one-click internal harness (factory-style), used by the examples and the "auto" button
 function wireInternal() {
   const Y = facpLayout(), add = (a, b, color) => { if (!wires.some(w => (w.a === a && w.b === b) || (w.a === b && w.b === a))) wires.push({id:wseq++, a, b, color, cut:false}); };
+  if (isKdm()) { add('P.acL', 'P.pL', 'brn'); add('P.acN', 'P.pN', 'blu'); add('P.acG', 'P.pG', 'grn'); return; }
   add('P.j13', 'P.amain', 'rib');
   let prev = 'P.j7'; for (let k = 1; k <= Y.nLCM; k++) { add(prev, `P.c${k}j1`, 'rib'); prev = `P.c${k}j3`; }
   add('P.acL', 'P.pL', 'brn'); add('P.acN', 'P.pN', 'blu'); add('P.acG', 'P.pG', 'grn');
@@ -1772,7 +1791,7 @@ const isInternal = k => /^P\.(j13|amain|j7|c\d+j[13]|acL|acN|acG|pL|pN|pG|qL|qN|
 function cabShell(g, Y, real) {
   el('rect', {class:'selbox', x:-6, y:-20, width:FW + 12, height:Y.H + 26, rx:3}, g);
   el('text', {class:'ref', x:0, y:-6}, g).textContent = 'U1';
-  el('text', {class:'val', x:FW, y:-6, 'text-anchor':'end'}, g).textContent = 'NFS2-3030 · CAB-4 + CHS-4L';
+  el('text', {class:'val', x:FW, y:-6, 'text-anchor':'end'}, g).textContent = isKdm() ? `${MD().name} · ${MD().cpu} + KDM-R2` : 'NFS2-3030 · CAB-4 + CHS-4L';
   if (real) { rr(g, 0, 0, FW, Y.H, 6, '#15171a', '#000'); rr(g, 8, 8, FW - 16, Y.H - 16, 3, '#1d2024', '#2c3036'); for (let y = 60; y < Y.H - 40; y += 120) [14, FW - 14].forEach(x => { rr(g, x - 5, y, 10, 14, 2, '#3a3f45', '#000'); }); }
   else el('rect', {class:'body', x:0, y:0, width:FW, height:Y.H, rx:2}, g);
 }
@@ -1864,12 +1883,13 @@ function drawPowerReal(g, Y) {
 }
 function drawFacpReal(g) {
   const Y = facpLayout();
-  cabShell(g, Y, true); drawCpuReal(g, Y); drawDvcReal(g, Y); drawCardsReal(g, Y); drawPowerReal(g, Y);
+  cabShell(g, Y, true); if (isKdm()) drawKdm(g, true); else { drawCpuReal(g, Y); drawDvcReal(g, Y); drawCardsReal(g, Y); drawPowerReal(g, Y); }
   facpTerms().forEach(t => { if (t[4] === 't' || t[4] === 'b' || t[4] === 'r' || t[4] === 'l') screw(g, t[2] + (t[4] === 'r' ? -5 : t[4] === 'l' ? 5 : 0), t[3] + (t[4] === 't' ? 5 : t[4] === 'b' ? -5 : 0), 3.4); });
 }
 function drawFacp(g) {
   const Y = facpLayout();
   cabShell(g, Y, false);
+  if (isKdm()) { drawKdm(g, false); return; }
   const blk = (x, y, w, h, ttl, cls = '') => { el('rect', {class:'blk ' + cls, x, y, width:w, height:h, rx:3}, g); el('text', {class:'blkttl', x:x + 8, y:y + 16}, g).textContent = ttl; };
   el('text', {class:'ttl', x:12, y:20}, g).textContent = 'NFS2-3030 FIRE ALARM CONTROL PANEL';
   blk(16, Y.cpuY, 340, Y.cpuB - Y.cpuY, 'CPU2-3030D');
@@ -1890,8 +1910,8 @@ function drawFacp(g) {
 // cabinet LCD / LEDs mirror the front panel
 function cabMirror() {
   const t = $('cabLcd'); if (!t) return;
-  const on = running, rows = on ? ($('lcd').textContent || '').split('\n').slice(0, 9) : [];
-  t.innerHTML = rows.map((r, i) => `<tspan x="90" dy="${i ? 8.4 : 0}">${r.replace(/&/g, '&amp;').replace(/</g, '&lt;').slice(0, 40)}</tspan>`).join('');
+  const on = running, rows = on ? ($('lcd').textContent || '').split('\n').slice(0, isKdm() ? 2 : 9) : [], tx = t.getAttribute('x');
+  t.innerHTML = rows.map((r, i) => `<tspan x="${tx}" dy="${i ? (isKdm() ? 11 : 8.4) : 0}">${r.replace(/&/g, '&amp;').replace(/</g, '&lt;').slice(0, 40)}</tspan>`).join('');
   const lit = [...document.querySelectorAll('#leds .led')].map(d => d.classList.contains('lit') ? getComputedStyle(d).getPropertyValue('--c') || '#ffd34d' : null);
   lit.forEach((c, i) => { const e = $('cabLed' + i); if (e) e.setAttribute('fill', c ? c.trim() : '#555'); });
   const ac = $('cabAcLed'); if (ac) ac.setAttribute('fill', result && result.acOK ? '#3fd16f' : '#555');
@@ -2318,7 +2338,13 @@ $('palette').addEventListener('click', ev => {
 
 /* FACP cards */
 function renderCards() {
-  $('cards').innerHTML = `
+  const M = MD(), msel = `<div class="loopcards"><span><b>รุ่นตู้</b><small>เปลี่ยนรุ่นแล้วสายที่ต่อกับขั้วที่ไม่มีในรุ่นใหม่จะถูกลบ</small></span><select id="cModel" aria-label="รุ่นตู้">${Object.entries(MODELS).map(([k, m]) => `<option value="${k}" ${k === MODEL() ? 'selected' : ''}>${m.name}</option>`).join('')}</select></div>`;
+  if (M.kdm) { $('cards').innerHTML = msel + `
+    <label class="fixed"><input type="checkbox" checked disabled><span><b>${M.cpu}</b><small>บอร์ดหลัก + แหล่งจ่าย CPS-24 บนบอร์ด · NAC 4 วงจร TB6–TB9 (EOL 2.2kΩ, 1.5A ต่อวงจร) · รีเลย์ Form-C TB4/TB5 · ACS TB11 · 24V TB10 · SLC Loop 1 TB13 · แบตเตอรี่ TB3 · AC TB1</small></span></label>
+    <label class="fixed"><input type="checkbox" checked disabled><span><b>KDM-R2</b><small>จอ 80 ตัวอักษร (2 บรรทัด × 40) · ปุ่มควบคุม 5 ปุ่ม · LED 12 ดวง · แป้น QWERTY</small></span></label>
+    ${M.maxLoops > 1 ? `<div class="loopcards"><span><b>LEM-320 (SLC Loop 2)</b><small>${CARDS.loops ? 'ติดตั้งแล้ว เสียบที่ J4 บนบอร์ด' : 'ยังไม่ติด'} · สูงสุด 2 loop (636 จุด)</small></span>
+      <span class="stepper"><button class="btn" type="button" id="loopMinus" aria-label="ถอด LEM-320" ${CARDS.loops ? '' : 'disabled'}>−</button><output id="loopN">${CARDS.loops + 1}</output><button class="btn" type="button" id="loopPlus" aria-label="ติด LEM-320" ${CARDS.loops + 1 >= M.maxLoops ? 'disabled' : ''}>+</button></span></div>` : '<p class="note" style="margin:4px 0">NFS-320 มี SLC 1 loop (159 หัว + 159 โมดูล)</p>'}`; return; }
+  $('cards').innerHTML = msel + `
     <label class="fixed"><input type="checkbox" checked disabled><span><b>CPU2-3030D</b><small>CPU + จอ · รีเลย์ Form-C TB1–TB4 · ACS EIA-485 (TB7) · ไม่มี NAC บนบอร์ด</small></span></label>
     <label class="fixed"><input type="checkbox" checked disabled><span><b>AMPS-24</b><small>Main power supply + CPS-24E · AUX 24V · ชาร์จแบตเตอรี่ · ต่อ J13 กับไฟ AC เอง</small></span></label>
     <div class="loopcards"><span><b>SLC Loop (LCM-320 / LEM-320)</b><small>${CARDS.loops + 1} loop · LCM-320 × ${Math.ceil((CARDS.loops + 1) / 2)} · LEM-320 × ${Math.floor((CARDS.loops + 1) / 2)} (สูงสุด ${MAXLOOPS} loop)</small></span>
@@ -2329,7 +2355,7 @@ function renderCards() {
 $('cards').addEventListener('click', ev => {
   const b = ev.target.closest('#loopPlus, #loopMinus'); if (!b || b.disabled) return;
   const add = b.id === 'loopPlus';
-  if (add) CARDS.loops = Math.min(MAXLOOPS - 1, CARDS.loops + 1);
+  if (add) CARDS.loops = Math.min(MD().maxLoops - 1, CARDS.loops + 1);
   else {
     const gone = CARDS.loops + 1;
     const before = wires.length;
@@ -2339,9 +2365,11 @@ $('cards').addEventListener('click', ev => {
   }
   rebuildTerms(); wires = wires.filter(w => TERM[w.a] && TERM[w.b]);
   changed();
-  if (add) hint(`เพิ่ม Loop แล้ว (${CARDS.loops + 1} Loop) ${(CARDS.loops + 1) % 2 ? 'ติด LCM-320 ใหม่ ต้องต่อสายแพจาก J3 ของ LCM ก่อนหน้าเข้า J1 และตั้ง SW1' : 'ติด LEM-320 ด้านหลัง LCM-320'} ขั้ว TB1 อยู่ขอบบนของการ์ด`);
+  if (add && isKdm()) hint('ติด LEM-320 ที่ J4 แล้ว SLC Loop 2 อยู่ที่ขั้ว TB1 ของ LEM-320 (มุมขวาบนของบอร์ด)');
+  else if (add) hint(`เพิ่ม Loop แล้ว (${CARDS.loops + 1} Loop) ${(CARDS.loops + 1) % 2 ? 'ติด LCM-320 ใหม่ ต้องต่อสายแพจาก J3 ของ LCM ก่อนหน้าเข้า J1 และตั้ง SW1' : 'ติด LEM-320 ด้านหลัง LCM-320'} ขั้ว TB1 อยู่ขอบบนของการ์ด`);
 });
 $('cards').addEventListener('change', ev => {
+  if (ev.target.id === 'cModel') { setModel(ev.target.value); return; }
   if (ev.target.id === 'cDvc') CARDS.dvc = ev.target.checked;
   if (ev.target.id === 'cAps') CARDS.aps = ev.target.checked;
   rebuildTerms(); wires = wires.filter(w => TERM[w.a] && TERM[w.b]);
@@ -2364,6 +2392,7 @@ function renderInsp() {
   { const w = !selP && wires.find(x => x.id === selW); if (w && TERM[w.a] && TERM[w.b]) { renderWireInsp(w); return; } }
   const p = byId(selP);
   if (!p) { $('insp').innerHTML = '<p>คลิกอุปกรณ์บนแผ่นงานเพื่อดูวิธีต่อ ตั้ง Loop และ Address หรือลบอุปกรณ์</p>'; return; }
+  if (p.t === 'facp' && isKdm()) { const M = MD(); $('insp').innerHTML = `<h3>U1 · ${M.name}</h3><p>ตู้ ${M.name} บอร์ดหลัก ${M.cpu} รวมแหล่งจ่ายไฟ CPS-24 ไว้บนบอร์ด (ตามคู่มือติดตั้ง ${M.name === 'NFS-320' ? '52745' : '52741'}) · หน้าตู้ KDM-R2 จอ 2×40</p><dl class="kv"><dt>Ref</dt><dd>U1</dd><dt>Loops</dt><dd>${CARDS.loops + 1} / ${M.maxLoops}</dd><dt>NAC</dt><dd>4 วงจร Class B · ELR 2.2kΩ ½W · 1.5A</dd><dt>Relays</dt><dd>4 × Form-C 2A @30VDC (TB4, TB5)</dd><dt>Power</dt><dd>3.0A standby / 6.0A alarm รวม TB10 + NAC</dd><dt>Capacity</dt><dd>159 D + 159 M ต่อ loop</dd></dl><p><b>ขั้วบนบอร์ด</b>: TB1 AC (L N G) · TB3 แบตเตอรี่ 24V (12V 2 ลูกอนุกรม) · TB4 Alarm/Trouble · TB5 Supervisory/Security · TB6–TB9 = NAC4–NAC1 (B+ B−) · TB10 24V · TB11 ACS EIA-485 · TB13 SLC Loop 1${M.maxLoops > 1 ? ' · J4 LEM-320 = SLC Loop 2' : ''} · NAC ที่ไม่ใช้ต้องใส่ EOL 2.2kΩ ไว้ ไม่งั้นตู้แจ้ง Trouble</p><p><b>หน้าตู้ KDM-R2</b>: กด ENTER › 1=PROGRAMMING (รหัส 00000 โปรแกรม, 11111 Status Change) หรือ 2=READ STATUS · ปุ่ม BATTERY (/) ดูแรงดันแบต</p><div class="row"><button class="btn" type="button" id="iWireIn">ต่อสาย AC ภายในตู้ให้อัตโนมัติ</button><button class="btn" type="button" id="iUnwireIn">ถอดสาย AC ภายในตู้ (ฝึกต่อเอง)</button></div>`; return; }
   if (p.t === 'facp') { $('insp').innerHTML = '<h3>U1 · NFS2-3030</h3><p>ตู้ NFS2-3030 ในตัวตู้ CHS-M3 ประกอบด้วย CPU2-3030D (รีเลย์ Form-C 2 A @30 VDC: TB4 Alarm, TB3 Trouble, TB2 Supervisory, TB1 Security · TB7 ACS EIA-485 · ไม่มี NAC บนบอร์ด ใช้ FCM-1 หรือ FCPS-24S), การ์ด LCM-320 / LEM-320 สำหรับ SLC (สูงสุด 10 loop), ชุดเสียง DVC-EM / DAA2 (เลือกติด) และ power supply AMPS-24 (AUX 24V และแบตเตอรี่) ขั้วของการ์ดที่ติดจะอยู่ที่ขอบขวาของตู้</p><dl class="kv"><dt>Ref</dt><dd>U1</dd><dt>Loops</dt><dd>' + (CARDS.loops + 1) + ' / 10</dd><dt>Relays</dt><dd>4 × Form-C 2 A</dd><dt>Capacity</dt><dd>159 D + 159 M ต่อ loop</dd></dl><p><b>สายภายในตู้ (ต่อเอง)</b>: สาย 75637 จาก CPU <b>J13</b> ไป AMPS-24 <b>MAIN 24V</b> · สายแพ 75565 จาก CPU <b>J7</b> ไป <b>J1</b> ของ LCM-320 ตัวแรก แล้วจาก <b>J3</b> ไป J1 ตัวถัดไป · ไฟ AC 220V <b>L N G</b> เข้า CPS-24E (และ APS2-6R ถ้าติด) · แบตเตอรี่เข้า BAT+/BAT− · ตั้ง Loop number ที่ปุ่ม <b>SW1</b> บน LCM (1, 3, 5, 7, 9)</p><div class="row"><button class="btn" type="button" id="iWireIn">ต่อสายภายในตู้ให้อัตโนมัติ</button><button class="btn" type="button" id="iUnwireIn">ถอดสายภายในตู้ (ฝึกต่อเอง)</button></div>'; return; }
   const ty = T(p);
   let kv = '';
@@ -2446,6 +2475,13 @@ const end = (e, pol) => e.id + (pol === '+' ? '.a' : '.b');
 function build(full) {
   parts = [{id:'P', t:'facp', x:20, y:20, n:1}];
   wires = []; wseq = 1; alarm = null; selP = null;
+  if (isKdm()) {
+    const LK = buildKdm(full);
+    rebuildTerms(); wires = LK.map(w => ({id:wseq++, a:w.a, b:w.b, color:w.color || autoColor(w.a), cut:false})); wireInternal(); programAll(); changed();
+    curProj = null; savedSnap = null; try { localStorage.removeItem(CURKEY); } catch (e) {} projDirty();
+    hint(`ตัวอย่าง${full ? 'ระบบเต็ม' : 'ระบบพื้นฐาน'} ${MD().name}: SLC Loop 1 (TB13)${full ? ' แบบ Class A' : ''} + Isolator, NAC1–NAC2 บนบอร์ดต่อ Horn/Strobe, NAC3–NAC4 ไม่ใช้แต่ใส่ EOL 2.2kΩ, FMM-1 แมนนวล, FRM-1 หยุด AHU${full && MD().maxLoops > 1 ? ', Loop 2 บน LEM-320' : ''}${full ? ', ACS annunciator' : ''}`);
+    return;
+  }
   CARDS.loops = full ? 1 : 0; CARDS.dvc = full; CARDS.aps = full; CARDS.sw = [];
   const A = (t, x, y, e) => addPart(t, x + FW - 300, y, e);
   const iso1 = A('iso', 370, 175), s1 = A('smoke', 370, 30, {addr:1}), s2 = A('smoke', 520, 30, {addr:2}), iso2 = A('iso', 670, 175), h1 = A('heat', 670, 30, {addr:3});
@@ -2499,15 +2535,16 @@ function build(full) {
 }
 $('exBasic').addEventListener('click', () => build(false));
 $('exFull').addEventListener('click', () => build(true));
-function newBlank() {
-  parts = [{id:'P', t:'facp', x:20, y:20, n:1}]; CARDS.loops = 0; CARDS.dvc = false; CARDS.aps = false; CARDS.sw = [];
-  addPart('bat', FW + 80, 1040); addPart('bat', FW + 260, 1040);
+function newBlank(nm) {
+  if (MODELS[nm]) CARDS.model = nm;
+  parts = [{id:'P', t:'facp', x:20, y:20, n:1}]; CARDS.loops = 0; CARDS.dvc = false; CARDS.aps = false; CARDS.sw = []; KM = null;
+  const by = facpLayout().H + 60; addPart('bat', FW + 80, by); addPart('bat', FW + 260, by);
   wires = []; selP = null; selW = null; alarm = null; PROG = {}; changed();
-  setTimeout(() => hint('งานใหม่: ตู้ยังไม่ได้ต่อสายภายใน ต่อ AC 220V L/N/G → CPS-24E, J13 → AMPS-24 MAIN 24V, สายแพ J7 → J1 ของ LCM-320 และแบตเตอรี่ → BAT+/BAT− (หรือคลิกตู้ › ต่อสายภายในตู้ให้อัตโนมัติ)'), 50);
+  if (!isKdm()) setTimeout(() => hint('งานใหม่: ตู้ยังไม่ได้ต่อสายภายใน ต่อ AC 220V L/N/G → CPS-24E, J13 → AMPS-24 MAIN 24V, สายแพ J7 → J1 ของ LCM-320 และแบตเตอรี่ → BAT+/BAT− (หรือคลิกตู้ › ต่อสายภายในตู้ให้อัตโนมัติ)'), 50);
   curProj = null; savedSnap = null; try { localStorage.removeItem(CURKEY); } catch (e) {} projDirty();
-  hint('แผ่นงานใหม่: ตู้ NFS2-3030 (LCM-320 1 loop) กับแบตเตอรี่ 2 ลูก เลือกอุปกรณ์จากคลังอุปกรณ์มาวาง แล้วเริ่มต่อสาย');
+  hint(isKdm() ? `แผ่นงานใหม่: ตู้ ${MD().name} กับแบตเตอรี่ 2 ลูก ต่อ AC 220V → TB1, แบตเตอรี่ → TB3 และใส่ EOL 2.2kΩ ที่ NAC ทั้ง 4 วงจร` : 'แผ่นงานใหม่: ตู้ NFS2-3030 (LCM-320 1 loop) กับแบตเตอรี่ 2 ลูก เลือกอุปกรณ์จากคลังอุปกรณ์มาวาง แล้วเริ่มต่อสาย');
 }
-$('clear').addEventListener('click', () => modal('สร้างแผ่นงานใหม่', '<p>ล้างอุปกรณ์และสายทั้งหมด เหลือเฉพาะตู้ NFS2-3030 กับแบตเตอรี่ 2 ลูก งานที่ต่ออยู่ตอนนี้จะหายไป</p>', [['ยกเลิก', ''], ['สร้างใหม่', 'pri', newBlank]]));
+$('clear').addEventListener('click', () => modal('สร้างแผ่นงานใหม่', `<p>ล้างอุปกรณ์และสายทั้งหมด เหลือเฉพาะตู้กับแบตเตอรี่ 2 ลูก งานที่ต่ออยู่ตอนนี้จะหายไป</p><div class="kv"><label for="nbModel">รุ่นตู้</label><select id="nbModel">${Object.entries(MODELS).map(([k, m]) => `<option value="${k}" ${k === MODEL() ? 'selected' : ''}>${m.name}</option>`).join('')}</select></div>`, [['ยกเลิก', ''], ['สร้างใหม่', 'pri', () => newBlank($('nbModel').value)]]));
 
 /* ================= modal ================= */
 function modal(title, html, buttons) {
@@ -2568,6 +2605,7 @@ function padd(type, src, l1, l2, l3, latch) {
   PX.view = Math.max(0, PX.events.findIndex(e => !e.acked));
   plog(type, `${l2}${l3 ? ' · ' + l3 : ''}`);
   if (type === 'FIRE ALARM') PX.silenced = false;   // resound on a subsequent alarm
+  if (KM && type !== 'TROUBLE') KM = null;
   if (PM && type !== 'TROUBLE') { if (PM.level) plog('INFO', 'PROGRAMMING EXITED BY EVENT'); PM = {scr:'counts'}; }   // manual 3.1: events end programming
   return true;
 }
@@ -2693,7 +2731,7 @@ function syncPanel(R) {
   if (!PSET.piezo || !PSET.local) trouble('BUZZER OFF-LINE');
   if (PSET.auxTr === 'YES') trouble('AUXILIARY TROUBLE');   // no trouble-bus device at J5 in the simulator
   if (parts.some(q => q.initUntil > Date.now())) trouble('SYSTEM INITIALIZATION');
-  if (PM && PM.level) trouble('PROG MODE ACTIVATED');
+  if (isKdm() ? KM && KM.level : PM && PM.level) trouble(isKdm() ? 'PROGRAM MODE ACTIVATED' : 'PROG MODE ACTIVATED');
   if (PX.walk) trouble(PX.walk.adv ? 'ADV WALK TEST' : 'BASIC WALK TEST');
   PSET.zdis.forEach(z => trouble(`ZONE Z${pz(z, 3)} DISABLED`));
   parts.filter(p => p.force).forEach(p => trouble(`${addrStr(p)} FORCED ${p.force.toUpperCase()}`));
@@ -3068,6 +3106,7 @@ function apAdvance() {
 function apAdd(it) { it.p.loop = it.loop; PROG[it.k] = defaultEntry(it.p); plog('INFO', `${it.k} ADDED BY AUTOPROGRAM`); if (running) startInit(it.p, 'ADDED'); }
 
 function pmSoft(i) {
+  if (isKdm()) return;
   if (!running) { needPower(); return; }
   if (!PM) { PM = {scr:'main'}; renderPanel(); return; }      // any soft key opens the Main Menu
   const P = PM, E = P.edit;
@@ -3258,6 +3297,7 @@ function pmSoft(i) {
   }
 }
 function pmKey(k) {
+  if (isKdm()) return kdmKey(k);
   if (!running) { needPower(); return; }
   if (!PM) { if (k === 'ENTER') pmSoft(1); else if (k === 'UP' || k === 'PREV') $('kPrev').click(); else if (k === 'DOWN' || k === 'NEXT') $('kNext').click(); return; }
   const P = PM, E = P.edit;
@@ -3321,17 +3361,7 @@ function pmKey(k) {
 // soft keys: five each side of the display, level with LCD rows 3, 6, 9, 12, 15
 ['skL', 'skR'].forEach((id, side) => { $(id).innerHTML = [0, 1, 2, 3, 4].map(j => { const i = side * 5 + j + 1; return `<button class="sk" type="button" data-sk="${i}" style="grid-row-start:${SK_ROWS[j] + 1}" aria-label="Soft key ${side ? 'ขวา' : 'ซ้าย'} ${j + 1}">${side ? '◄' : '►'}</button>`; }).join(''); });
 // keyboard: QWERTY plus the special function keys used in programming
-(function buildKeyboard() {
-  const k = (lb, key, cls = '') => `<button class="kp ${cls}" type="button" data-key="${key ?? lb}" aria-label="${lb}">${lb}</button>`;
-  const row = chars => chars.split('').map(c => k(c)).join('');
-  $('keypad').innerHTML =
-    row('1234567890') + row('QWERTYUIOP') +
-    '<span class="gap"></span>' + row('ASDFGHJKL') + '<span class="gap"></span>' +
-    k('ESC', 'ESC', 'esc w3') + row('ZXCVBNM') + k('⌫', 'BKSP', 'fn w3') +
-    row(',().:/-*#+') +
-    k('PREV SEL', 'PREV', 'fn w3') + k('NEXT SEL', 'NEXT', 'fn w3') + k('SPACE', ' ', 'fn w6') + k('◄', 'LEFT', 'fn') + k('▲', 'UP', 'fn') + k('▼', 'DOWN', 'fn') + k('►', 'RIGHT', 'fn');
-  $('keypad').insertAdjacentHTML('beforeend', k('ENTER', 'ENTER', 'ent w20'));
-})();
+// keyboard built by buildKeypad() (model dependent)
 ['skL', 'skR'].forEach(id => $(id).addEventListener('click', ev => { const b = ev.target.closest('[data-sk]'); if (b) pmSoft(+b.dataset.sk); }));
 // full-size front panel
 function setBig(on) {
@@ -4638,17 +4668,21 @@ function renderPoll() {
 setInterval(() => { if (bottomTab === 'poll') renderPoll(); }, 120);
 
 function renderPanel() {
-  const lcd = $('lcd');
+  const lcd = $('lcd'), kdm = isKdm(), M = MD();
   lcd.classList.toggle('off', !running);
+  buildKeypad();
+  const pnl = document.querySelector('.pnl'); pnl.classList.toggle('kdm', kdm); pnl.setAttribute('aria-label', 'หน้าตู้ ' + M.name);
+  $('pnlName').textContent = M.name; $('tbModel').textContent = M.name; $('bigTtl').textContent = `${M.name} · ${kdm ? M.cpu + ' + KDM-R2' : M.cpu}`; $('pnlModel').textContent = kdm ? 'KDM-R2' : M.cpu; if ($('cardsTtl')) $('cardsTtl').textContent = `ตู้ ${M.name} · การ์ด`;
   let rows;
-  if (!running) rows = Array(PROWS).fill(' '.repeat(PW));
+  if (kdm) rows = !running ? [PL(''), PL('')] : PX.lamp ? Array(2).fill('█'.repeat(PW)) : PX.ver ? K2(`${M.name} SOFTWARE (SIMULATOR)`, `${M.cpu}  KDM-R2`) : kdmScreen();
+  else if (!running) rows = Array(PROWS).fill(' '.repeat(PW));
   else if (PX.lamp) rows = lcdLines();
   else if (PX.ver) rows = versionScreen();
   else if (PM) rows = pmScreen();
   else rows = lcdLines();
-  rows = rows.map(r => { let x = r.replace(/\bL(\d)([DM])(\d{3})\b/g, 'L0$1$2$3'); while (x.length > PW && /  /.test(x)) x = x.replace(/  (?=\S*\s*$)|  /, ' '); return x.slice(0, PW); });   // panel shows LyyDzzz
+  if (!kdm) rows = rows.map(r => { let x = r.replace(/\bL(\d)([DM])(\d{3})\b/g, 'L0$1$2$3'); while (x.length > PW && /  /.test(x)) x = x.replace(/  (?=\S*\s*$)|  /, ' '); return x.slice(0, PW); });   // panel shows LyyDzzz
   lcd.textContent = rows.join('\n'); lcdLook();
-  $('leds').innerHTML = PLEDS.map(([n, c, f]) => { const st = !running ? '' : PX.lamp ? 'on' : f(); return `<div class="led ${st ? 'lit' : ''} ${st === 'blink' ? 'blink' : ''}" style="--c:${c}"><i></i>${n}</div>`; }).join('');
+  $('leds').innerHTML = (kdm ? KLEDS : PLEDS).map(([n, c, f]) => { const st = !running ? '' : PX.lamp ? 'on' : f(); return `<div class="led ${st ? 'lit' : ''} ${st === 'blink' ? 'blink' : ''}" style="--c:${c}"><i></i>${n}</div>`; }).join('');
   const dot = $('piezoDot'), txt = $('piezoTxt'); dot.className = 'dot';
   if (!running || PX.resetting) txt.textContent = running ? 'QUIET' : 'OFF';
   else if (!PSET.local || !PSET.piezo) txt.textContent = 'DISABLED';
@@ -4657,7 +4691,7 @@ function renderPanel() {
   else txt.textContent = 'QUIET';
   const c = t => PX.events.filter(e => e.type === t).length;
   $('evCount').textContent = `ALM ${c('FIRE ALARM')} · SUP ${c('SUPERVISORY')} · TBL ${c('TROUBLE')}`;
-  $('pnlCount').textContent = running ? 'CPU2-3030D · ON' : 'CPU2-3030D · OFF';
+  $('pnlCount').textContent = `${M.cpu} · ${running ? 'ON' : 'OFF'}`;
   ['kAck', 'kSil', 'kDrill', 'kReset', 'kPrev', 'kNext', 'kLamp'].forEach(id => $(id).disabled = !running);
 }
 setInterval(() => { if (running && !PX.lamp) renderPanel(); }, 1000);
@@ -5027,7 +5061,7 @@ function mobSelButtons(p, m) {
   m.append(mBtn(p.t === 'facp' ? 'สายภายในตู้ ›' : 'ตั้งค่า ›', () => setMV('props')));
   if (p.t !== 'facp') { m.append(mBtn('ลบ', () => modal('ลบอุปกรณ์', `<p>ลบ ${refdes(p)} และสายที่ต่ออยู่? (กด ↶ เพื่อย้อนกลับได้)</p>`, [['ยกเลิก', ''], ['ลบ', 'dng', () => { selP = p.id; delPart(); }]]), 'del')); [['◀', -1, 0], ['▲', 0, -1], ['▼', 0, 1], ['▶', 1, 0]].forEach(([t, dx, dy]) => m.append(mBtn(t, () => nudge(dx, dy), 'nud'))); }
 }
-function mobSel(p) { hint(`เลือก ${refdes(p)} · ${p.t === 'facp' ? 'ตู้ NFS2-3030' : label(p)}${p.t !== 'facp' ? ' · ลากตัวอุปกรณ์เพื่อย้าย (หรือแตะค้างที่อุปกรณ์ใดก็ได้แล้วลาก) · ปุ่มลูกศรเลื่อนทีละช่อง' : ''}`); }
+function mobSel(p) { hint(`เลือก ${refdes(p)} · ${p.t === 'facp' ? 'ตู้ ' + MD().name : label(p)}${p.t !== 'facp' ? ' · ลากตัวอุปกรณ์เพื่อย้าย (หรือแตะค้างที่อุปกรณ์ใดก็ได้แล้วลาก) · ปุ่มลูกศรเลื่อนทีละช่อง' : ''}`); }
 function mobWireBar(msg) {
   if (!document.body.classList.contains('mob') || !pending) return;
   const t = TERM[pending], m = mobStrip(msg && /ปล่อย|ลาก/.test(msg) ? msg : `ต่อสายจาก ${refdes(t.part)} ${t.lb || t.k} → แตะขั้วปลายทาง (สีเหลือง) หรือลากนิ้วไปที่ขั้ว`);
@@ -5466,6 +5500,7 @@ function exMarks() {
 const INST = {on:false, sc:null, t0:0, checks:0, last:null, obs:null, prev:null, timer:null, noHelp:true, done:false};
 const DETS = ['smoke', 'heat', 'multi', 'duct'];
 function instBase(kind) {
+  CARDS.model = '3030'; KM = null;
   parts = [{id:'P', t:'facp', x:20, y:20, n:1}]; wires = []; wseq = 1; alarm = null; selP = null; selW = null; pending = null; PROG = {};
   CARDS.loops = 0; CARDS.dvc = false; CARDS.aps = false; CARDS.sw = [];
   const b1 = addPart('bat', FW + 80, 1040), b2 = addPart('bat', FW + 260, 1040);
@@ -5752,6 +5787,338 @@ function appDialog() {
   }
   $('appBtn').addEventListener('click', appDialog);
 })();
+
+/* ================= NFS2-640 / NFS-320 (CPU2-640 board + KDM-R2) =================
+   Board, terminals and power after the Installation Manuals (NFS2-640 P/N 52741, NFS-320 P/N 52745):
+   TB1 AC, TB3 battery, TB4/TB5 Form-C relays, TB6-TB9 NAC 4..1 (ELR 2.2kΩ ½W), TB10 24V, TB11 ACS EIA-485,
+   TB13 SLC loop 1, J4 LEM-320 = SLC loop 2 (NFS2-640 only).
+   Front panel = KDM-R2 (80-character 2×40 LCD, 12 LEDs, 5 control keys, QWERTY keypad) after the
+   NFS2-640 Operations Manual (P/N 52743): ENTER → 1=PROGRAMMING 2=READ STATUS ENTRY, Read Status,
+   Status Change (password 11111), Programming (password 00000). The programming manual (52742) was not
+   available, so the programming menu offers Autoprogram, Clear, Check and Status Change; other items say so. */
+function kdmLayout() {
+  const nL = CARDS.loops + 1, cpuY = 40, cpuB = 480, acY = cpuB + 60;
+  return {kdm:true, nL, nLCM:1, rows:0, cpuY, cpuB, kdY:0, kdH:0, chY:cpuB, rowH:0, slot:() => ({x:0, y:0}), apsSlot:-1, ampsY:cpuB, acY, H:acY + 100};
+}
+function kdmTerms() {
+  const Y = facpLayout(), t = [], T_ = (k, lb, x, y, side, pol = '') => t.push([k, lb, x, y, side, pol]);
+  [['r', 30], ['t', 76], ['u', 130], ['y', 176]].forEach(([k, x]) => { T_(k + 'c', 'C', x, Y.cpuY, 't'); T_(k + 'no', 'NO', x + 13, Y.cpuY, 't'); T_(k + 'nc', 'NC', x + 26, Y.cpuY, 't'); });
+  T_('x+', '+24V', 236, Y.cpuY, 't', '+'); T_('x-', 'COM', 250, Y.cpuY, 't', '-');
+  T_('aa', 'A', 282, Y.cpuY, 't'); T_('ab', 'B', 296, Y.cpuY, 't');
+  [['b+', 'B+', 330], ['a+', 'A+', 344], ['b-', 'B−', 358], ['a-', 'A−', 372]].forEach(([q, lb, x]) => T_(`c1m${q}`, lb, x, Y.cpuY, 't', q[1]));
+  if (CARDS.loops >= 1) [['b+', 'B+', 412], ['a+', 'A+', 426], ['b-', 'B−', 440], ['a-', 'A−', 454]].forEach(([q, lb, x]) => T_(`c1e${q}`, lb, x, Y.cpuY, 't', q[1]));
+  for (let i = 1; i <= 4; i++) { const x = 40 + (i - 1) * 62; T_(`n${i}+`, 'B+', x, Y.cpuB, 'b', '+'); T_(`n${i}-`, 'B−', x + 16, Y.cpuB, 'b', '-'); }
+  T_('t+', 'BAT+', 300, Y.cpuB, 'b', '+'); T_('t-', 'BAT−', 316, Y.cpuB, 'b', '-');
+  T_('pL', 'L', 380, Y.cpuB, 'b'); T_('pN', 'N', 396, Y.cpuB, 'b'); T_('pG', 'G', 412, Y.cpuB, 'b');
+  T_('acL', 'L', 440, Y.acY + 22, 'l'); T_('acN', 'N', 440, Y.acY + 40, 'l'); T_('acG', 'G', 440, Y.acY + 58, 'l');
+  return t;
+}
+function drawKdm(g, real) {
+  const Y = facpLayout(), M = MD(), y0 = Y.cpuY;
+  if (!real) {
+    const blk = (x, y, w, h, ttl, cls = '') => { el('rect', {class:'blk ' + cls, x, y, width:w, height:h, rx:3}, g); el('text', {class:'blkttl', x:x + 8, y:y + 16}, g).textContent = ttl; };
+    el('text', {class:'ttl', x:12, y:20}, g).textContent = `${M.name} FIRE ALARM CONTROL PANEL`;
+    blk(16, y0, 528, Y.cpuB - y0, `${M.cpu} MAIN BOARD + CPS-24 (ON BOARD)`);
+    [['TB4 ALM/TBL', 26], ['TB5 SUP/SEC', 126], ['TB10 24V', 226], ['TB11 ACS', 274], ['TB13 SLC 1', 322]].forEach(([n, x]) => el('text', {class:'glabel', x, y:y0 + 40}, g).textContent = n);
+    if (CARDS.loops >= 1) el('text', {class:'glabel', x:404, y:y0 + 40}, g).textContent = 'LEM-320 SLC 2';
+    blk(40, y0 + 60, 480, 250, 'KDM-R2 · 80-CHARACTER DISPLAY / KEYPAD');
+    for (let i = 1; i <= 4; i++) el('text', {class:'glabel', x:28 + (i - 1) * 62, y:Y.cpuB - 22}, g).textContent = `TB${10 - i} NAC${i}`;
+    el('text', {class:'glabel', x:286, y:Y.cpuB - 22}, g).textContent = 'TB3 BAT'; el('text', {class:'glabel', x:372, y:Y.cpuB - 22}, g).textContent = 'TB1 AC';
+    blk(440, Y.acY, 100, 76, 'AC 220V IN');
+    return;
+  }
+  rr(g, 16, y0, 528, Y.cpuB - y0, 4, '#1f4f8f', '#0d2a52');
+  const tb = (x, w, n, lx) => { rr(g, x, y0 - 2, w, 14, 2, '#1d1f22', '#000'); rt(g, lx ?? x + w / 2, y0 + 24, n, 6.2, '#cfe1ff', {'text-anchor':'middle'}); };
+  tb(23, 86, 'TB4 ALARM · TROUBLE'); tb(123, 86, 'TB5 SUPV · SECURITY'); tb(229, 28, 'TB10 24V'); tb(275, 28, 'TB11 ACS'); tb(323, 56, 'TB13 SLC 1');
+  if (CARDS.loops >= 1) { rr(g, 400, y0 - 8, 66, 44, 3, '#1c6a37', '#0f3d1f'); rr(g, 405, y0 - 2, 56, 14, 2, '#1b1d20', '#000'); rt(g, 433, y0 + 24, 'LEM-320 SLC 2', 5.8, '#cfe8d3', {'text-anchor':'middle'}); rt(g, 433, y0 + 33, 'J4', 5.4, '#cfe8d3', {'text-anchor':'middle'}); }
+  else { rr(g, 400, y0 + 6, 66, 30, 3, 'none', '#4b6c9a', {'stroke-dasharray':'4 3'}); rt(g, 433, y0 + 24, M.maxLoops > 1 ? 'J4 LEM-320 (ว่าง)' : 'J4 NUP', 5.4, '#9fb6d9', {'text-anchor':'middle'}); }
+  rr(g, 486, y0 + 4, 40, 10, 2, '#e9e9e9', '#888'); rt(g, 506, y0 + 24, 'USB / TB12', 5.4, '#cfe1ff', {'text-anchor':'middle'});
+  // KDM-R2 keypad / display (mounted over the board)
+  const kx = 40, ky = y0 + 46;
+  rr(g, kx, ky, 480, 268, 6, '#e3e5e8', '#9aa1a9');
+  rt(g, kx + 10, ky + 14, 'KDM-R2', 7, '#4a5058', {'font-weight':700});
+  rr(g, kx + 120, ky + 14, 250, 38, 3, '#2b2f34', '#000'); rr(g, kx + 125, ky + 18, 240, 30, 2, '#b9dc4a', '#5b7a14');
+  el('text', {class:'cablcd', x:kx + 128, y:ky + 29, 'font-size':7.4, fill:'#22300a', style:"font-family:'VT323',ui-monospace,monospace", id:'cabLcd'}, g);
+  KLEDS.forEach(([n], i) => { const cx = kx + 14 + (i % 2) * 52, cy = ky + 28 + Math.floor(i / 2) * 12; el('circle', {cx, cy, r:2.6, fill:'#555', id:'cabLed' + i}, g); rt(g, cx + 5, cy + 2, n, 4, '#333'); });
+  ['ACKNOWLEDGE', 'SIGNAL SILENCE', 'DRILL', 'SYSTEM RESET', 'LAMP TEST'].forEach((n, i) => { rr(g, kx + 392, ky + 14 + i * 16, 78, 12, 2, i === 3 ? '#d23a3a' : '#f4f5f6', '#8a9097'); rt(g, kx + 431, ky + 22.5 + i * 16, n, 5, i === 3 ? '#fff' : '#333', {'text-anchor':'middle'}); });
+  const rows = ['1234567890', 'QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'];
+  rows.forEach((r, j) => [...r].forEach((c, i) => { rr(g, kx + 120 + i * 21 + j * 5, ky + 108 + j * 21, 17, 15, 2, '#f4f5f6', '#8a9097'); rt(g, kx + 128.5 + i * 21 + j * 5, ky + 118.5 + j * 21, c, 6.5, '#333', {'text-anchor':'middle'}); }));
+  ['DETECTOR *', 'MODULE #', 'OUTPUT &', 'BATTERY /', 'NEXT SEL', 'PREV SEL', 'ESC', 'ENTER'].forEach((n, i) => { rr(g, kx + 14 + (i % 2) * 50, ky + 108 + Math.floor(i / 2) * 21, 46, 15, 2, '#d9dce0', '#8a9097'); rt(g, kx + 37 + (i % 2) * 50, ky + 118 + Math.floor(i / 2) * 21, n, 4.8, '#333', {'text-anchor':'middle'}); });
+  rt(g, kx + 10, ky + 258, `${M.name} · ${M.cpu}`, 6.5, '#4a5058');
+  // lower board: on-board CPS-24 supply, NAC / battery / AC terminal blocks
+  rt(g, 26, Y.cpuB - 112, `${M.cpu} MAIN BOARD · CPS-24 POWER SUPPLY ON BOARD (3.0A STBY / 6.0A ALARM)`, 6.4, '#e8f0ff', {'font-weight':700});
+  rr(g, 440, Y.cpuB - 100, 86, 60, 3, '#1b1d20', '#000'); rt(g, 483, Y.cpuB - 66, 'TRANSFORMER', 6, '#9aa3ad', {'text-anchor':'middle'});
+  el('circle', {cx:430, cy:Y.cpuB - 92, r:3, fill:'#555', id:'cabAcLed'}, g); rt(g, 424, Y.cpuB - 89, 'AC', 5.5, '#cfe1ff', {'text-anchor':'end'});
+  for (let i = 1; i <= 4; i++) { const x = 40 + (i - 1) * 62; rr(g, x - 7, Y.cpuB - 12, 30, 14, 2, '#1d1f22', '#000'); rt(g, x + 8, Y.cpuB - 18, `TB${10 - i} NAC${i}`, 5.8, '#cfe1ff', {'text-anchor':'middle'});
+    rr(g, x - 2, Y.cpuB - 56, 18, 10, 1, '#f2f2f2', '#777'); rt(g, x + 7, Y.cpuB - 60, `SW${i}`, 5, '#cfe1ff', {'text-anchor':'middle'}); }
+  rt(g, 26, Y.cpuB - 72, 'SW1–SW4: BACKUP ALARM ต่อ NAC1–4', 5.4, '#cfe1ff');
+  rr(g, 293, Y.cpuB - 12, 30, 14, 2, '#1d1f22', '#000'); rt(g, 308, Y.cpuB - 18, 'TB3 BAT', 5.8, '#cfe1ff', {'text-anchor':'middle'});
+  rr(g, 373, Y.cpuB - 12, 46, 14, 2, '#1d1f22', '#000'); rt(g, 396, Y.cpuB - 18, 'TB1 AC', 5.8, '#cfe1ff', {'text-anchor':'middle'});
+  rr(g, 440, Y.acY, 100, 76, 3, '#2b2f34', '#000'); rt(g, 490, Y.acY - 6, 'AC 220V IN (จากตู้ไฟ)', 6.5, '#cfd3d8', {'text-anchor':'middle'});
+  rt(g, 500, Y.acY + 44, 'BREAKER ON', 6, '#8fd19e', {'text-anchor':'middle'});
+}
+// example systems for the 640 / 320
+function buildKdm(full) {
+  const two = full && MD().maxLoops > 1;
+  CARDS.loops = two ? 1 : 0; CARDS.dvc = false; CARDS.aps = false; CARDS.sw = [];
+  const A = (t, x, y, e) => addPart(t, x + FW - 300, y, e);
+  const iso1 = A('iso', 370, 175), s1 = A('smoke', 370, 30, {addr:1}), s2 = A('smoke', 520, 30, {addr:2}), iso2 = A('iso', 670, 175), h1 = A('heat', 670, 30, {addr:3});
+  const mm1 = A('mm', 880, 30, {addr:1}), mm2 = full ? A('mm', 880, 175, {addr:2}) : null, rm1 = A('rm', 880, 330, {addr:full ? 3 : 2});
+  const pull = A('pull', 1100, 20), e1 = A('eol47', 1110, 110), ahu = A('ahu', 1100, 350);
+  const n1 = A('hs', 370, 420), n2 = A('hs', 520, 420), e3 = A('eol22', 680, 425);
+  const n3 = A('hs', 370, 600), e4 = A('eol22', 520, 605), e5 = A('eol22', 680, 605), e6 = A('eol22', 830, 605);
+  const b1 = A('bat', 380, 820), b2 = A('bat', 560, 820);
+  const L = [];
+  const hop = [[slcTerm(1, 'b'), iso1.id + '.i'], [iso1.id + '.o', s1.id + '.s'], [s1.id + '.s', s2.id + '.s'], [s2.id + '.s', iso2.id + '.i'], [iso2.id + '.o', h1.id + '.s']];
+  const mods = [h1, mm1, ...(mm2 ? [mm2] : []), rm1];
+  for (let i = 0; i < mods.length - 1; i++) hop.push([mods[i].id + '.s', mods[i + 1].id + '.s']);
+  if (full) hop.push([rm1.id + '.s', slcTerm(1, 'a')]);
+  for (const [a, b] of hop) for (const pol of ['+', '-']) L.push(W(a + pol, b + pol));
+  for (const pol of ['+', '-']) {
+    L.push(W('P.n1' + pol, n1.id + '.' + pol), W(n1.id + '.' + pol, n2.id + '.' + pol), W(n2.id + '.' + pol, end(e3, pol)));
+    L.push(W('P.n2' + pol, n3.id + '.' + pol), W(n3.id + '.' + pol, end(e4, pol)));
+    L.push(W('P.n3' + pol, end(e5, pol)), W('P.n4' + pol, end(e6, pol)));
+  }
+  L.push(W(mm1.id + '.i+', pull.id + '.c1', 'red'), W(pull.id + '.c1', e1.id + '.a', 'red'), W(mm1.id + '.i-', pull.id + '.c2', 'blk'), W(pull.id + '.c2', e1.id + '.b', 'blk'));
+  L.push(W(rm1.id + '.c', ahu.id + '.r1'), W(rm1.id + '.nc', ahu.id + '.r2'));
+  L.push(W('P.t+', b1.id + '.+'), W(b1.id + '.-', b2.id + '.+'), W(b2.id + '.-', 'P.t-'));
+  if (full) {
+    const tam = A('tamper', 1100, 185), e7 = A('eol47', 1110, 270);
+    L.push(W(mm2.id + '.i+', tam.id + '.c1', 'red'), W(tam.id + '.c1', e7.id + '.a', 'red'), W(mm2.id + '.i-', tam.id + '.c2', 'blk'), W(tam.id + '.c2', e7.id + '.b', 'blk'));
+    if (two) {
+      const a1 = A('smoke', 1330, 30, {loop:2, addr:1}), a2 = A('multi', 1330, 170, {loop:2, addr:2}), a3 = A('duct', 1500, 170, {loop:2, addr:3});
+      for (const pol of ['+', '-']) L.push(W(slcTerm(2, 'b') + pol, a1.id + '.s' + pol), W(a1.id + '.s' + pol, a2.id + '.s' + pol), W(a2.id + '.s' + pol, a3.id + '.s' + pol));
+    }
+    const an = A('ann', 1330, 420, {addr:1});
+    L.push(W('P.aa', an.id + '.a'), W('P.ab', an.id + '.b'), W('P.x+', an.id + '.v+'), W('P.x-', an.id + '.v-'));
+  }
+  return L;
+}
+function setModel(m) {
+  if (!MODELS[m] || m === MODEL()) return;
+  if (EX.on || INST.on) { hint('ออกจากโหมดฝึกก่อนจึงเปลี่ยนรุ่นตู้ได้'); renderCards(); return; }
+  const internal = wires.some(w => isInternal(w.a) && isInternal(w.b));
+  const before = wires.length;
+  unwireInternal();
+  CARDS.model = m; clampModel(); KM = null;
+  rebuildTerms(); wires = wires.filter(w => TERM[w.a] && TERM[w.b]);
+  const lost = before - wires.length;
+  if (internal) wireInternal();
+  changed();
+  hint(`เปลี่ยนเป็นตู้ ${MD().name} แล้ว` + (MD().kdm ? ' · NAC 4 วงจรบนบอร์ด (TB6–TB9) ต้องมี EOL 2.2kΩ ทุกวงจรรวมวงจรที่ไม่ใช้ · หน้าตู้เป็น KDM-R2 จอ 2 บรรทัด' : '') + (lost > (internal ? 3 : 0) ? ` · สายที่ต่อกับขั้วที่ไม่มีในรุ่นนี้ถูกลบ` : ''));
+}
+
+/* ---------- KDM-R2 front panel ---------- */
+const KLEDS = [
+  ['POWER', '#3fd16f', () => 'on'],
+  ['FIRE ALARM', '#ff2a3d', () => punacked('FIRE ALARM') ? 'blink' : phas('FIRE ALARM') ? 'on' : ''],
+  ['PRE-ALARM', '#ff2a3d', () => punacked('PREALARM') ? 'blink' : phas('PREALARM') ? 'on' : ''],
+  ['SECURITY', '#3d8bff', () => ''],
+  ['SUPERVISORY', '#ffc93a', () => punacked('SUPERVISORY') ? 'blink' : phas('SUPERVISORY') ? 'on' : ''],
+  ['SYSTEM TROUBLE', '#ffc93a', () => punacked('TROUBLE') ? 'blink' : phas('TROUBLE') ? 'on' : ''],
+  ['SIGNALS SILENCED', '#ffc93a', () => PX.silenced ? 'on' : ''],
+  ['POINT DISABLED', '#ffc93a', () => Object.values(PROG).some(p => !p.on) ? 'on' : ''],
+  ['CONTROLS ACTIVE', '#ffc93a', () => (PX.drill || (phas('FIRE ALARM') && !PX.silenced) || (lastOut && lastOut.on && lastOut.on.size)) ? 'on' : ''],
+  ['PRE-DISCHARGE', '#ff2a3d', () => ''],
+  ['DISCHARGE', '#ff2a3d', () => ''],
+  ['ABORT ACTIVE', '#ffc93a', () => ''],
+];
+var KM = null;   // KDM-R2 menu state, null = event / system-normal display
+const KPW = {prog:'00000', stat:'11111'};
+const kT = (t = nowD()) => { let h = t.getHours(); const ap = h >= 12 ? 'P' : 'A'; h = h % 12 || 12; return `${pz(h)}:${pz(t.getMinutes())}${ap} ${pz(t.getMonth() + 1)}${pz(t.getDate())}${pz(t.getFullYear() % 100)}`; };
+const kDay = (t = nowD()) => ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][t.getDay()];
+const kAddr = k => { const m = /^L(\d+)([DM])(\d{3})$/.exec(k || ''); return m ? m[1] + m[2] + m[3] : (k || ''); };
+const K2 = (a, b) => [PL(a), PL(b)];
+const kStatus = s => ({'NO ANSWER':'NO ANS', 'MISMAT HDWE TYPE':'INVREP', 'DISABLED':'DISABL', 'OPEN CIRCUIT':'OPEN', 'SHORT CIRCUIT':'SHORT'})[s] || s;
+function kEvent(e) {
+  const tag = {'FIRE ALARM':'ALARM:', SUPERVISORY:'ACTIVE', PREALARM:'PREALM', TROUBLE:'TROUBL'}[e.type];
+  const key = ptKey(e.l3 || '') || ptKey(e.l2 || '');
+  if (key) {
+    const pr = PROG[key] || {}, rest = e.type === 'TROUBLE' ? kStatus(e.l2.slice(key.length).trim()) : '';
+    const t2 = rest === 'DISABL' ? 'DISABL' : tag;
+    return [PL(`${t2} ${(pr.type || e.l1 || '').padEnd(12)} ${pr.label || ''}`), PL(`${pr.ext ? pr.ext.slice(0, 12) + '  ' : ''}${rest && rest !== 'DISABL' ? rest + '  ' : ''}Z${pz(pr.zone || 0, 3)}`, `${kT(e.t)} ${kAddr(key)}`)];
+  }
+  const nac = /^B0(\d) (.*)$/.exec(e.l2 || '');
+  if (nac) return [PL(`${tag} CONTROL      NAC CIRCUIT ${nac[1]}`), PL(kStatus(nac[2]), `${kT(e.t)} B0${nac[1]}`)];
+  if (e.type === 'TROUBLE') return [PL('TROUBL IN SYSTEM'), PL((e.l2 || '').slice(0, 25), kT(e.t))];
+  return [PL(`${tag} ${e.l1 || ''} ${e.l2 || ''}`), PL(e.l3 || '', kT(e.t))];
+}
+function kBattery() {
+  const b = result ? analyzeBat('P.t+', 'P.t-') : {volts:0};
+  const v = b.volts !== 24 ? '00.00' : result.acOK ? '27.48' : '25.20', a = b.volts !== 24 || !result.acOK ? '00.00' : '00.06';
+  PX.flash = {lines:[`Battery Voltage: ${v}V`, `Charger Current: ${a}A`], until:Date.now() + 4000}; renderPanel(); setTimeout(renderPanel, 4050);
+}
+function kParse(s) {
+  s = s.toUpperCase().replace(/[\s,]/g, '');
+  let m = /^([*#])(\d)[DM]?(\d{1,3})$/.exec(s) || /^()(\d)([DM])(\d{1,3})$/.exec(s);
+  if (m && m.length === 4) return `L${+m[2]}${m[1] === '#' ? 'M' : 'D'}${pz(+m[3], 3)}`;
+  if (m) return `L${+m[2]}${m[3]}${pz(+m[4], 3)}`;
+  if ((m = /^&B?(\d{1,2})$/.exec(s)) && +m[1] >= 1 && +m[1] <= 4) return 'B' + pz(+m[1]);
+  if ((m = /^Z(\d{1,3})$/.exec(s))) return 'Z' + pz(+m[1]);
+  return null;
+}
+function kPointLines(ref) {
+  if (/^B0[1-4]$/.test(ref)) {
+    const i = +ref[2], tr = PX.events.find(e => e.type === 'TROUBLE' && e.l2.startsWith(ref + ' '));
+    const on = lastOut !== undefined && result && running && (PX.drill || (phas('FIRE ALARM') && !PX.silenced));
+    return [PL(`${tr ? 'TROUBL' : on ? 'ON ' : 'OFF'} CONTROL  NAC CIRCUIT ${i}`), PL(`Z000  *OW${tr ? '  ' + kStatus(tr.l2.slice(4)) : ''}`, ref)];
+  }
+  if (/^Z\d+$/.test(ref)) {
+    const z = +ref.slice(1), on = PX.events.some(e => e.type !== 'TROUBLE' && PROG[ptKey(e.l3 || '')] && (PROG[ptKey(e.l3)].zmap || []).includes(z));
+    return [PL(`${on ? 'ON ' : 'OFF'} SOFTWARE ZONE`), PL('', ref)];
+  }
+  const pr = PROG[ref];
+  if (!pr) return [PL('POINT NOT INSTALLED'), PL('', kAddr(ref))];
+  const ev = PX.events.filter(e => ptKey(e.l3 || '') === ref || ptKey(e.l2 || '') === ref);
+  const det = isDet(ref), ctl = pr.mtype === 'CONTROL' || ['cm', 'rm'].includes(pr.t);
+  const p = partAt(ref);
+  let st = !pr.on ? 'DISABL' : ev.find(e => e.type === 'FIRE ALARM') ? 'ALARM' : ev.find(e => e.type === 'SUPERVISORY') ? 'ACTIVE' : ev.find(e => e.type === 'PREALARM') ? 'PREALM' : ev.find(e => e.type === 'TROUBLE') ? 'TROUBL' : ctl ? (lastOut && p && lastOut.on.has(p.id) ? 'ON' : 'OFF') : 'NORMAL';
+  const val = det ? `${pz(p && p.act ? 100 : (p && p.dirt ? Math.min(99, Math.round(p.dirt / 10)) : 1), 3)}%` : ctl ? '*O*' : '';
+  return [PL(`${st.padEnd(7)}${(pr.type || '').padEnd(13)}${pr.label || ''}`), PL(`${pr.ext ? pr.ext.slice(0, 12) + '  ' : ''}Z${pz(pr.zone || 0, 3)}`, `${val} ${kAddr(ref)}`)];
+}
+function kRefs() { return [...keysSorted(), 'B01', 'B02', 'B03', 'B04']; }
+function kHist(alarmOnly) { return PX.log.filter(x => !alarmOnly || x.type === 'FIRE ALARM'); }
+function kdmScreen() {
+  if (PX.resetting) return K2('SYSTEM RESET', 'PLEASE WAIT');
+  if (PX.flash && Date.now() < PX.flash.until) return K2(PX.flash.lines[0], PX.flash.lines[1]);
+  if (KM) return kMenu();
+  if (!PX.events.length) return PX.drill ? K2('MANUAL EVACUATE  (DRILL)', `${kT()} ${kDay()}`) : K2(`SYSTEM NORMAL        ${kT()} ${kDay()}`, '');
+  const n = PX.events.length, un = PX.events.findIndex(e => !e.acked);
+  const i = un >= 0 ? Math.min(PX.view, n - 1) : (PX.view + Math.floor(Date.now() / 3000)) % n;   // acknowledged events step every 3 s
+  return kEvent(PX.events[i]);
+}
+function kMenu() {
+  const P = KM;
+  switch (P.scr) {
+    case 'main': return K2('1=PROGRAMMING        2=READ STATUS ENTRY', ' (ESCAPE TO ABORT)');
+    case 'pw': return K2('ENTER PROG OR STAT PASSWORD, THEN ENTER.', ` (ESCAPE TO ABORT)     ${'*'.repeat(P.buf.length)}`);
+    case 'prog': return K2('0=CLR 1=AUTO 2=POINT 3=PASSWD 4=MESSAGE', '5=ZONE 6=SPL 7=SYSTEM 8=CHECK 9=STATUS');
+    case 'stat': return K2('1=DISABL 2=ALM/PREALM 3=CLR VER 4=CLR HST', '5=ALERT/ACTION        (ESCAPE TO ABORT)');
+    case 'rs': return K2('READ POINT=0 HIST=2 ALARM HIST=4 <ENTER>', 'PRNT POINT=1 HIST=3 ALARM HIST=5 <ENTER>');
+    case 'rp': case 'dis': return P.buf ? K2(P.scr === 'dis' ? 'DISABLE/ENABLE  *LDAAA #LMAAA &AA' : 'ZONE=Z,AA,E   DETECTOR=*,LDAAA,E', `ENTRY: ${P.buf}_`) : K2(P.scr === 'dis' ? 'DISABLE/ENABLE: ENTER POINT, THEN ENTER' : 'ZONE=Z,AA,E   DETECTOR=*,LDAAA,E', P.scr === 'dis' ? 'DETECTOR=*,LDAAA  MODULE=#,LMAAA' : 'MODULE=#,LMAA,E   OUTPUT CKT=&,AA,E');
+    case 'pt': return kPointLines(P.ref);
+    case 'disPt': { const l = kPointLines(P.ref); return [l[0], PL(`1=DISABLE 2=ENABLE`, kAddr(P.ref))]; }
+    case 'hist': {
+      const L = kHist(P.alarm);
+      if (!L.length) return K2('HISTORY EMPTY  (ESCAPE TO ABORT)', '');
+      if (P.i < 0) return K2(P.alarm ? 'ALARM HISTORY START (ESCAPE TO ABORT)' : 'EVENT HISTORY START', P.alarm ? `ALARMS IN HIST: ${pz(L.length, 3)}` : `EVENTS IN HISTORY: ${pz(L.length, 3)}`);
+      const x = L[Math.min(P.i, L.length - 1)];
+      return K2(`${({'FIRE ALARM':'ALARM:', SUPERVISORY:'ACTIVE', PREALARM:'PREALM', TROUBLE:'TROUBL', CLEARED:'CLR', INFO:'', ACK:'', SILENCE:'', RESET:'', DRILL:''})[x.type] ?? x.type} ${x.text}`.trim(), `${pz(P.i + 1, 3)}/${pz(L.length, 3)}  ${kT(x.t)}`);
+    }
+    case 'tot': {
+      const c = n => { const ks = Object.keys(PROG).filter(k => k.startsWith(`L${n}`)); return `${pz(ks.filter(isDet).length, 3)}Dets,${pz(ks.length - ks.filter(isDet).length, 3)}Mods`; };
+      return K2(`L1:${c(1)}  L2:${c(2)}`, 'Panel Outputs: 64  Bells: 04');
+    }
+    case 'autoRun': return K2('AUTOPROGRAM', 'PLEASE WAIT...');
+    case 'auto': return K2(`L1:${pz(P.st[1].d, 3)}Dets,${pz(P.st[1].m, 3)}Mods  L2:${pz(P.st[2].d, 3)}Dets,${pz(P.st[2].m, 3)}Mods`, 'Bells: 04  ENTER=ACCEPT  ESC=ABORT');
+    case 'conf': return K2(P.q, 'PRESS Y=YES  N=NO');
+    case 'msg': return K2(P.lines[0], P.lines[1] || '');
+  }
+  return K2('', '');
+}
+const kGo = (scr, extra = {}) => { KM = {scr, back:KM, level:KM && KM.level, ...extra}; renderPanel(); };
+const kMsg = (a, b, back) => { KM = {scr:'msg', lines:[a, b], back:back === undefined ? KM : back, level:KM && KM.level}; renderPanel(); };
+function kAuto() {
+  KM = {scr:'autoRun', back:KM, level:KM.level}; renderPanel();
+  setTimeout(() => {
+    if (!KM || KM.scr !== 'autoRun') return;
+    const st = {1:{d:0, m:0}, 2:{d:0, m:0}}, list = [];
+    for (const L of loopsList()) {
+      const sc = result.scan[L.n] || {found:[]}, seen = new Set();
+      for (const p of sc.found) {
+        const k = `L${L.n}${T(p).addrType}${pz(p.addr, 3)}`; seen.add(k); st[L.n][T(p).addrType === 'D' ? 'd' : 'm']++;
+        if (!PROG[k]) list.push({kind:'new', k, p, loop:L.n}); else if (!TYPECODES[p.t].includes(PROG[k].type)) list.push({kind:'mismatch', k, p});
+      }
+      Object.keys(PROG).filter(k => new RegExp(`^L${L.n}[DM]`).test(k) && !seen.has(k)).forEach(k => list.push({kind:'missing', k}));
+    }
+    KM = {...KM, scr:'auto', st, list}; renderPanel();
+  }, 1500);
+}
+function kAutoAccept() {
+  for (const it of KM.list) {
+    if (it.kind === 'new') apAdd(it);
+    else if (it.kind === 'mismatch') { PROG[it.k] = defaultEntry(it.p); if (running) startInit(it.p, 'CHANGED'); }
+    else delete PROG[it.k];
+  }
+  plog('INFO', 'PROGRAM CHANGE 1=AUTOPROGRAM'); save(); render();
+  kMsg('AUTOPROGRAM COMPLETE', `${KM.list.length} CHANGE(S)`, {scr:'prog', back:null, level:'prog'});
+}
+function kdmKey(k) {
+  if (!running) { needPower(); return; }
+  if (PX.resetting) return;
+  if (!KM) {
+    if (k === 'ENTER') { if (PX.events.some(e => e.type === 'FIRE ALARM' && !e.acked)) { pflash('ACKNOWLEDGE ALARMS FIRST'); return; } kGo('main'); }
+    else if (k === '/') kBattery();
+    else if (['UP', 'PREV', '-'].includes(k)) $('kPrev').click();
+    else if (['DOWN', 'NEXT', '+'].includes(k)) $('kNext').click();
+    return;
+  }
+  const P = KM;
+  if (k === 'ESC') { KM = P.scr === 'msg' && P.back && P.back.level ? P.back : null; if (!KM && P.level) plog('INFO', P.level === 'prog' ? 'PROGRAMMING EXITED' : 'STATUS CHANGE EXITED'); render(); return; }   // ESCAPE aborts to the event / normal display
+  const step = d => { const L = kRefs(), i = L.indexOf(P.ref); KM = {...P, ref:L[(i + d + L.length) % L.length]}; renderPanel(); };
+  switch (P.scr) {
+    case 'main': if (k === '1') kGo('pw', {buf:''}); else if (k === '2') kGo('rs'); break;
+    case 'pw':
+      if (/^\d$/.test(k)) { if (P.buf.length < 5) P.buf += k; renderPanel(); }
+      else if (k === 'BKSP') { P.buf = P.buf.slice(0, -1); renderPanel(); }
+      else if (k === 'ENTER') {
+        if (P.buf === KPW.prog) { plog('INFO', 'PROGRAMMING ENTERED'); KM = {scr:'prog', back:null, level:'prog'}; render(); }
+        else if (P.buf === KPW.stat) { plog('INFO', 'STATUS CHANGE ENTERED'); KM = {scr:'stat', back:null, level:'stat'}; render(); }
+        else { plog('INFO', 'INVALID PASSWORD'); kMsg('INVALID PASSWORD', ' (ESCAPE TO ABORT)', null); }
+      }
+      break;
+    case 'prog':
+      if (k === '0') kGo('conf', {q:'CLEAR ENTIRE PROGRAM? (Y=YES, N=NO)', yes:() => { PROG = {}; plog('INFO', 'PROGRAM CHANGE 0=CLEAR'); save(); render(); kMsg('PROGRAM CLEARED', '', {scr:'prog', back:null, level:'prog'}); }});
+      else if (k === '1') kAuto();
+      else if (k === '8') { const miss = Object.keys(PROG).filter(kk => !partAt(kk)).length; kMsg(miss ? `CHECK PRG: ${pz(miss, 3)} POINT(S) NOT FOUND` : 'CHECK PRG: NO ERRORS', miss ? 'RUN 1=AUTO TO UPDATE' : ''); }
+      else if (k === '9') kGo('stat');
+      else if (/^[2-7]$/.test(k)) kMsg(`${['', '', '2=POINT', '3=PASSWD', '4=MESSAGE', '5=ZONE LABEL', '6=SPL FUNCT', '7=SYSTEM'][+k]}: NOT IN SIMULATOR`, 'USE PROGRAM EDITOR (แก้โปรแกรม)');
+      break;
+    case 'stat':
+      if (k === '1') kGo('dis', {buf:''});
+      else if (k === '3') { parts.forEach(p => p.vcount = 0); plog('INFO', 'VERIFICATION COUNTERS CLEARED'); kMsg('VERIFICATION COUNTERS CLEARED', ''); }
+      else if (k === '4') kGo('conf', {q:'CLEAR HISTORY? (Y=YES, N=NO)', yes:() => { PX.log = []; plog('INFO', 'HISTORY CLEARED'); render(); kMsg('HISTORY CLEARED', '', {scr:'stat', back:null, level:KM.level}); }});
+      else if (k === '2' || k === '5') kMsg(`${k === '2' ? '2=ALM/PREALM' : '5=ALERT/ACTION'}: NOT IN SIMULATOR`, '');
+      break;
+    case 'rs':
+      if (k === '0') kGo('rp', {buf:''});
+      else if (k === '2' || k === '4') kGo('hist', {alarm:k === '4', i:-1});
+      else if (k === 'A') kGo('tot');
+      else if (['1', '3', '5'].includes(k)) kMsg(PSET.printer === 'NONE' ? 'PRINTER NOT INSTALLED' : 'PRINTING...', '');
+      break;
+    case 'rp': case 'dis':
+      if (k === 'BKSP') { P.buf = P.buf.slice(0, -1); renderPanel(); }
+      else if (k === 'ENTER') { const ref = kParse(P.buf); if (!ref) { P.buf = ''; pflash('INVALID ENTRY', 'EX: *1D001  #1M001  &01  Z01'); return; } if (P.scr === 'dis' && /^Z/.test(ref)) { pflash('ENTER A POINT OR NAC'); return; } kGo(P.scr === 'dis' ? 'disPt' : 'pt', {ref}); }
+      else if (k.length === 1 && P.buf.length < 8) { P.buf += k; renderPanel(); }
+      break;
+    case 'pt': if (['UP', 'PREV', '-'].includes(k)) step(-1); else if (['DOWN', 'NEXT', '+', 'ENTER'].includes(k)) step(1); break;
+    case 'disPt': {
+      if (k !== '1' && k !== '2') break;
+      const on = k === '2';
+      if (/^B0/.test(P.ref)) { kMsg('NAC DISABLE: NOT IN SIMULATOR', ''); break; }
+      const pr = PROG[P.ref]; if (!pr) { kMsg('POINT NOT INSTALLED', ''); break; }
+      pr.on = on; plog('INFO', `${P.ref} ${on ? 'ENABLED' : 'DISABLED'}`); save(); render(); renderPanel();
+      break;
+    }
+    case 'hist': { const n = kHist(P.alarm).length; if (['DOWN', 'NEXT', '+', 'ENTER'].includes(k)) P.i = Math.min(n - 1, P.i + 1); else if (['UP', 'PREV', '-'].includes(k)) P.i = Math.max(-1, P.i - 1); renderPanel(); break; }
+    case 'auto': if (k === 'ENTER') kAutoAccept(); break;
+    case 'conf': if (k === 'Y') P.yes(); else if (k === 'N') { KM = P.back; renderPanel(); } break;
+    case 'msg': KM = P.back; renderPanel(); break;
+  }
+}
+let kbModel = null;
+function buildKeypad() {
+  const m = isKdm() ? 'kdm' : '3030'; if (kbModel === m) return; kbModel = m;
+  const k = (lb, key, cls = '') => `<button class="kp ${cls}" type="button" data-key="${key ?? lb}" aria-label="${lb}">${lb}</button>`;
+  const row = chars => chars.split('').map(c => k(c)).join('');
+  if (m === 'kdm') $('keypad').innerHTML = row('1234567890') + row('QWERTYUIOP') + '<span class="gap"></span>' + row('ASDFGHJKL') + '<span class="gap"></span>' +
+    k('ESC', 'ESC', 'esc w3') + row('ZXCVBNM') + k('⌫', 'BKSP', 'fn w3') +
+    k('DETECTOR *', '*', 'fn w4') + k('MODULE #', '#', 'fn w4') + k('OUTPUT &', '&', 'fn w4') + k('BATTERY /', '/', 'fn w4') + k('SPACE', ' ', 'fn w4') +
+    k('PREV SEL −', 'PREV', 'fn w6') + k('NEXT SEL +', 'NEXT', 'fn w6') + k('▲', 'UP', 'fn w4') + k('▼', 'DOWN', 'fn w4') + k('ENTER', 'ENTER', 'ent w20');
+  else $('keypad').innerHTML = row('1234567890') + row('QWERTYUIOP') + '<span class="gap"></span>' + row('ASDFGHJKL') + '<span class="gap"></span>' +
+    k('ESC', 'ESC', 'esc w3') + row('ZXCVBNM') + k('⌫', 'BKSP', 'fn w3') + row(',().:/-*#+') +
+    k('PREV SEL', 'PREV', 'fn w3') + k('NEXT SEL', 'NEXT', 'fn w3') + k('SPACE', ' ', 'fn w6') + k('◄', 'LEFT', 'fn') + k('▲', 'UP', 'fn') + k('▼', 'DOWN', 'fn') + k('►', 'RIGHT', 'fn') + k('ENTER', 'ENTER', 'ent w20');
+}
 
 /* ================= boot ================= */
 hint();
