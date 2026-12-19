@@ -210,6 +210,8 @@ table.erc td.ic{width:22px;text-align:center;font-weight:700}
 .insp p{font-size:.8rem;color:var(--chrome-muted);margin:0}
 .kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center;font-size:.8rem}
 .kv dt{color:var(--chrome-muted)} .kv dd{margin:0;font-family:var(--font-mono);font-size:.78rem;overflow-wrap:anywhere}
+.kv .kvchk{display:flex;gap:6px;align-items:flex-start;font-size:.76rem;line-height:1.35;cursor:pointer}
+.kv .kvchk input{width:auto;margin:2px 0 0;flex:none}
 .kv input,.kv select,.shortrow select{border:1px solid var(--chrome-line);border-radius:4px;padding:3px 6px;background:var(--chrome-3);font-family:var(--font-mono);font-size:.8rem;width:100%}
 .btn{border:1px solid var(--chrome-line);background:var(--chrome-3);border-radius:5px;padding:4px 10px;font-size:.78rem;cursor:pointer}
 .btn:hover{border-color:var(--chrome-muted)}
@@ -787,10 +789,10 @@ svg.board .term.snap .hit{fill:rgba(63,209,111,.28)}
     <li><b>บนโทรศัพท์</b>: ต่อสายโดยลากนิ้วจากขั้วสกรูไปยังขั้วปลายทาง (ขั้วที่ใกล้นิ้วขึ้นสีเขียว ปล่อยนิ้วเพื่อต่อ เลื่อนแผ่นงานให้อัตโนมัติเมื่อลากไปขอบจอ) หรือแตะขั้วแรกแล้วแตะขั้วปลายทาง (ขั้วทั้งหมดเปลี่ยนเป็นสีเหลือง) · ซูมด้วยการถ่างสองนิ้ว (ซูมรอบนิ้วและเลื่อนพร้อมกันได้) แตะสองครั้งที่พื้นว่างเพื่อซูมเข้า/ออก หรือปุ่ม − % + ⤢ มุมซ้ายล่าง ซูมได้ถึง 300% · แตะอุปกรณ์แล้วจะมีปุ่ม พ่นควัน/ดึง/สั่งทำงาน, ตั้งค่า, ลบ · ย้ายอุปกรณ์: แตะค้างที่อุปกรณ์ตัวไหนก็ได้ประมาณครึ่งวินาที (เครื่องสั่นเบาๆ) แล้วลาก หรือลากอุปกรณ์ที่เลือกอยู่ได้ทันที ลากไปขอบจอแผ่นงานจะเลื่อนตาม ถ้ากรอบขึ้นสีแดงแปลว่าทับอุปกรณ์อื่น ปล่อยแล้วจะเลื่อนไปช่องว่างที่ใกล้ที่สุด ปุ่ม ◀ ▲ ▼ ▶ ในแถบล่างเลื่อนทีละช่อง (คอมพิวเตอร์ใช้ปุ่มลูกศร, Shift = 5 ช่อง) · ปุ่มหมุน Address ต้องเลือกอุปกรณ์ก่อนจึงจะหมุนได้ (กันแตะโดนพลาด)</li>
     <li><b>อ่านสายง่ายขึ้น</b>: สายของวงจรต่างกันจะถูกแยกเป็นช่องขนานห่างกัน ไม่วิ่งทับกันและไม่ผ่านตัวอุปกรณ์ · จุดที่สายข้ามกันโดยไม่ต่อถึงกัน สายแนวนอนจะโค้งข้าม (hop) ส่วนจุดที่ต่อกันจริงจะอยู่ที่ขั้วสกรูและมีจุดกลมทึบ · ชี้เมาส์ที่สายหรือขั้ว (หรือแตะเลือกสาย/อุปกรณ์บนมือถือ) วงจรนั้นทั้งเส้นจะเด่นขึ้นและสายอื่นจางลง</li>
     <li><b>ตู้แบบของจริง (CAB-4 + CHS-4L) และสายภายในตู้</b>: CPU2-3030D + คีย์บอร์ด/จอ (TB4 Alarm, TB3 Trouble, TB2 Supervisory, TB1 Security, TB7 ACS ที่ขอบบน · J13 Power, J7 SLC Data ที่ขอบล่าง) · DVC-KD + กล่องไมค์/หูโทรศัพท์ (ถ้าติด DVC) · CHS-4L: LCM-320 (LEM-320 ติดด้านหลัง) TB1 = B+ A+ B− A− · APS2-6R (เลือกติด) · AMPS-24 + CPS-24E ด้านล่าง และขั้ว AC 220V IN · ต้องต่อเอง: สาย 75637 J13 ↔ AMPS-24 MAIN 24V (ไม่ต่อ = ตู้ดับ) · สายแพ 75565 J7 → J1 (Data in) ของ LCM ตัวแรก, J3 (Data out) → J1 ตัวถัดไป (ไม่ต่อ = LOOP x-y COMM FAILURE) · AC L/N/G → CPS-24E (ไม่มี AC แต่มีแบต = AC FAIL) · ตั้ง SW1 บน LCM เป็น Loop 1, 3, 5, 7, 9 ห้ามซ้ำ (LEM ได้เลขถัดไป) · สายภาคสนามออกทางรางสายด้านขวาของตู้ · คลิกตู้เพื่อ "ต่อสายภายในตู้ให้อัตโนมัติ" หรือ "ถอดสายภายในตู้ (ฝึกต่อเอง)"</li>
-    <li><b>FlashScan / CLIP (SLC Wiring Manual 1.5, 1.9 · Programming Manual 3.3.4, ภาคผนวก F)</b>: ตั้งที่ PANEL PROGRAM › MORE › LOOP CONFIGURATION (DETECTOR POLL / MODULE POLL / RAPID POLL / BLINK MODE) · FlashScan ถามเป็นกลุ่ม พบข้อมูลใหม่จึงถามตัวนั้นตรงๆ (ตอบสนองเร็ว) · CLIP ถามทีละ Address และใช้ Address ได้แค่ 01–99 (เกินนั้นตู้แจ้ง NO ANSWER) เกิน 99 จุดตอบสนองช้า · ไฟ LED บนอุปกรณ์ตามตาราง 1.4: FlashScan ปกติกะพริบเขียว / CLIP กะพริบแดง (Control module กะพริบเขียว) · Alarm แดงค้าง · Control module ทำงานเขียวค้าง · Prealarm (FlashScan) เขียวค้าง · BLINK MODE OFF ไฟหัวและ Monitor ดับ · Walk Test แบบ FlashScan กะพริบเลข Address (37 = 3 ครั้ง เว้น 7 ครั้ง) · ทดสอบหัวเป็นระยะ ไฟเขียวค้างไม่กี่วินาที · หัวที่เพิ่ง Autoprogram เพิ่ม/เปลี่ยน หรือกลับมาจาก NO ANSWER ต้อง Initialize ~2.5 นาที (เขียวค้าง ไม่รายงานเหตุ ตู้ขึ้น SYSTEM INITIALIZATION) · แท็บ "SLC Poll" แสดงการถามจริงแบบเคลื่อนไหวและเวลาที่ตู้ใช้รับรู้เหตุ (ตัวเลขเวลาเป็นค่าสาธิต คู่มือไม่ได้ระบุ)</li>
+    <li><b>FlashScan / CLIP (SLC Wiring Manual 1.5, 1.9 · Programming Manual 3.3.4, ภาคผนวก F)</b>: ตั้งที่ PANEL PROGRAM › MORE › LOOP CONFIGURATION (DETECTOR POLL / MODULE POLL / RAPID POLL / BLINK MODE) · FlashScan ถามเป็นกลุ่ม พบข้อมูลใหม่จึงถามตัวนั้นตรงๆ (ตอบสนองเร็ว) · CLIP ถามทีละ Address และใช้ Address ได้แค่ 01–99 (เกินนั้นตู้แจ้ง NO ANSWER) เกิน 99 จุดตอบสนองช้า · ไฟ LED บนอุปกรณ์ตามตาราง 1.4: FlashScan ปกติกะพริบเขียว / CLIP กะพริบแดง (Control module กะพริบเขียว) · Alarm แดงค้าง · Control module ทำงานเขียวค้าง · Prealarm (FlashScan) เขียวค้าง · BLINK MODE OFF ไฟหัวและ Monitor ดับ · Walk Test แบบ FlashScan กะพริบเลข Address (37 = 3 ครั้ง เว้น 7 ครั้ง) · ทดสอบหัวเป็นระยะ ไฟเขียวค้างไม่กี่วินาที · หัวที่เพิ่ง Autoprogram เพิ่ม/เปลี่ยน หรือกลับมาจาก NO ANSWER ต้อง Initialize ~2.5 นาที (เขียวค้าง ไม่รายงานเหตุ ตู้ขึ้น SYSTEM INITIALIZATION) · เอาต์พุต (FCM-1 / FRM-1 / FCM-1-REL) ทำงานตามรอบสื่อสาร: FlashScan สั่งเป็นกลุ่มพร้อมกัน CLIP สั่งทีละ Address จึงทยอยติด · เปลี่ยนจาก FlashScan เป็น CLIP แล้วอุปกรณ์ยังกะพริบแบบ FlashScan จนกว่าจะตัดไฟลูปอย่างน้อย 30 วินาที (1.9) · FCM-1-REL ใช้ได้เฉพาะ FlashScan ตั้ง CLIP ตู้แจ้ง Trouble (1.6.2) · NFS2-640 / NFS-320 ตั้งโมดูล CLIP คู่กับหัว FlashScan ไม่ได้ (1.5.2 ใช้ได้เฉพาะ NFS2-3030) · FZM-1: ไฟ 24V แบบไม่ตัดตอน Reset ใช้ได้เฉพาะ FlashScan (FZM-1 Reset โซนเอง) ถ้าเป็น CLIP หัว Conventional จะค้าง Alarm หลัง RESET (6.1.2) · ตู้ทดสอบหัวอัตโนมัติทีละตัว หัวที่เสียขึ้น DET FAILED TEST · แท็บ "SLC Poll" แสดงการถามจริงแบบเคลื่อนไหว เวลาที่ตู้ใช้รับรู้เหตุ/สั่งเอาต์พุต และค่า Analog ที่ตู้อ่านได้ (ตัวเลขเวลาเป็นค่าสาธิต คู่มือไม่ได้ระบุ)</li>
     <li><b>เมนูที่เพิ่มครบตามคู่มือ</b>: MAIN MENU › HISTORY DISPLAY (ALL EVENTS / ALARMS / TROUBLES / SUPERVISORY / SECURITY-OTHERS / TIME-DATE INTERVAL / POINT RANGE) · PRINTER FUNCTIONS (ขึ้นเมื่อตั้ง SUPERVISION › PRINTER) พิมพ์ลงแท็บ "เครื่องพิมพ์" · EVENT COUNTS › MORE INFORMATION แสดง Custom Action Message · PANEL PROGRAM: NETWORK PARAMETERS (+IP ACCESS), NETWORK MAPPING (ต้องเปิด NETWORK DISPLAY MODE), PANEL SETTINGS 1–5 + REMINDER/REGIONAL (CHICAGO ปิดปุ่ม SILENCE/DRILL)/SCS/SOUNDER BASE/CUSTOM TONE, PRESIGNAL DELAY, LCD (ความสว่าง/BACKLIGHT มีผลกับจอ), ACS PROGRAMMING + POINT, SUPERVISION · หน้า 2: WEEKLY OCCUPANCY (ใช้เลือกค่า Sensitivity Occupied/Unoccupied), HOLIDAY, REMOTE DISPLAY, CUSTOM ACTION MESSAGE, EVENT LOGGING (บันทึก OUTPUT ON/OFF) · POINT PROGRAM: GENERAL ZONE, LOGIC ZONE / TROUBLE ZONE (สมการ AND OR NOT ONLY1 ANYX XZONE RANGE DIS PRE SUP FIRE DEL SDEL ใช้งานจริงใน CBE ใส่ใน Zone map ด้วยการพิมพ์ L/T นำหน้า เช่น L1 = ZL1), RELEASE ZONE, ACS BOARD, DAA/DVC · ALTER STATUS: CLEAR HISTORY (ALARM/EVENT/ALL), WIRELESS, FAAST (ไม่มีอุปกรณ์ในจำลอง) · กด LAMP TEST ค้างเกิน 5 วินาทีดู VERSION</li>
     <li><b>การต่อสาย SLC ตามคู่มือ (3.3.4 และภาคผนวก H)</b>: LOOP CONFIGURATION › WIRING CLASS ใช้ตรวจสายจริง · Class A สายขาดฝั่ง + ขึ้น CLASS A POS LOOP n ฝั่ง − ขึ้น CLASS A NEG LOOP n ตู้จ่ายสัญญาณทั้งสองปลายอุปกรณ์จึงยังทำงาน และ Trouble ค้างจนแก้สายแล้วกด RESET · ช็อตบน Class A ขึ้น CLASS A SHORT LOOP n · ตั้ง Class A แต่ต่อแบบ Class B ตู้แจ้ง Trouble · INSTALLED: NO ตู้ไม่สแกนลูปนั้น · ชื่อ Trouble อื่นตามภาคผนวก H: BATTERY, ANNUN n NO ANSWER, NO DEV. INST ON L1, MAN EVAC INITIATED, BUZZER OFF-LINE</li>
-    <li><b>ค่าควัน/ความร้อนแบบ Analog (ภาคผนวก D)</b>: เลือกหัว Addressable แล้วเลื่อนแถบ "ระดับควัน" ในแผง Properties (หัวควัน %/ft, หัวความร้อน °C, Beam % บังลำแสง) · ตู้เทียบกับค่าที่ตั้งใน SENSITIVITY: Alarm AL:1–9 และ Prealarm PA:0–9 (PA:0 = ปิด, PA:1 = AUTO) ค่าโรงงาน Photo AL:8 = 2.12%/ft, PA:8 = 1.33%/ft · เกิน Prealarm แต่ยังไม่ถึง Alarm ขึ้น PREALARM: ALERT หายเองเมื่อควันลด / ACTION ค้างจน RESET และสั่งโซนในช่องที่ 10 ของ Zone map · แถบ "ฝุ่นสะสม" ≥92% ขึ้น MAINTENANCE REQ, 100% MAINT URGENT, ≤5% LOW THRESHOLD · READ STATUS แสดง VALUES % OF ALARM / PREALARM, ACTION/STATUS, PEAKS, VERIFY COUNT · คลิกที่หัวยังใช้พ่นควันเต็มที่/ไล่ควันได้เหมือนเดิม</li>
+    <li><b>ค่าควัน/ความร้อนแบบ Analog (ภาคผนวก D)</b>: เลือกหัว Addressable แล้วเลื่อนแถบ "ระดับควัน" ในแผง Properties (หัวควัน %/ft, หัวความร้อน °C, Beam % บังลำแสง) · ตู้เทียบกับค่าที่ตั้งใน SENSITIVITY: Alarm AL:1–9 และ Prealarm PA:0–9 (PA:0 = ปิด, PA:1 = AUTO) ค่าโรงงาน Photo AL:8 = 2.12%/ft, PA:8 = 1.33%/ft · เกิน Prealarm แต่ยังไม่ถึง Alarm ขึ้น PREALARM: ALERT หายเองเมื่อควันลด / ACTION ค้างจน RESET และสั่งโซนในช่องที่ 10 ของ Zone map · แถบ "ฝุ่นสะสม" ≥92% ขึ้น MAINTENANCE REQ, 100% MAINT URGENT, ≤5% LOW THRESHOLD · READ STATUS แสดง VALUES % OF ALARM / PREALARM, ACTION/STATUS, PEAKS, VERIFY COUNT · <b>คลิกที่หัว = เริ่ม/หยุดพ่นควัน (หรือเป่าลมร้อน)</b>: ค่าค่อยๆ ขึ้นตามเวลาจริง ตู้อ่านผ่าน FlashScan และกรองสัญญาณ (Smoothing D.2.1) จึงขึ้น PREALARM ก่อน ALARM · หยุดพ่นแล้วควันค่อยๆ จาง หัวความร้อนเย็นช้า ถ้ากด RESET ตอนค่ายังสูงตู้จะ Alarm ซ้ำ · Type HEAT(ROR) แจ้ง Alarm เมื่ออุณหภูมิขึ้นเร็วเกิน 8.3°C/นาที (FST-951R) · ตั้ง MULTI-DETECTOR แล้วหัวใช้ค่าของหัวข้างเคียงช่วยตัดสิน (Cooperative D.2.5 แบบจำลอง: ควันเท่ากันทุกหัว ไวขึ้นเกือบ 2 เท่า) · ช่องคุณสมบัติ: ปิด "ค่อยๆ ขึ้นลงตามเวลาจริง" ได้ (ค่าเปลี่ยนทันที) · จำลองห้องตรวจจับเสีย (ตู้พบตอนทดสอบหัว DET FAILED TEST) · Beam: สิ่งของบังลำแสง = BEAM BLOCKED เป็น Trouble ไม่ใช่ Alarm · หัวควัน Conventional ค้าง Alarm (LED แดงค้าง) แม้ควันหมดแล้ว จนกด RESET ให้ FZM-1 ตัดไฟโซน (time constant ของควัน/ความร้อนเป็นค่าสาธิต)</li>
     <li><b>CBE / Zone (ภาคผนวก E)</b>: อุปกรณ์ตรวจจับมี Zone map ค่าเริ่ม Z0yy ตามลูป · Control/Relay module ค่าเริ่ม Z000 (General alarm = ทุก Fire alarm) · เอาต์พุตทำงานเมื่อโซนใน Zone map ของมัน Active · หน้า MODULE POINT PROGRAMMING (2) ของ Control module: LOCAL MODE, ZONE MAP, WALK TEST, SWITCH INHIBIT, SILENCEABLE (NO = ไม่ดับเมื่อกด SIGNAL SILENCE) · Disable ทั้งโซน: ALTER STATUS › DISABLE/ENABLE › พิมพ์ Zyyy (ห้าม Z000)</li>
     <li><b>PANEL PROGRAM MENU</b>: PANEL SETTINGS (LOCAL CONTROL = NO ปิดปุ่ม ACK/SILENCE/RESET/DRILL และ Piezo · PIEZO ON/OFF) · PANEL TIMERS (VERIFY TIME 0–240 วินาที, SILENCE INHIBIT 0–5 นาที, AUTO SILENCE 10/15/20 นาที, VERIFY=PREALARM) · MORE › หน้า 2: PASSWORD CHANGE (เฉพาะ Master: เปลี่ยน Master และ User 1–9 พร้อม REFERENCE และ MODE: PROGRAM/ALTER STATUS, ALTER STATUS, NONE) · LOOP CONFIGURATION (INSTALLED, DETECTOR/MODULE POLL, RAPID POLL, WIRING CLASS, BLINK MODE)</li>
     <li><b>ALTER STATUS</b>: WALK TEST (BASIC/ADVANCED, PARAMETER LOOPS/PANEL/DEVICES/ZONE › START TEST › ทดสอบอุปกรณ์จะถูกบันทึกเป็น TEST ในประวัติ เอาต์พุตที่ตั้ง WALK TEST: ON และ NAC ดัง 4 วินาที · Advanced ค้างจนกด NEXT TEST · ABORT จบ · หมดเวลา 1 ชั่วโมง · เริ่มไม่ได้ถ้ามีเหตุ Active) · CHANGE TIME/DATE (พิมพ์ HHMM A/P MMDDYY เช่น 0822A011526) · MORE › CONTROL ON/OFF (FORCE ON/OFF ของ Control/Relay module · SWITCH INHIBIT ห้ามสั่ง · SYSTEM RESET คืนเป็น AUTOMATIC) · Alarm Verification: หัวที่ตั้ง ON จะแจ้ง Alarm เมื่อยังมีควันครบ VERIFY TIME หรือมี Alarm อื่นอยู่แล้ว · System trouble ตามภาคผนวก H: PROG MODE ACTIVATED, BASIC WALK TEST, ADV WALK TEST</li>
@@ -1295,12 +1297,15 @@ function analyze() {
     }
     for (const d of onLoop) if (d.loop !== L.n) { it.push(['err', `${nameOf(d)} ต่ออยู่บน Loop ${L.n} แต่ตั้งโปรแกรมไว้ Loop ${d.loop} ตู้เห็นเป็นอุปกรณ์ไม่ได้ลงโปรแกรม`]); R.panel.push(['TROUBLE', `${pre}${T(d).addrType}${String(d.addr).padStart(3, '0')} UNPROGRAMMED`]); st = 'err'; }
     const prog = slcDevs.filter(d => d.loop === L.n);
+    const badMix = isKdm() && pollMode(L.n, 'D') === 'FLASHSCAN' && pollMode(L.n, 'M') === 'CLIP';   // SLC Wiring Manual 1.5.2: only N16 / NFS2-3030 allow it
     for (const d of prog) {
       const clipHi = devMode(d) === 'CLIP' && d.addr > 99;   // CLIP devices use addresses 01-99 (SLC Wiring Manual 6.2)
-      const ok = onLoop.includes(d) && !dup.has(d) && d.addr >= 1 && d.addr <= 159 && !clipHi;
+      const mixOff = badMix && T(d).addrType === 'M';
+      const ok = onLoop.includes(d) && !dup.has(d) && d.addr >= 1 && d.addr <= 159 && !clipHi && !mixOff;
       R.resp[d.id] = ok;
       if (ok) continue;
       if (d.addr < 1 || d.addr > 159) it.push(['err', `${nameOf(d)} Address ต้องอยู่ระหว่าง 1–159`]);
+      else if (mixOff && onLoop.includes(d)) it.push(['err', `${label(d)} ${MD().name} ตั้ง MODULE POLL: CLIP คู่กับ DETECTOR POLL: FLASHSCAN บน Loop เดียวกันไม่ได้ (SLC Wiring Manual 1.5.2: "THIS COMBINATION DOES NOT WORK" ใช้ได้เฉพาะ N16 และ NFS2-3030) ตู้จึงไม่เห็นโมดูล`]);
       else if (clipHi && onLoop.includes(d)) it.push(['err', `${label(d)} Loop นี้ตั้ง ${T(d).addrType === 'D' ? 'DETECTOR' : 'MODULE'} POLL: CLIP ซึ่งใช้ Address ได้ 01–99 เท่านั้น ตู้จึงไม่เห็นอุปกรณ์นี้`]);
       else if (!dup.has(d) && !short) {
         const rev = (fAll(d.id + '.s+') === fAll(L.b[1]) || fAll(d.id + '.s+') === fAll(L.a[1])) && (fAll(d.id + '.s-') === fAll(L.b[0]) || fAll(d.id + '.s-') === fAll(L.a[0]));
@@ -1312,9 +1317,10 @@ function analyze() {
       R.panel.push(['TROUBLE', `${addrStr(d)} NO ANSWER`]);
       if (partUsed(d) || short0) st = 'err'; else if (st === 'ok') st = 'todo';
     }
+    for (const d of prog) if (d.t === 'crel' && R.resp[d.id] && devMode(d) === 'CLIP') { it.push(['err', `${label(d)} FCM-1-REL ใช้ได้เฉพาะโหมด FlashScan แต่ Loop นี้ตั้ง MODULE POLL: CLIP ตู้แจ้ง Trouble (SLC Wiring Manual 1.6.2 · ข้อความในแอป INVALID RESPONSE)`]); R.panel.push(['TROUBLE', `${addrStr(d)} INVALID RESPONSE`]); st = 'err'; }
     const nResp = prog.filter(d => R.resp[d.id]).length;
     { const cD = pollMode(L.n, 'D'), cM = pollMode(L.n, 'M');
-      it.push(['inf', `Polling: Detector ${cD} · Module ${cM}${cD === 'FLASHSCAN' && cM === 'FLASHSCAN' ? ' (FlashScan ถามเป็นกลุ่ม ตอบสนองเร็ว)' : ' (CLIP ถามทีละ Address)'}`]);
+      it.push(['inf', `Polling: Detector ${cD} · Module ${cM}${cD === 'FLASHSCAN' && cM === 'FLASHSCAN' ? ' (FlashScan ถามเป็นกลุ่ม ตอบสนองเร็ว)' : ' (CLIP ถามทีละ Address)'}${cD === 'FLASHSCAN' && cM === 'CLIP' && !isKdm() ? ' · ตัวเลือกที่ 4 ใช้ได้เฉพาะ N16 / NFS2-3030 (SLC Wiring Manual 1.5.2)' : ''}`]);
       const nClip = Object.keys(PROG).filter(k => new RegExp(`^L${L.n}([DM])`).test(k) && pollMode(L.n, k[k.search(/[DM]/)]) === 'CLIP').length;
       if (nClip > 99) { it.push(['warn', `มีจุดแบบ CLIP ${nClip} จุด เกิน 99 จุด ทำให้ตู้ตอบสนองเหตุช้าลง (SLC Wiring Manual 1.5.2)`]); if (st === 'ok') st = 'warn'; } }
     it.unshift([nResp === prog.length && prog.length ? 'ok' : 'inf', `อุปกรณ์ที่ลงโปรแกรม Loop ${L.n} ตอบสนอง ${nResp}/${prog.length} ตัว`]);
@@ -1356,7 +1362,7 @@ function analyze() {
       const resp = R.resp[o.owner.id];
       if (o.owner.t === 'cm' || o.owner.t === 'fzm' || o.owner.t === 'crel') {
         R.power[o.owner.id] = powered(o.owner);
-        if (R.power[o.owner.id]) r.items.unshift(['ok', 'มีไฟ 24VDC จาก AUX ของ AMPS-24']);
+        if (R.power[o.owner.id]) { r.items.unshift(['ok', 'มีไฟ 24VDC จาก AUX ของ AMPS-24']); if (o.owner.t === 'fzm' && devMode(o.owner) === 'CLIP') { r.items.push(['warn', 'FZM-1 ในโหมด CLIP ต้องใช้ไฟ 24V แบบ Resettable จึงจะ Reset หัว Conventional ได้ (ไฟแบบไม่ตัดตอน Reset ใช้ได้เฉพาะ FlashScan · SLC Wiring Manual 6.1.2) หัวควันจะค้าง Alarm หลังกด RESET']); if (st === 'ok') st = 'warn'; } }
         else { r.items.unshift(['err', powerRev(o.owner) ? 'ไฟ 24V เข้าโมดูลกลับขั้ว' : 'ไม่มีไฟ 24VDC เข้าโมดูล สั่งแล้วอุปกรณ์จะไม่ทำงาน']); if (resp) R.panel.push(['TROUBLE', `${addrStr(o.owner)} MOD EXT PWR LOSS`]); st = 'err'; }
       }
       if (!resp) { r.items.unshift(['err', 'โมดูลไม่ตอบบน SLC ตู้ไม่เห็นวงจรนี้']); if (st === 'ok' || st === 'warn') st = 'err'; }
@@ -1383,6 +1389,7 @@ function analyze() {
     else it.push(['ok', `ลำแสงถึง ${refdes(b.refl)} ระยะ ${b.m.toFixed(1)} ม. (อยู่ในช่วง 5–70 ม.)`]);
     if (!R.resp[p.id]) { it.unshift(['err', 'หัวไม่ตอบบน SLC']); st = 'err'; }
     else if (st !== 'ok') R.panel.push(['TROUBLE', `${addrStr(p)} BEAM TROUBLE`]);
+    else if (p.blk) { it.push(['warn', 'มีสิ่งของบังลำแสง หัวแจ้ง BEAM BLOCKED (Trouble) และตรวจควันไม่ได้ (Operations Manual ตาราง 2.1)']); R.panel.push(['TROUBLE', `${addrStr(p)} BEAM BLOCKED`]); st = 'warn'; }
     R.beam[p.id] = st === 'ok';
     add('beam-' + p.id, `${nameOf(p)} ${addrStr(p)}`, it, st);
   }
@@ -1455,7 +1462,7 @@ function analyze() {
 /* ================= functional simulation ================= */
 function simulate(R) {
   const S = {sound:new Set(), relayOn:new Set(), psuOn:new Set(), active:new Set()};
-  if (!running || PX.resetting) { lastOut = null; return S; }
+  if (!running || PX.resetting) { lastOut = null; for (const k in OUTQ) delete OUTQ[k]; return S; }
   const O = outputState(R); lastOut = O; logOutputs(O);
   const fire = PX.events.some(e => e.type === 'FIRE ALARM');
   const nacOn = (fire && !PX.silenced) || PX.drill || O.pulse;   // panel NACs: general alarm Z000, silenceable
@@ -2509,6 +2516,9 @@ function renderInsp() {
     const S = sensTab(p), heat = S.unit === '°C';
     kv += `<label for="iLvl">${heat ? 'อุณหภูมิที่หัว' : p.t === 'beam' ? 'ควันบังลำแสง' : 'ระดับควัน (obscuration)'}</label><input id="iLvl" type="range" min="${S.base}" max="${S.max}" step="${S.step}" value="${levelOf(p)}">`;
     kv += `<span></span><span class="note" id="iLvlTxt">${lvlNote(p)}</span>`;
+    kv += `<span></span><label class="kvchk"><input id="iReal" type="checkbox" ${SIMR_REAL ? 'checked' : ''}><span>ค่าควัน/ความร้อนค่อยๆ ขึ้นลงตามเวลาจริง (ทุกหัว · ปิด = เปลี่ยนทันที)</span></label>`;
+    kv += `<span></span><label class="kvchk"><input id="iDead" type="checkbox" ${p.dead ? 'checked' : ''}><span>จำลองความเสีย: ${heat ? 'เซนเซอร์ความร้อน' : 'ห้องตรวจจับ'}ไม่ตอบสนอง (ตู้พบเมื่อทดสอบหัว: DET FAILED TEST)</span></label>`;
+    if (p.t === 'beam') kv += `<span></span><label class="kvchk"><input id="iBlk" type="checkbox" ${p.blk ? 'checked' : ''}><span>มีสิ่งของบังลำแสง (BEAM BLOCKED)</span></label>`;
     if (!heat) kv += `<label for="iDirt">ฝุ่นสะสม (Drift comp.)</label><input id="iDirt" type="range" min="0" max="100" step="1" value="${p.dirt ?? 20}"><span></span><span class="note" id="iDirtTxt">${dirtNote(p)}</span>`;
   }
   const pins = termsOf(p).filter(t => t[1]).map(t => t[1]).join(', ');
@@ -2520,8 +2530,11 @@ function renderInsp() {
 }
 function lvlNote(p) {
   const s = sensOf(p), v = levelOf(p), S = sensTab(p), f = x => fmtLvl(p, x);
-  const st = v >= s.alarm ? '<b class="c-err">ALARM</b>' : s.pre != null && v >= s.pre ? '<b class="c-warn">PREALARM</b>' : 'ปกติ';
-  return `ตอนนี้ ${f(v)} · ${st} · Alarm AL:${s.oa} = ${f(s.alarm)} · Prealarm ${s.op === 0 ? 'PA:0 (ปิด)' : `PA:${s.op}${s.op === 1 ? ' AUTO' : ''} = ${f(s.pre)}`} (ค่าจากโปรแกรมตู้ ตารางภาคผนวก D)`;
+  const st = v >= s.alarm ? '<b class="c-err">ALARM</b>' : p.ror ? '<b class="c-err">ALARM (ROR)</b>' : p.coop >= 1 ? '<b class="c-err">ALARM (Cooperative)</b>' : s.pre != null && v >= s.pre ? '<b class="c-warn">PREALARM</b>' : 'ปกติ';
+  const raw = p.raw != null && Math.abs(p.raw - v) >= S.step ? ` (ค่าจริงที่หัว ${f(p.raw)} ตู้กรองสัญญาณแล้วอ่านได้ ${f(v)})` : '';
+  const ror = ANALOG[p.t] === 'heat' && (PROG[addrStr(p)] || {}).type === 'HEAT(ROR)' ? ` · อัตราเพิ่ม ${(p.rate || 0).toFixed(1)}°C/นาที (ROR ที่ ${ROR_C}°C/นาที)` : '';
+  const coop = (PROG[addrStr(p)] || {}).multi && (PROG[addrStr(p)].multi || []).length && !['heat', 'beam'].includes(ANALOG[p.t]) ? ` · Cooperative กับ ${PROG[addrStr(p)].multi.join(', ')} = ${Math.round((p.coop || 0) * 100)}% ของ Alarm (ภาคผนวก D.2.5)` : '';
+  return `ตอนนี้ ${f(v)}${raw} · ${st}${ror}${coop} · Alarm AL:${s.oa} = ${f(s.alarm)} · Prealarm ${s.op === 0 ? 'PA:0 (ปิด)' : `PA:${s.op}${s.op === 1 ? ' AUTO' : ''} = ${f(s.pre)}`} (ค่าจากโปรแกรมตู้ ตารางภาคผนวก D)`;
 }
 function dirtNote(p) { const d = p.dirt ?? 20, t = dirtTrouble(d); return `${d}% · ${dirtStatus(d)}${t ? ` · ตู้แจ้ง Trouble <b>${t}</b>` : ''} (≤5% LOW THRESHOLD, 92–99% MAINTENANCE REQ, 100% MAINT URGENT)`; }
 function setBase(p, v) {
@@ -2549,12 +2562,18 @@ $('insp').addEventListener('input', ev => {
   }
   const p = byId(selP); if (!p) return;
   if (ev.target.id === 'iLvl' || ev.target.id === 'iDirt') {
-    if (ev.target.id === 'iLvl') p.lvl = +ev.target.value; else p.dirt = +ev.target.value;
+    if (ev.target.id === 'iLvl') { p.man = +ev.target.value; p.src = false; if (!SIMR_REAL || !simOn) analogStep(Infinity); else p.raw = analogTarget(p); } else p.dirt = +ev.target.value;
     render(); save();
     $('iLvlTxt').innerHTML = lvlNote(p); if ($('iDirtTxt')) $('iDirtTxt').innerHTML = dirtNote(p);
     return;
   }
   if (/^iRz/.test(ev.target.id)) { if (rzInspChange(p, ev.target.id, ev.target.value)) { save(); changed({keepInsp:true}); renderInsp(); } return; }
+  if (ev.target.id === 'iReal') { SIMR_REAL = ev.target.checked; try { localStorage.setItem('fw-real', SIMR_REAL ? '1' : '0'); } catch (e) {} if (!SIMR_REAL) analogStep(Infinity); render(); renderInsp();
+    hint(SIMR_REAL ? 'ค่าควัน/ความร้อนเปลี่ยนตามเวลาจริง: พ่นควันแล้วค่าค่อยๆ ขึ้น ผ่าน PREALARM ก่อน ALARM หยุดพ่นแล้วค่อยๆ ลด (ทุกหัว)' : 'ค่าควัน/ความร้อนเปลี่ยนทันที (โหมดสาธิต)'); return; }
+  if (ev.target.id === 'iDead') { p.dead = ev.target.checked; if (!SIMR_REAL || !simOn) analogStep(Infinity); render(); save(); renderInsp();
+    const n = keysSorted().filter(k => isDet(k) && pollMode(+/^L(\d+)/.exec(k)[1], 'D') === 'FLASHSCAN').length;
+    hint(p.dead ? `${refdes(p)} จำลอง${isHeat(p) ? 'เซนเซอร์ความร้อน' : 'ห้องตรวจจับ'}เสีย: ค่าไม่ขึ้นแม้มี${isHeat(p) ? 'ความร้อน' : 'ควัน'} · ตู้ทดสอบหัวอัตโนมัติทีละตัวทุก ${POLL.testEvery / 1000} วินาที (FlashScan) จะพบภายในประมาณ ${Math.max(1, n) * POLL.testEvery / 1000} วินาที แล้วแจ้ง DET FAILED TEST (ดูแท็บ SLC Poll)` : `${refdes(p)} ซ่อมแล้ว · DET FAILED TEST จะหายเมื่อตู้ทดสอบหัวนี้ผ่าน หรือกด SYSTEM RESET`); return; }
+  if (ev.target.id === 'iBlk') { p.blk = ev.target.checked; render(); save(); hint(p.blk ? `${refdes(p)} มีสิ่งของบังลำแสง: หัว Beam แจ้ง BEAM BLOCKED เป็น Trouble ไม่ใช่ Alarm และตรวจควันไม่ได้จนกว่าจะเอาออก (Operations Manual ตาราง 2.1)` : `${refdes(p)} เอาสิ่งกีดขวางออกแล้ว`); return; }
   if (ev.target.id === 'iAddr') p.addr = parseInt(ev.target.value, 10) || 0;
   else if (ev.target.id === 'iLoop') p.loop = +ev.target.value;
   else if (ev.target.id === 'iBase') { setBase(p, ev.target.value); changed(); return; }
@@ -2741,14 +2760,18 @@ function progKeyOf(p) {
 function triggerDevice(id) {
   const p = byId(id); if (!p) return;
   if (!simOn) { selectPart(id); hint(`กด ▶ เริ่มจำลอง (จ่ายไฟให้ตู้) ก่อน แล้วคลิกที่ ${refdes(p)} อีกครั้งเพื่อสั่งงาน`); return; }
-  if (isAnalog(p)) { const S = sensTab(p); p.lvl = p.act ? S.base : Math.max(S.full, sensOf(p).alarm * 1.3); analogTick(); } else p.act = !p.act;
-  const det = T(p).cat === 'det';
-  plog('INFO', `${refdes(p)} ${det ? (isHeat(p) ? (p.act ? 'HEAT APPLIED' : 'COOLED DOWN') : (p.act ? 'SMOKE APPLIED' : 'SMOKE CLEARED')) : (p.act ? 'ACTIVATED' : 'RESTORED')} (FIELD)`);
+  if (isAnalog(p)) { p.src = SIMR_REAL ? !p.src : !(p.src || p.act); p.man = null; if (!SIMR_REAL) analogStep(Infinity); analogTick(); }
+  else if (isConvSmoke(p)) { p.src = !p.src; p.act = p.src || !!p.latch; }
+  else p.act = !p.act;
+  const det = T(p).cat === 'det', on = isAnalog(p) || isConvSmoke(p) ? !!p.src : p.act;
+  plog('INFO', `${refdes(p)} ${det ? (isHeat(p) ? (on ? 'HEAT APPLIED' : 'COOLED DOWN') : (on ? 'SMOKE APPLIED' : 'SMOKE CLEARED')) : (on ? 'ACTIVATED' : 'RESTORED')} (FIELD)`);
   save(); drawAll(); render();
   const zm = T(p).role === 'zone' ? parts.find(m => m.t === 'fzm' && result.outs[m.id] && result.outs[m.id].devOK.includes(p)) : null;
   const ev = PX.events.find(e => e.src === p.id || (zm && e.src === zm.id + ':zone'));
-  if (!p.act && p.t === 'mrd' && Object.values(RZ).some(S => S.rel)) hint(`${refdes(p)} บิดกลับ NORMAL ขณะที่ตู้ยังสั่งวงจรปล่อยสารค้างอยู่ → Solenoid ได้ไฟ 24V และปล่อยสารทันที · ลำดับที่ถูกต้อง: กด SYSTEM RESET ให้ตู้กลับสภาพปกติก่อน แล้วจึงบิด MRD-1 กลับ NORMAL`);
-  else if (!p.act) hint(`${refdes(p)} คืนสภาพแล้ว ` + (ev ? 'แต่ตู้ยังค้างเหตุไว้ (Latching) กด SYSTEM RESET ที่หน้าตู้' : ''));
+  if (!on && p.t === 'mrd' && Object.values(RZ).some(S => S.rel)) hint(`${refdes(p)} บิดกลับ NORMAL ขณะที่ตู้ยังสั่งวงจรปล่อยสารค้างอยู่ → Solenoid ได้ไฟ 24V และปล่อยสารทันที · ลำดับที่ถูกต้อง: กด SYSTEM RESET ให้ตู้กลับสภาพปกติก่อน แล้วจึงบิด MRD-1 กลับ NORMAL`);
+  else if (!on && isAnalog(p) && SIMR_REAL && (p.act || levelOf(p) > sensTab(p).base)) hint(`${refdes(p)} หยุด${isHeat(p) ? 'เป่าลมร้อนแล้ว หัวค่อยๆ เย็นลง' : p.t === 'beam' ? 'ปล่อยควันแล้ว ควันในลำแสงค่อยๆ จางลง' : 'พ่นควันแล้ว ควันในห้องตรวจจับค่อยๆ จางลง'} (ตอนนี้ ${fmtLvl(p)}) · ${p.act ? 'ค่ายังเกินระดับ Alarm · ' : ''}รอให้ค่ากลับปกติก่อนแล้วจึงกด SYSTEM RESET ถ้ากด Reset ตอน${isHeat(p) ? 'หัวยังร้อน' : 'ควันยังค้าง'} ตู้จะ Alarm ซ้ำ`);
+  else if (!on && isConvSmoke(p) && p.latch) hint(`${refdes(p)} ไม่มีควันแล้ว แต่หัว Conventional ยังค้างสถานะ Alarm (LED แดงค้าง) จนกว่าไฟโซนจะถูกตัด: กด SYSTEM RESET ให้ ${zm ? refdes(zm) : 'FZM-1'} Reset โซน` + (zm && devMode(zm) === 'CLIP' ? ' · แต่ Loop นี้ตั้ง MODULE POLL: CLIP ซึ่ง FZM-1 ต้องใช้ไฟ 24V แบบ Resettable (SLC Wiring Manual 6.1.2) ไฟ AUX ในแอปเป็นแบบไม่ตัดตอน Reset หัวจะค้าง Alarm' : ''));
+  else if (!on) hint(`${refdes(p)} คืนสภาพแล้ว ` + (ev ? 'แต่ตู้ยังค้างเหตุไว้ (Latching) กด SYSTEM RESET ที่หน้าตู้' : ''));
   else if (p.t === 'mrd') { const k = progKeyOf(p), ty = k && PROG[k] && PROG[k].on ? PROG[k].type : null;
     hint(`${refdes(p)} บิดเป็น DISCONNECT: ตัดวงจรปล่อยสาร Solenoid ไม่ได้ไฟ ระบบปล่อยสารไม่ได้ระหว่างทดสอบ/ซ่อมบำรุง (ตู้แจ้ง Trouble ที่วงจรปล่อยสารด้วย) · ` + (!ty ? 'หน้าสัมผัสยังไม่ได้ต่อเข้า FMM-1 ที่ลงโปรแกรมไว้ ตู้จึงไม่รู้ว่าระบบปล่อยสารถูกตัด (ควรตั้ง Type เป็น TRACK SUPERV)'
       : SUPV_TC.includes(ty) ? `${k} (${ty}) แจ้ง SUPERVISORY ที่ตู้` + (TRACK_TC.includes(ty) ? ' และหายเองเมื่อบิดกลับ NORMAL' : ' ค้างไว้จนกด SYSTEM RESET (ควรใช้ TRACK SUPERV)')
@@ -2757,6 +2780,9 @@ function triggerDevice(id) {
       : `${k} ตั้ง Type เป็น ${ty} ตู้จึงรับเป็นเหตุผิดประเภท ควรตั้งเป็น TRACK SUPERV`)); }
   else if (ev) hint(`${refdes(p)} ${det ? ((isHeat(p) ? 'ร้อนเกินกำหนด' : 'มีควัน') + (T(p).role === 'zone' ? ' (ตู้เห็นเป็นทั้งโซนของ ' + ev.l3 + ')' : '')) : p.t === 'pull' || p.t === 'apull' ? 'ถูกดึง' : 'ทำงาน'} → ตู้รับเหตุ ${ev.type} แล้ว กด ACK / SIGNAL SILENCE ที่หน้าตู้ แล้วคลิก ${refdes(p)} อีกครั้งเพื่อคืนสภาพก่อน RESET`);
   else if (p.act && progKeyOf(p) && PROG[progKeyOf(p)] && PROG[progKeyOf(p)].on && ['NON FIRE', 'TROUBLE MON'].includes(PROG[progKeyOf(p)].type)) hint(PROG[progKeyOf(p)].type === 'NON FIRE' ? `${refdes(p)} ทำงาน: ${progKeyOf(p)} ตั้งเป็น NON FIRE ตู้ไม่แสดงเหตุ แต่สั่งเอาต์พุตตาม Zone map (CBE) จนกว่าอินพุตจะคืนสภาพ` : `${refdes(p)} ทำงาน: ${progKeyOf(p)} ตั้งเป็น TROUBLE MON ตู้แจ้ง TROUBLE และหายเองเมื่ออินพุตคืนสภาพ`);
+  else if (isAnalog(p) && p.dead) hint(`${refdes(p)} ${isHeat(p) ? 'เซนเซอร์ความร้อนเสีย' : 'ห้องตรวจจับเสีย'} (จำลองความเสีย) ค่าไม่ขึ้นแม้มี${isHeat(p) ? 'ความร้อน' : 'ควัน'} · ตู้จะพบเมื่อทดสอบหัวอัตโนมัติ (FlashScan detector test) แล้วแจ้ง DET FAILED TEST`);
+  else if (isAnalog(p) && SIMR_REAL && !p.act && result.resp[p.id] && PROG[addrStr(p)] && PROG[addrStr(p)].on && !(p.t === 'beam' && !result.beam[p.id])) { const s = sensOf(p), pr = PROG[addrStr(p)];
+    hint(`${refdes(p)} ${isHeat(p) ? 'กำลังเป่าลมร้อน อุณหภูมิที่หัวค่อยๆ สูงขึ้น' : p.t === 'beam' ? 'ควันบังลำแสงเพิ่มขึ้นเรื่อยๆ' : 'กำลังพ่นควันทดสอบ ควันค่อยๆ เข้าห้องตรวจจับ'} · ตู้อ่านค่าทุกรอบ ${devMode(p) === 'FLASHSCAN' ? 'FlashScan' : 'CLIP'} และกรองสัญญาณ (Smoothing ภาคผนวก D.2.1) · ${s.pre != null ? `ผ่าน PREALARM ที่ ${fmtLvl(p, s.pre)} ก่อน แล้วจึง ` : ''}ALARM ที่ ${fmtLvl(p, s.alarm)}${pr.type === 'HEAT(ROR)' ? ` หรือเมื่ออุณหภูมิขึ้นเร็วเกิน ${ROR_C}°C/นาที (ROR)` : ''}${p.initUntil > Date.now() ? ` · ตอนนี้หัวกำลัง Detector Initialization อีก ${Math.ceil((p.initUntil - Date.now()) / 1000)} วินาที ตู้ยังไม่รับเหตุ` : ''} · คลิกอีกครั้ง = หยุด${isHeat(p) ? 'เป่า' : 'พ่น'}`); }
   else if (p.act && progKeyOf(p) && partAt(progKeyOf(p)) && partAt(progKeyOf(p)).initUntil > Date.now()) hint(`${refdes(p)} ทำงาน แต่ ${progKeyOf(p)} กำลัง Detector Initialization (ภาคผนวก F.1) อีก ${Math.ceil((partAt(progKeyOf(p)).initUntil - Date.now()) / 1000)} วินาที ระหว่างนี้หัวยังไม่ป้องกันอัคคีภัย`);
   else if (p.act && p.actT && !p.reported) { hint(`${refdes(p)} ทำงาน ตู้กำลังรอ ${pollMode(partAt(progKeyOf(p)) ? partAt(progKeyOf(p)).loop : p.loop, (progKeyOf(p) || 'D')[progKeyOf(p) ? progKeyOf(p).search(/[DM]/) : 0]) === 'CLIP' ? 'CLIP poll ถึง Address นี้' : 'FlashScan poll'} (ดูแท็บ SLC Poll)`); setTimeout(() => { if (p.reported) hint(`${refdes(p)} → ตู้รับเหตุแล้ว กด ACK / SIGNAL SILENCE ที่หน้าตู้`); }, (p.reportAt || Date.now()) - Date.now() + 100); }
   else if (p.t === 'abort' && p.act && Object.values(RZ).some(S => S.cond && S.iri && !S.rel)) hint(`${refdes(p)} กดค้างอยู่ แต่ Abort แบบ IRI มีผลเฉพาะเมื่อกดค้างไว้ก่อนเงื่อนไขปล่อยสารครบ ตอนนี้ตู้จึงนับถอยหลังต่อ (ภาคผนวก B)`);
@@ -2876,6 +2902,7 @@ function syncPanel(R) {
     if (!p) trouble(`${k} NO ANSWER`);
     else if (!TYPECODES[p.t].includes(pr.type) && R.resp[p.id]) trouble(`${k} MISMAT HDWE TYPE`);
     else if (isAnalog(p) && p.t !== 'heat' && R.resp[p.id] && dirtTrouble(p.dirt ?? 20)) trouble(`${k} ${dirtTrouble(p.dirt ?? 20)}`);
+    if (p && p.dtFail && R.resp[p.id]) trouble(`${k} DET FAILED TEST`);   // failed the periodic detector test (Operations Manual Table 2.1)
   }
   for (const m of parts.filter(q => q.t === 'mm' && R.resp[q.id])) {   // TROUBLE MON: a trouble while its input is active, restores by itself
     const k = addrStr(m), pr = PROG[k], o = R.outs[m.id];
@@ -2907,13 +2934,17 @@ function keyDrill() { if (needPower() || PX.resetting || localOff()) return; if 
 function keyReset() {
   if (needPower() || PX.resetting || localOff()) return;
   plog('RESET', 'SYSTEM RESET');
-  parts.forEach(p => { p.force = null; p.verT = 0; }); firstAlarmT = 0; PX.latchT.clear();
+  parts.forEach(p => { p.force = null; p.verT = 0; if (!p.dead) p.dtFail = false; }); firstAlarmT = 0; PX.latchT.clear();
+  parts.filter(m => m.t === 'fzm' && devMode(m) === 'FLASHSCAN').forEach(m => { m.zrst = Date.now() + 2500; });   // a FlashScan FZM-1 interrupts its zone to reset 2-wire detectors
   PX.resetting = true; PX.events = []; PX.silenced = false; PX.drill = false; PX.view = 0; RZ = {};
   render();
   setTimeout(() => {
     PX.resetting = false; render();
     const still = PX.events.filter(e => e.type !== 'TROUBLE');
     $('testMsg').textContent = still.length ? `รีเซ็ตแล้ว แต่ต้นเหตุยังอยู่ ${still.length} จุด จึงขึ้นใหม่` : 'SYSTEM RESET เรียบร้อย';
+    const stuck = parts.filter(q => isConvSmoke(q) && q.latch && !q.src), hot = parts.filter(q => isAnalog(q) && q.act && !q.src);
+    if (stuck.length) hint(`${stuck.map(refdes).join(', ')} ยังค้าง Alarm: FZM-1 ในโหมด CLIP ไม่ Reset โซนเอง ต้องจ่ายไฟ 24V แบบ Resettable (SLC Wiring Manual 6.1.2 รูป 6.8) · แก้โดยตั้ง MODULE POLL เป็น FLASHSCAN หรือตัดไฟโซน`);
+    else if (hot.length) hint(`${hot.map(refdes).join(', ')} ${hot.some(isHeat) ? 'ยังร้อน' : 'ยังมีควันค้าง'}เกินระดับ Alarm ตู้จึง Alarm ซ้ำหลัง Reset · รอให้ค่ากลับปกติ (ดูค่าในช่องคุณสมบัติ) แล้วกด RESET อีกครั้ง`);
   }, 3000);
 }
 function keyLamp() { if (needPower()) return; PX.lamp = true; renderPanel(); setTimeout(() => { PX.lamp = false; renderPanel(); }, 3000); }
@@ -3592,7 +3623,9 @@ function outputState(R) {
     if (act && sil && PX.silenced) act = false;
     if (act) on.add(p.id);
   }
-  return {Z, on, pulse};
+  const applied = new Set();   // what the modules are actually doing: commands go out with the FlashScan group / CLIP poll
+  for (const p of parts.filter(q => q.t === 'cm' || q.t === 'rm' || q.t === 'crel')) { if (!R.resp[p.id] || !PROG[addrStr(p)]) { delete OUTQ[p.id]; continue; } if (outCmd(p, on.has(p.id), now)) applied.add(p.id); }
+  return {Z, on:applied, want:on, pulse};
 }
 
 /* ---------- alarm verification and timers ---------- */
@@ -3660,13 +3693,77 @@ function sensOf(p) {
 }
 const fmtLvl = (p, v = levelOf(p)) => { const S = sensTab(p); return S.unit === '°C' ? `${Math.round(v)}°C` : S.unit === '%' ? `${Math.round(v)}%` : `${v.toFixed(2)}%/ft`; };
 const ptState = p => !p ? 'INACTIVE' : p.act ? 'ACTIVE' : PX.events.some(e => e.type === 'PREALARM' && e.src === 'PA:' + p.id) ? 'PREALARM' : 'INACTIVE';
+/* physical smoke / heat at the sensor, then the panel's smoothed analog reading (Appendix D.2.1 smoothing filters).
+   Time constants are illustrative (the manuals give none): test aerosol builds up in a few seconds, a heat gun takes longer,
+   and the chamber clears / the sensor cools down more slowly than it rose. SIMR_REAL = false: values change at once. */
+const PHYS = {photo:{up:2.5, down:15}, accl:{up:3, down:15}, heat:{up:10, down:30}, beam:{up:4, down:8}, smooth:1};
+let SIMR_REAL = (() => { try { return localStorage.getItem('fw-real') !== '0'; } catch (e) { return true; } })();
+const ROR_C = 8.3;   // FST-951R: thermal rate of rise 15°F (8.3°C) per minute (SLC Wiring Manual 1.6)
+function analogTarget(p) { const S = sensTab(p); if (p.dead) return S.base; if (p.src) return Math.max(S.full, sensOf(p).alarm * 1.3); return p.man != null ? Math.max(S.base, Math.min(S.max, p.man)) : S.base; }
+function analogStep(dt) {   // dt in seconds; Infinity = settle at once
+  let moved = false;
+  for (const p of parts) {
+    if (!isAnalog(p)) continue;
+    const S = sensTab(p), k = PHYS[ANALOG[p.t]], tg = analogTarget(p), inst = !SIMR_REAL || dt === Infinity;
+    if (p.raw == null) p.raw = levelOf(p);
+    const prev = p.raw, lv = levelOf(p), rate0 = p.rate || 0;
+    p.raw = inst ? tg : p.raw + (tg - p.raw) * (1 - Math.exp(-dt / (tg > p.raw ? k.up : k.down)));
+    if (Math.abs(tg - p.raw) < S.step / 4) p.raw = tg;
+    if (ANALOG[p.t] === 'heat') { const r = inst || !dt ? 0 : (p.raw - prev) / dt * 60; p.rate = inst ? 0 : rate0 + (r - rate0) * Math.min(1, dt / 3); if (Math.abs(p.rate) < 0.05) p.rate = 0; }
+    p.lvl = inst ? p.raw : lv + (p.raw - lv) * (1 - Math.exp(-dt / PHYS.smooth));
+    if (Math.abs(p.raw - p.lvl) < S.step / 4) p.lvl = p.raw;
+    if (p.raw !== prev || p.lvl !== lv || (p.rate || 0) !== rate0) moved = true;
+  }
+  return moved;
+}
+// Appendix D.2.5 Cooperative Multi-Detector Sensing (simulator model): a detector also weighs up to two nearby detectors
+// (MULTI-DETECTOR in point programming); with the same smoke at all of them it decides at about half its own threshold
+function coopFrac(p, pr, v, s) {
+  if (!pr || !(pr.multi || []).length || ['heat', 'beam'].includes(ANALOG[p.t])) return 0;
+  const qs = pr.multi.map(partAt).filter(q => q && q !== p && isAnalog(q) && !['heat', 'beam'].includes(ANALOG[q.t]) && result && result.resp[q.id]);
+  if (!qs.length) return 0;
+  const f = v / s.alarm, fp = qs.reduce((a, q) => a + levelOf(q) / sensOf(q).alarm, 0) / qs.length;
+  return f + 0.9 * Math.min(f, fp);
+}
 function analogTick() {
   for (const p of parts) {
     if (!isAnalog(p)) continue;
-    const v = levelOf(p), s = sensOf(p);
-    p.act = v >= s.alarm;
+    const v = levelOf(p), s = sensOf(p), pr = PROG[addrStr(p)];
+    p.ror = ANALOG[p.t] === 'heat' && !!pr && pr.type === 'HEAT(ROR)' && (p.rate || 0) >= ROR_C;
+    p.coop = coopFrac(p, pr, v, s);
+    p.act = v >= s.alarm || p.ror || p.coop >= 1;
     p.peak = Math.max(p.peak || 0, v);
     if (p.dirt == null) p.dirt = 20;
+  }
+}
+const paOver = p => { const s = sensOf(p); return s.pre != null && levelOf(p) >= s.pre; };
+function anLabel(p) {   // 2D label under an analog detector: rising / falling reading, or the alarm
+  const al = $('act-' + p.id); if (!al) return;
+  const S = sensTab(p), v = levelOf(p), tg = analogTarget(p), up = tg > v + S.step / 2, dn = tg < v - S.step / 2;
+  al.textContent = p.act ? (isHeat(p) ? (p.ror && v < sensOf(p).alarm ? 'ROR! ' : 'HEAT! ') : 'SMOKE! ') + fmtLvl(p) : v > S.base ? (up ? '↑ ' : dn ? '↓ ' : '') + fmtLvl(p) : up ? '↑' : '';
+}
+let anLast = 0, anRend = 0;
+setInterval(() => {
+  const now = performance.now(), dt = anLast ? Math.min(1, (now - anLast) / 1000) : 0.25; anLast = now;
+  if (!simOn || !SIMR_REAL || !parts.some(isAnalog)) return;
+  const sig = () => { analogTick(); return parts.filter(isAnalog).map(p => (p.act ? 2 : 0) + (paOver(p) ? 1 : 0)).join(''); };
+  const before = sig();
+  if (!analogStep(dt)) return;
+  if (sig() !== before || now - anRend > 1000) { anRend = now; render(); }
+  else parts.filter(isAnalog).forEach(anLabel);
+  const p = byId(selP), sl = $('iLvl');
+  if (p && isAnalog(p) && sl && document.activeElement !== sl) { sl.value = levelOf(p); if ($('iLvlTxt')) $('iLvlTxt').innerHTML = lvlNote(p); }
+}, 250);
+/* conventional 2-wire smoke detectors latch in alarm until their zone power is interrupted. A FlashScan FZM-1 resets its
+   zone itself on System Reset; in CLIP mode the FZM-1 needs resettable 24 V (SLC Wiring Manual 6.1.2, Figures 6.8 / 6.9) */
+const isConvSmoke = p => !!p && p.t === 'conv';
+const zoneMod = (p, R) => parts.find(m => m.t === 'fzm' && R.outs[m.id] && R.outs[m.id].devOK.includes(p));
+function convTick(R) {
+  const now = Date.now();
+  for (const p of parts.filter(isConvSmoke)) {
+    const m = zoneMod(p, R), on = running && !!m && !!R.power[m.id] && !(m.zrst > now);
+    if (!on) p.latch = false; else if (p.src) p.latch = true;
+    p.act = !!p.src || !!p.latch;
   }
 }
 function dirtStatus(d) { return d < 50 ? 'NONE/VERY CLEAN' : d < 70 ? 'NONE/FAIRLY CLEAN' : d < 80 ? 'NEEDS CLEANING' : 'NEEDS IMMEDIATE CLEANING'; }
@@ -3885,7 +3982,10 @@ function pmSoftExt(i) {
     case 'lcfg': { const C = P.cfg;
       if (i === 1) C.inst = !C.inst; else if (i === 2) C.dpoll = C.dpoll === 'FLASHSCAN' ? 'CLIP' : 'FLASHSCAN'; else if (i === 3) C.mpoll = C.mpoll === 'FLASHSCAN' ? 'CLIP' : 'FLASHSCAN';
       else if (i === 4) C.rapid = !C.rapid; else if (i === 5) C.cls = C.cls === 'A' ? 'B' : 'A'; else if (i === 6) C.blink = !C.blink;
-      else if (i === 9) { PSET.loops[P.loop] = {...C}; savePanel(); plog('INFO', `LOOP ${pz(P.loop)} CONFIGURATION CHANGED`); render(); pmGo('lsel'); return true; }
+      else if (i === 9) { const was = loopCfg(P.loop); PSET.loops[P.loop] = {...C}; savePanel(); plog('INFO', `LOOP ${pz(P.loop)} CONFIGURATION CHANGED`); render();
+        const toClip = (was.dpoll !== 'CLIP' && C.dpoll === 'CLIP') || (was.mpoll !== 'CLIP' && C.mpoll === 'CLIP');
+        if (toClip) hint(`LOOP ${P.loop} เปลี่ยนเป็น CLIP · อุปกรณ์จะยังกะพริบไฟแบบ FlashScan (เขียว) จนกว่าจะตัดไฟลูปอย่างน้อย 30 วินาที (SLC Wiring Manual 1.9) → หยุดจำลองค้างไว้ ≥30 วินาทีแล้วเริ่มใหม่` + (C.mpoll === 'CLIP' && parts.some(d => d.t === 'crel' && d.loop === P.loop) ? ' · FCM-1-REL ใช้ได้เฉพาะ FlashScan ตู้จะแจ้ง Trouble' : '') + (C.mpoll === 'CLIP' && parts.some(d => d.t === 'fzm' && d.loop === P.loop) ? ' · FZM-1 ใน CLIP ต้องใช้ไฟ 24V แบบ Resettable จึงจะ Reset หัว Conventional ได้' : ''));
+        pmGo('lsel'); return true; }
       else if (i === 10) { pmGo('lsel'); return true; }
       renderPanel(); return true; }
     case 'denZ':
@@ -4708,8 +4808,22 @@ function pollDelay(key, t = Date.now()) {
   let best = N; ord.forEach((k, i) => { if (k === key) best = Math.min(best, (i - ptr + N) % N); });
   return (best + 1) * POLL.clipMs;
 }
-const FS = {lastLat:{}, log:[], testIdx:0, testKey:null, testUntil:0};
+const FS = {lastLat:{}, lastOut:{}, log:[], testIdx:0, testKey:null, testUntil:0};
 function fsLog(t) { FS.log.unshift(`${stamp()}  ${t}`); if (FS.log.length > 60) FS.log.pop(); }
+// output commands (SLC Wiring Manual 1.5): FlashScan sends them to a group at once on the next group slot, CLIP reaches one
+// address at a time in its sequential poll, so CLIP outputs come on one after another
+const OUTQ = {};
+let outTimer = 0, outTimerAt = 0;
+function outDelay(p, now) { return devMode(p) === 'FLASHSCAN' ? POLL.fsGroupMs - now % POLL.fsGroupMs + POLL.fsGroupMs : pollDelay(addrStr(p), now); }
+function outWake(at) { if (outTimerAt && outTimerAt <= at) return; clearTimeout(outTimer); outTimerAt = at; outTimer = setTimeout(() => { outTimerAt = 0; render(); }, Math.max(0, at - Date.now()) + 15); }
+function outCmd(p, want, now) {
+  const q = OUTQ[p.id] || (OUTQ[p.id] = {on:false, want:false, at:0, t0:0});
+  if (want === q.on) { q.want = want; q.at = 0; return q.on; }
+  if (!q.at || q.want !== want) { q.want = want; q.t0 = now; q.at = now + outDelay(p, now); }
+  if (now >= q.at) { const k = addrStr(p), dl = q.at - q.t0; q.on = want; q.at = 0; FS.lastOut[k] = dl; fsLog(`${k} OUTPUT ${want ? 'ON' : 'OFF'} · ${devMode(p) === 'FLASHSCAN' ? 'FLASHSCAN GROUP COMMAND' : 'CLIP SEQUENTIAL POLL'} ${dl} ms`); }
+  else outWake(q.at);
+  return q.on;
+}
 // gate used by syncActive: report only after the point has been polled since it changed; not while initializing
 function pollGate(p, key) {
   const dev = partAt(key) || p, now = Date.now();
@@ -4728,16 +4842,26 @@ function initTick(R) {
     if (running && p.wasResp === false && r && PROG[addrStr(p)]) startInit(p, 'NO ANSWER CLEARED');
     p.wasResp = running ? r : undefined;
     if (p.initUntil && Date.now() >= p.initUntil) { p.initUntil = 0; fsLog(`${addrStr(p)} INITIALIZATION COMPLETE`); }
+    // LED operation: a device switches to FlashScan LEDs as soon as it is polled that way, but goes back to CLIP LED
+    // operation only after the loop has been without power for at least 30 seconds (SLC Wiring Manual 1.9)
+    const now = Date.now();
+    if (!(running && r)) { if (!p.offT) p.offT = now; }
+    else { const m = devMode(p); if (m === 'FLASHSCAN' || !p.ledM || (p.offT && now - p.offT >= 30000)) { if (p.ledM && p.ledM !== m) fsLog(`${addrStr(p)} LED OPERATION → ${m}`); p.ledM = m; } p.offT = 0; }
   }
 }
 setInterval(() => { if (running && parts.some(p => p.initUntil)) render(); }, 1000);
-// periodic FlashScan detector test: LEDs steady green for a few seconds (Programming Manual 3.3.4 note)
-setInterval(() => {
+// periodic FlashScan detector test: LEDs steady green for a few seconds (Programming Manual 3.3.4 note); a detector that fails
+// it is reported as DET FAILED TEST (Operations Manual Table 2.1)
+setInterval(fsDetTest, POLL.testEvery);
+function fsDetTest() {
   if (!running) return;
-  const ks = keysSorted().filter(k => isDet(k) && pollMode(+/^L(\d+)/.exec(k)[1], 'D') === 'FLASHSCAN' && partAt(k) && result && result.resp[partAt(k).id]);
+  const ks = keysSorted().filter(k => isDet(k) && pollMode(+/^L(\d+)/.exec(k)[1], 'D') === 'FLASHSCAN' && partAt(k) && result && result.resp[partAt(k).id] && !partAt(k).act);   // not while it reports smoke / heat
   if (!ks.length) return;
   FS.testKey = ks[FS.testIdx++ % ks.length]; FS.testUntil = Date.now() + POLL.testMs; fsLog(`${FS.testKey} DETECTOR TEST`);
-}, POLL.testEvery);
+  const d = partAt(FS.testKey);
+  if (d && d.dead && !d.dtFail) { d.dtFail = true; fsLog(`${FS.testKey} DETECTOR TEST FAILED`); render(); }
+  else if (d && !d.dead && d.dtFail) { d.dtFail = false; fsLog(`${FS.testKey} DETECTOR TEST PASSED`); render(); }
+}
 
 /* ---------- device LEDs (SLC Wiring Manual Table 1.4, NFS2-3030 row) ---------- */
 const LEDC = {off:'#3a3f45', red:'#ff2a2a', green:'#3fd16f'};
@@ -4761,13 +4885,17 @@ function ledState(p, now) {
     if (p.wtLogged && part) return [fs ? 'green' : 'red', 'steady'];
     return fs ? ['red', 'addr'] : ['red', 'blink'];
   }
+  if (active) return ['red', 'steady'];   // the alarm / supervisory indication wins over the test and initialization LEDs
   if (p.initUntil && now < p.initUntil && fs) return ['green', 'steady'];
   if (FS.testKey === key && now < FS.testUntil && fs) return ['green', 'steady'];
-  if (active) return ['red', 'steady'];
   if (out && outOn) return ['green', 'steady'];
   if (fs && PX.events.some(e => e.type === 'PREALARM' && e.src === 'PA:' + p.id)) return ['green', 'steady'];
   if (!cfg.blink && !out) return ['off'];
-  return fs ? ['green', 'blink'] : [out ? 'green' : 'red', 'blink'];
+  return (p.ledM || devMode(p)) === 'FLASHSCAN' ? ['green', 'blink'] : [out ? 'green' : 'red', 'blink'];   // LED operation the device is in (1.9)
+}
+function ledLit(p, now) {   // colour of the device LED at this instant, or null when dark
+  const [c, mode] = ledState(p, now), ph = (p.addr * 137) % 1600;
+  return c !== 'off' && (mode === 'steady' || (mode === 'blink' && (now + ph) % 1600 < 140) || (mode === 'addr' && addrBlink(p.addr, now))) ? c : null;
 }
 function ledTick() {
   const now = Date.now();
@@ -4776,10 +4904,8 @@ function ledTick() {
     const g = $('part-' + p.id); if (!g) continue;
     let leds = g.querySelectorAll('.dled, .mled, .sled');
     if (!leds.length) { el('circle', {class:'sled', cx:T(p).w - 10, cy:10, r:3.6}, g); leds = g.querySelectorAll('.sled'); }
-    const [c, mode] = ledState(p, now);
-    const phase = (p.addr * 137) % 1600;
-    const lit = c !== 'off' && (mode === 'steady' || (mode === 'blink' && (now + phase) % 1600 < 140) || (mode === 'addr' && addrBlink(p.addr, now)));
-    leds.forEach(l => { l.style.animation = 'none'; l.style.fill = lit ? LEDC[c] : LEDC.off; l.style.filter = lit ? `drop-shadow(0 0 4px ${LEDC[c]})` : 'none'; });
+    const c = ledLit(p, now);
+    leds.forEach(l => { l.style.animation = 'none'; l.style.fill = c ? LEDC[c] : LEDC.off; l.style.filter = c ? `drop-shadow(0 0 4px ${LEDC[c]})` : 'none'; });
   }
 }
 setInterval(ledTick, 80);
@@ -4789,7 +4915,7 @@ function renderPoll() {
   if (bottomTab !== 'poll') return;
   const now = Date.now();
   let h = `<div style="padding:8px 10px;display:flex;flex-direction:column;gap:10px">`;
-  h += `<p class="note" style="margin:0">FlashScan: ตู้ถามอุปกรณ์ทีละกลุ่ม ถ้าในกลุ่มมีตัวที่มีข้อมูลใหม่ ตู้หยุด Group poll แล้วถามตัวนั้นตรงๆ · CLIP: ถามทีละ Address ตามลำดับ (Address ได้ 01–99) · ตั้งที่ PANEL PROGRAM › MORE › LOOP CONFIGURATION · ตัวเลขเวลาเป็นค่าประกอบการสาธิต ไม่ได้มาจากคู่มือ</p>`;
+  h += `<p class="note" style="margin:0">FlashScan: ตู้ถามอุปกรณ์ทีละกลุ่ม ถ้าในกลุ่มมีตัวที่มีข้อมูลใหม่ ตู้หยุด Group poll แล้วถามตัวนั้นตรงๆ และสั่งเอาต์พุตเป็นกลุ่มพร้อมกัน · CLIP: ถามและสั่งทีละ Address ตามลำดับ (Address ได้ 01–99) เอาต์พุตจึงทยอยติด · * = ไฟ LED ยังทำงานแบบ FlashScan (ต้องตัดไฟลูป ≥30 วินาที SLC 1.9) · ตั้งที่ PANEL PROGRAM › MORE › LOOP CONFIGURATION · ตัวเลขเวลาเป็นค่าประกอบการสาธิต ไม่ได้มาจากคู่มือ</p>`;
   for (const L of loopsList()) {
     const c = loopCfg(L.n), keys = keysSorted().filter(k => new RegExp(`^L${L.n}[DM]`).test(k));
     const groups = fsGroups(L.n), gi = groups.length ? Math.floor(now / POLL.fsGroupMs) % groups.length : -1;
@@ -4801,9 +4927,9 @@ function renderPoll() {
     for (const k of keys) {
       const p = partAt(k), fs = pollMode(L.n, k[k.search(/[DM]/)]) === 'FLASHSCAN';
       const polling = running && (fs ? groups[gi] && groups[gi].includes(k) : cur === k);
-      const init = p && p.initUntil && now < p.initUntil, noAns = !p || !result.resp[p.id];
+      const init = p && p.initUntil && now < p.initUntil, noAns = !p || !result.resp[p.id], ledOld = p && p.ledM && p.ledM !== pollMode(L.n, k[k.search(/[DM]/)]);
       const bg = !running ? 'var(--panel-2,#eee)' : noAns ? '#7a2b2b' : init ? '#2d6d3c' : polling ? (fs ? '#2f7be0' : '#d98b00') : 'transparent';
-      h += `<span title="${k}${init ? ' · INITIALIZING ' + Math.ceil((p.initUntil - now) / 1000) + ' s' : ''}${noAns ? ' · NO ANSWER' : ''}" style="font:11px var(--font-mono);padding:2px 4px;border:1px solid var(--line,#999);border-radius:3px;background:${bg};color:${running && (polling || init || noAns) ? '#fff' : 'inherit'}">${k.replace(/^L\d+/, '')}${fs ? '' : '·C'}</span>`;
+      h += `<span title="${k}${init ? ' · INITIALIZING ' + Math.ceil((p.initUntil - now) / 1000) + ' s' : ''}${noAns ? ' · NO ANSWER' : ''}${ledOld ? ' · LED ยังทำงานแบบ FlashScan' : ''}${p && isAnalog(p) && levelOf(p) > sensTab(p).base ? ' · ' + fmtLvl(p) : ''}" style="font:11px var(--font-mono);padding:2px 4px;border:1px solid var(--line,#999);border-radius:3px;background:${bg};color:${running && (polling || init || noAns) ? '#fff' : 'inherit'}">${k.replace(/^L\d+/, '')}${fs ? '' : '·C'}${ledOld ? '*' : ''}</span>`;
     }
     if (!keys.length) h += '<span class="note">ยังไม่มีจุดในโปรแกรม</span>';
     h += `</div>`;
@@ -4812,6 +4938,10 @@ function renderPoll() {
   }
   const lat = Object.entries(FS.lastLat).slice(-6).map(([k, v]) => `${k}: ${v} ms`).join(' · ');
   h += `<div><b>เวลาที่ตู้ใช้รับรู้เหตุล่าสุด</b> ${lat || '-'}</div>`;
+  const lo = Object.entries(FS.lastOut).slice(-6).map(([k, v]) => `${k}: ${v} ms`).join(' · ');
+  h += `<div><b>เวลาที่ตู้ใช้สั่งเอาต์พุตล่าสุด</b> ${lo || '-'}</div>`;
+  const an = running ? parts.filter(p => isAnalog(p) && result.resp[p.id] && PROG[addrStr(p)] && (levelOf(p) > sensTab(p).base + sensTab(p).step || p.ror || p.src || p.dtFail)) : [];
+  if (an.length) h += `<div><b>ค่า Analog ที่ตู้อ่านได้</b> (กรองสัญญาณแล้ว ภาคผนวก D.2.1)<br>${an.map(p => { const s = sensOf(p); return `${addrStr(p)} ${fmtLvl(p)}${isHeat(p) ? '' : ` = ${Math.round(levelOf(p) / s.alarm * 100)}% ของ Alarm`}${p.ror ? ` · ROR ${Math.round(p.rate)}°C/นาที` : ''}${p.coop ? ` · Cooperative ${Math.round(p.coop * 100)}%` : ''}${p.act ? ' · ALARM' : paOver(p) ? ' · PREALARM' : ''}${p.dtFail ? ' · DET FAILED TEST' : ''}`; }).join('<br>')}</div>`;
   h += `<pre class="m" style="margin:0;max-height:180px;overflow:auto;font-size:.7rem">${FS.log.join('\n') || 'ยังไม่มีการสื่อสารที่น่าสนใจ'}</pre></div>`;
   $('res').innerHTML = h;
 }
@@ -5059,7 +5189,7 @@ function toggleRun() {
   b.classList.toggle('on', simOn);
   b.querySelector('.lbl').textContent = simOn ? 'หยุดจำลอง' : 'เริ่มจำลอง';
   b.querySelector('svg').innerHTML = simOn ? '<rect x="6" y="6" width="12" height="12"/>' : '<path d="M7 4l13 8-13 8z"/>';
-  if (!simOn) { RZ = {}; parts.forEach(q => { q.fired = false; q.act = false; q.lvl = undefined; q.initUntil = 0; q.wasResp = undefined; q.actT = 0; q.reported = false; }); PX.latchT.clear(); drawAll(); PX.events = []; PX.silenced = false; PX.drill = false; PX.resetting = false; plog('POWER', 'PANEL POWER DOWN'); clearInterval(runTimer); $('testMsg').textContent = 'หยุดจำลองแล้ว (ตู้ไม่มีไฟ) กด ▶ เริ่มจำลอง เพื่อทดสอบใหม่'; }
+  if (!simOn) { RZ = {}; parts.forEach(q => { q.fired = false; q.act = false; q.lvl = undefined; q.raw = undefined; q.src = false; q.man = null; q.rate = 0; q.ror = false; q.coop = 0; q.latch = false; q.dtFail = false; q.zrst = 0; q.initUntil = 0; q.wasResp = undefined; q.actT = 0; q.reported = false; }); for (const k in OUTQ) delete OUTQ[k]; PX.latchT.clear(); drawAll(); PX.events = []; PX.silenced = false; PX.drill = false; PX.resetting = false; plog('POWER', 'PANEL POWER DOWN'); clearInterval(runTimer); $('testMsg').textContent = 'หยุดจำลองแล้ว (ตู้ไม่มีไฟ) กด ▶ เริ่มจำลอง เพื่อทดสอบใหม่'; }
   else { runStart = Date.now(); runTimer = setInterval(simClock, 1000); $('testMsg').textContent = 'ตู้มีไฟแล้ว: คลิกที่หัวควันเพื่อพ่นควัน หรือคลิกที่แมนนวลเพื่อดึง แล้วใช้ปุ่มหน้าตู้ ACK / SIGNAL SILENCE / RESET'; }
   simClock(); renderTests(); render();
 }
@@ -5106,6 +5236,7 @@ function render() {
     if (simOn && !running) $('testMsg').textContent = 'เริ่มจำลองแล้วแต่ตู้ยังไม่ติด: ต่อไฟ AC 220V เข้า CPS-24E, สาย J13 ↔ AMPS-24 MAIN 24V (ดู ERC หัวข้อ ภายในตู้)';
     result = analyze(); }
   initTick(result);
+  convTick(result);
   syncPanel(result);
   const S = simulate(result); lastS = S; instObserve(result, S);
   netNow = netFn(); liveRoots = new Set(); hotRoots = new Set();
@@ -5120,7 +5251,7 @@ function render() {
     g.classList.toggle('on', S.sound.has(p.id));
     if (p.t === 'fm200') { if (S.sound.has(p.id) && !p.fired) { p.fired = true; plog('INFO', `${refdes(p)} FM-200 DISCHARGED (FIELD)`); } g.classList.toggle('fired', !!p.fired); const st = $('st-' + p.id); if (st) st.textContent = p.fired ? (S.sound.has(p.id) ? 'DISCHARGING' : 'DISCHARGED') : 'CHARGED'; }
     g.classList.toggle('act', !!p.act);
-    if (isAnalog(p)) { const al = $('act-' + p.id); if (al) al.textContent = p.act ? (isHeat(p) ? 'HEAT! ' : 'SMOKE! ') + fmtLvl(p) : levelOf(p) > sensTab(p).base ? fmtLvl(p) : ''; }
+    if (isAnalog(p)) anLabel(p);
     if (p.t === 'beam') { const bl = $('beam-' + p.id); if (bl) bl.classList.toggle('act', !!p.act); }
     g.classList.toggle('open', result.isoOpen.includes(p.id));
   });
@@ -5288,7 +5419,7 @@ function mobLayout() {
 })();
 
 /* ================= undo / redo history ================= */
-const RUNTIME_KEYS = ['act', 'lvl', 'initUntil', 'wasResp', 'actT', 'reported', 'verT', 'wtLogged', 'vcount', 'peak', 'force', 'pollT', 'reportAt', 'dirt'];
+const RUNTIME_KEYS = ['act', 'lvl', 'initUntil', 'wasResp', 'actT', 'reported', 'verT', 'wtLogged', 'vcount', 'peak', 'force', 'pollT', 'reportAt', 'dirt', 'raw', 'src', 'man', 'rate', 'ror', 'coop', 'latch', 'dtFail', 'zrst', 'ledM', 'offT', 'dead', 'blk'];
 const cleanPart = p => { const o = {...p}; RUNTIME_KEYS.forEach(k => delete o[k]); return o; };
 const snapOf = () => JSON.stringify({parts:parts.map(cleanPart), wires, cards:CARDS});
 const HIST = {stack:[], i:-1, restoring:false};
@@ -7545,9 +7676,10 @@ function v3Frame() {
   for (const g of V3.items) {
     const u = g.userData, p = byId(u.pid); if (!p) continue;
     const resp = running && R.resp && R.resp[p.id];
-    if (u.ledMat) { const c = p.act || (S.active && S.active.has && S.active.has(p.id)) ? 0xff2020 : resp && (t + (p.addr || 0) * 0.37) % 5 < 0.15 ? 0x22ff55 : running && u.kind === 'psu' ? 0x22ff55 : 0x000000; if (u.ledC !== c) { u.ledC = c; u.ledMat.emissive.setHex(c); } }
-    if (u.smoke) v3SmokeTick(u.smoke, !!p.act, dt);
-    if (u.glow) { const tg = p.act ? 0.28 + Math.sin(t * 6) * 0.06 : 0; u.glow.material.opacity += (tg - u.glow.material.opacity) * Math.min(1, dt * 3); u.glow.visible = u.glow.material.opacity > 0.01; }
+    if (u.ledMat) { const lc = T(p).role === 'slc' ? ledLit(p, Date.now()) : u.kind === 'psu' ? (running ? 'green' : null) : running && (isConvSmoke(p) ? p.latch : p.act) ? 'red' : null;   // SLC devices: LED as the panel drives it (Table 1.4)
+      const c = lc === 'red' ? 0xff2020 : lc === 'green' ? 0x22ff55 : 0x000000; if (u.ledC !== c) { u.ledC = c; u.ledMat.emissive.setHex(c); } }
+    if (u.smoke) v3SmokeTick(u.smoke, isAnalog(p) || isConvSmoke(p) ? !!p.src : !!p.act, dt);
+    if (u.glow) { const tg = (isAnalog(p) ? p.src : p.act) ? 0.28 + Math.sin(t * 6) * 0.06 : 0; u.glow.material.opacity += (tg - u.glow.material.opacity) * Math.min(1, dt * 3); u.glow.visible = u.glow.material.opacity > 0.01; }
     if (u.handle) u.handle.position.y += ((p.act ? -0.042 : -0.005) - u.handle.position.y) * Math.min(1, dt * 12);
     if (u.btn) { u.btn.position.z = p.act ? 0.044 : 0.05; u.btn.material.emissive.setHex(p.act ? 0x551111 : 0); }
     if (u.key) u.key.rotation.z += ((p.act ? -Math.PI / 2 : 0) - u.key.rotation.z) * Math.min(1, dt * 10);
@@ -7578,7 +7710,7 @@ function v3Frame() {
     if (u.kind === 'facp' && t - V3.texT > 0.3) { V3.texT = t; v3Redraw(u.tex, v3PanelDraw); }
   }
   V3.strobes.forEach((Lt, i) => { const m = sl[i]; if (!m) { Lt.intensity = 0; return; } Lt.position.set(0, 0, 0.35).applyMatrix4(m.matrixWorld); Lt.intensity = flash ? 2.2 : 0; });
-  (V3.beams || []).forEach(b => { b.m.material.opacity = b.p.act ? 0.55 + Math.sin(t * 10) * 0.2 : running ? 0.16 : 0.05; });
+  (V3.beams || []).forEach(b => { b.m.material.opacity = b.p.blk ? 0.02 : b.p.act ? 0.55 + Math.sin(t * 10) * 0.2 : running ? 0.16 + Math.min(0.3, levelOf(b.p) / 100) : 0.05; });
   if (V3.fog) v3FogTick(V3.fog, L, anyEmit, anyFired, dt);
   if (Math.floor(t * 4) !== V3.ft) {   // footer: panel display and run button
     V3.ft = Math.floor(t * 4);
