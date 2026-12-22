@@ -219,6 +219,7 @@ table.erc td.ic{width:22px;text-align:center;font-weight:700}
 .btn:focus-visible{outline:2px solid var(--sel);outline-offset:1px}
 .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .note{font-size:.76rem;color:var(--chrome-muted);margin:0}
+.dlg-b a{color:var(--info);font-weight:600;word-break:break-all}
 .pnl{background:linear-gradient(180deg,var(--enc),var(--enc-2));border-radius:6px;padding:10px;display:flex;flex-direction:column;gap:8px;color:var(--enc-fg)}
 .pnl-h{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:.68rem;letter-spacing:.1em;color:var(--enc-muted)}
 .lcd{background:radial-gradient(ellipse at 50% 40%,var(--lcd-glow),var(--lcd-bg) 70%);color:var(--lcd-fg);font-family:var(--font-lcd);font-size:17px;line-height:1.12;padding:6px 8px;border-radius:3px;white-space:pre;overflow-x:auto;box-shadow:inset 0 0 10px rgba(0,0,0,.35);min-height:84px}
@@ -5521,17 +5522,44 @@ function projList() {
     else if (a === 'del') modal('ลบงาน', `<p>ลบงาน "${esc(P.name)}" ออกจากเครื่องนี้? ลบแล้วกู้คืนไม่ได้</p>`, [['ยกเลิก', '', projList], ['ลบ', 'dng', () => { const all3 = projAll(); delete all3[id]; projPut(all3); if (id === curProj) { curProj = null; try { localStorage.removeItem(CURKEY); } catch (e) {} } projDirty(); projList(); }]]);
   };
 }
+// files: inside a claude.ai link the page can only save through the platform's downloads capability, and claude.ai
+// allows that only for members of the organization that owns the link; everyone else is sent to the web version
+const WEB_URL = 'https://supakit2539.github.io/claude-rc/fire-alarm/';
+let DL_OFF = false;
+const inClaude = () => !!(window.claude && window.claude.use);
+function noDownload(what, why) {
+  DL_OFF = true;
+  modal('ดาวน์โหลดจากลิงก์นี้ไม่ได้', `<p>${why || `ลิงก์ Claude นี้ให้บันทึก${what}ลงเครื่องได้เฉพาะสมาชิกขององค์กรเจ้าของงานเท่านั้น (เป็นข้อกำหนดของ claude.ai)`}</p>
+    <p><b>ใช้เวอร์ชันเว็บแทน</b> ใช้งานได้เหมือนกันทุกอย่าง ดาวน์โหลดไฟล์ได้ ติดตั้งเป็นแอปบนมือถือได้ และใช้ออฟไลน์ได้</p>
+    <p><a href="${WEB_URL}" target="_blank" rel="noopener">${WEB_URL}</a></p>
+    <p class="note">งานที่บันทึกไว้ในลิงก์นี้เก็บแยกจากเวอร์ชันเว็บ</p>`, [['ปิด', 'pri']]);
+}
+// data: a string or an async function that returns it (fetched only once saving is possible)
+async function saveFile(filename, data, mime, what) {
+  if (inClaude()) {
+    let dl = null;
+    try { dl = await window.claude.use('downloads'); } catch (e) { dl = null; }
+    if (!dl) { noDownload(what); return false; }
+    if (typeof data === 'function') data = await data();
+    try { await dl.save({filename, data}); return true; }
+    catch (e) {
+      const c = (e && e.code) || 'unavailable';
+      if (c === 'declined') hint('ยกเลิกการบันทึกไฟล์');
+      else if (c === 'rate_limited') hint('มีหน้าต่างบันทึกไฟล์เปิดค้างอยู่ รอสักครู่แล้วลองใหม่');
+      else if (c === 'host_unavailable') noDownload(what, `แอป Claude บนเครื่องนี้บันทึก${what}ไม่ได้ ให้เปิดลิงก์นี้ในเบราว์เซอร์ หรือบนคอมพิวเตอร์`);
+      else if (c === 'extension_not_enabled') noDownload(what, `ลิงก์นี้ไม่อนุญาตให้บันทึกไฟล์ชนิด .${filename.split('.').pop()}`);
+      else noDownload(what);
+      return false;
+    }
+  }
+  if (typeof data === 'function') data = await data();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], {type:mime})); a.download = filename; document.body.append(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+  return true;
+}
 async function exportFile(doc, name) {
   const data = JSON.stringify(doc || docOf(projName() || 'งาน FACP'), null, 1), filename = `${(name || projName() || 'งาน FACP').replace(/[\\/:*?"<>|]/g, '_')}.fsim.json`;
-  let dl = null;
-  try { dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null; } catch (e) { dl = null; }
-  if (dl) {
-    try { await dl.save({filename, data}); hint(`ส่งออกไฟล์ ${filename} แล้ว`); }
-    catch (e) { if (e && e.code === 'declined') hint('ยกเลิกการบันทึกไฟล์'); else modal('ส่งออกไฟล์ไม่ได้', `<p>หน้านี้บันทึกไฟล์ลงเครื่องไม่ได้ (${(e && e.code) || 'unavailable'}) ลองเปิดในเบราว์เซอร์บนคอมพิวเตอร์</p>`); }
-    return;
-  }
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], {type:'application/json'})); a.download = filename; document.body.append(a); a.click();
-  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); hint(`ส่งออกไฟล์ ${filename} แล้ว`);
+  if (await saveFile(filename, data, 'application/json', 'ไฟล์งาน')) hint(`ส่งออกไฟล์ ${filename} แล้ว`);
 }
 (function initProjects() {
   $('saveBtn').addEventListener('click', () => projSave(false));
@@ -6089,11 +6117,8 @@ async function offlineFile() {
   return r.text();
 }
 async function saveOffline() {
-  let data;
-  try { data = await offlineFile(); } catch (e) { modal('ดาวน์โหลดไม่ได้', '<p>หน้านี้ไม่มีไฟล์ออฟไลน์แนบมา หรือตอนนี้ไม่ได้ต่ออินเทอร์เน็ต</p>'); return; }
-  const name = 'FACP-Wiring-Lab.html';
-  try { const dl = window.claude && await window.claude.use('downloads'); if (dl) { await dl.save({filename:name, data}); return; } } catch (e) { if (e && e.code === 'declined') return; }
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], {type:'text/html'})); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  try { if (await saveFile('FACP-Wiring-Lab.html', offlineFile, 'text/html', 'ไฟล์ออฟไลน์')) hint('ดาวน์โหลดไฟล์ออฟไลน์แล้ว'); }
+  catch (e) { modal('ดาวน์โหลดไม่ได้', '<p>หน้านี้ไม่มีไฟล์ออฟไลน์แนบมา หรือตอนนี้ไม่ได้ต่ออินเทอร์เน็ต</p>'); }
 }
 function appDialog() {
   const inst = isStandalone(), can = !!APPV.prompt, pwa = hasManifest();
@@ -6106,11 +6131,11 @@ function appDialog() {
     : '<ol><li>เปิดหน้านี้ใน <b>Chrome</b> (Android) หรือ Edge/Chrome บนคอม</li><li>แตะเมนู <b>⋮</b> แล้วเลือก <b>ติดตั้งแอป</b> หรือ <b>เพิ่มลงในหน้าจอหลัก</b></li></ol>';
   const body = `${status}
     ${pwa ? `<p><b>ติดตั้งเป็นแอปบนโทรศัพท์</b> ไอคอนจะอยู่บนหน้าจอโฮม เปิดเต็มจอเหมือนแอป และใช้งานได้แม้ไม่มีอินเทอร์เน็ต (งานที่บันทึกเก็บอยู่ในเครื่อง)</p>${can ? '' : inst ? '' : how}`
-      : `<p><b>ติดตั้งเป็นแอป:</b> เปิดเวอร์ชันแอปที่โฮสต์บนเว็บ (GitHub Pages) แล้วใช้คำสั่ง "เพิ่มไปยังหน้าจอโฮม" / "ติดตั้งแอป" ของเบราว์เซอร์</p>`}
-    <p><b>ไฟล์ใช้งานออฟไลน์:</b> ดาวน์โหลดเป็นไฟล์ .html ไฟล์เดียว (มีฟอนต์ในตัว) เปิดได้ด้วยเบราว์เซอร์โดยไม่ต้องต่ออินเทอร์เน็ต เหมาะกับคอมพิวเตอร์และแท็บเล็ต</p>
+      : `<p><b>ติดตั้งเป็นแอป:</b> เปิดเวอร์ชันเว็บ <a href="${WEB_URL}" target="_blank" rel="noopener">${WEB_URL}</a> แล้วใช้คำสั่ง "เพิ่มไปยังหน้าจอโฮม" / "ติดตั้งแอป" ของเบราว์เซอร์</p>`}
+    <p><b>ไฟล์ใช้งานออฟไลน์:</b> ${DL_OFF ? 'ลิงก์นี้ดาวน์โหลดไฟล์ไม่ได้ (claude.ai ให้เฉพาะสมาชิกองค์กรเจ้าของงาน) ให้ดาวน์โหลดจากเวอร์ชันเว็บด้านบน' : 'ดาวน์โหลดเป็นไฟล์ .html ไฟล์เดียว (มีฟอนต์ในตัว) เปิดได้ด้วยเบราว์เซอร์โดยไม่ต้องต่ออินเทอร์เน็ต เหมาะกับคอมพิวเตอร์และแท็บเล็ต'}</p>
     <p class="note">งานที่บันทึกเก็บแยกตามที่เปิดใช้ (แอป / ไฟล์ / หน้าเว็บ) ย้ายงานได้ด้วย ไฟล์ › ส่งออกเป็นไฟล์ แล้ว เปิดไฟล์จากเครื่อง</p>`;
   const btns = [['ปิด', '']];
-  btns.push(['ดาวน์โหลดไฟล์ออฟไลน์', '', saveOffline]);
+  if (!DL_OFF) btns.push(['ดาวน์โหลดไฟล์ออฟไลน์', '', saveOffline]);
   if (can && !inst) btns.push(['ติดตั้งแอป', 'pri', async () => { const p = APPV.prompt; APPV.prompt = null; p.prompt(); try { const r = await p.userChoice; if (r.outcome === 'accepted') hint('ติดตั้งแอปแล้ว เปิดได้จากไอคอนบนหน้าจอ'); } catch (e) {} }]);
   modal('ใช้เป็นแอป / ใช้งานออฟไลน์', body, btns);
 }
