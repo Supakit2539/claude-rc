@@ -5578,7 +5578,6 @@ function projList() {
 // files: inside a claude.ai link the page can only save through the platform's downloads capability, and claude.ai
 // allows that only for members of the organization that owns the link; everyone else is sent to the web version
 const WEB_URL = 'https://supakit2539.github.io/claude-rc/fire-alarm/';
-const WIN_URL = 'https://github.com/Supakit2539/claude-rc/releases';   // the Windows program (installer .exe)
 let DL_OFF = false;
 const inClaude = () => !!(window.claude && window.claude.use);
 // the Windows program (fire-alarm/desktop) gives its version, an update check and where a saved file went
@@ -6213,7 +6212,6 @@ function appDialog() {
     ${pwa ? `<p><b>ติดตั้งเป็นแอปบนโทรศัพท์</b> ไอคอนจะอยู่บนหน้าจอโฮม เปิดเต็มจอเหมือนแอป และใช้งานได้แม้ไม่มีอินเทอร์เน็ต (งานที่บันทึกเก็บอยู่ในเครื่อง)</p>${can ? '' : inst ? '' : how}`
       : `<p><b>ติดตั้งเป็นแอป:</b> เปิดเวอร์ชันเว็บ <a href="${WEB_URL}" target="_blank" rel="noopener">${WEB_URL}</a> แล้วใช้คำสั่ง "เพิ่มไปยังหน้าจอโฮม" / "ติดตั้งแอป" ของเบราว์เซอร์</p>`}
     <p><b>ไฟล์ใช้งานออฟไลน์:</b> ${DL_OFF ? 'ลิงก์นี้ดาวน์โหลดไฟล์ไม่ได้ (claude.ai ให้เฉพาะสมาชิกองค์กรเจ้าของงาน) ให้ดาวน์โหลดจากเวอร์ชันเว็บด้านบน' : 'ดาวน์โหลดเป็นไฟล์ .html ไฟล์เดียว (มีฟอนต์ในตัว) เปิดได้ด้วยเบราว์เซอร์โดยไม่ต้องต่ออินเทอร์เน็ต เหมาะกับคอมพิวเตอร์และแท็บเล็ต'}</p>
-    <p><b>โปรแกรมสำหรับคอม Windows:</b> ติดตั้งเป็นโปรแกรม (.exe) ใช้งานได้โดยไม่ต้องเปิดเบราว์เซอร์และไม่ต้องต่ออินเทอร์เน็ต ดาวน์โหลดที่ <a href="${WIN_URL}" target="_blank" rel="noopener">หน้าดาวน์โหลดบน GitHub</a></p>
     <p class="note">งานที่บันทึกเก็บแยกตามที่เปิดใช้ (แอป / ไฟล์ / หน้าเว็บ / โปรแกรม) ย้ายงานได้ด้วย ไฟล์ › ส่งออกเป็นไฟล์ แล้ว เปิดไฟล์จากเครื่อง</p>`;
   const btns = [['ปิด', '']];
   if (!DL_OFF) btns.push(['ดาวน์โหลดไฟล์ออฟไลน์', '', saveOffline]);

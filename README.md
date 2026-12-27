@@ -90,7 +90,7 @@ UF ประมาณจากตารางตามดัชนีห้อ�
 เปิดครั้งแรกตอนมีอินเทอร์เน็ต หลังจากนั้นใช้งานออฟไลน์ได้ งานที่บันทึกเก็บไว้ในเครื่อง
 
 ## โปรแกรมสำหรับ Windows (.exe)
-ดาวน์โหลดได้ที่ [หน้า Releases](https://github.com/Supakit2539/claude-rc/releases) (ชื่อ "FACP Wiring Lab สำหรับ Windows") ใช้ได้กับ Windows 10 / 11 แบบ 64 บิต
+ใช้ได้กับ Windows 10 / 11 แบบ 64 บิต ไฟล์ .exe สร้างด้วย `node build.js` (ด้านล่าง) และแจกได้ทางหน้า [Releases](https://github.com/Supakit2539/claude-rc/releases) ของ repo (สร้าง Release เองบน GitHub ตามขั้นตอนด้านล่าง)
 - **`FACP-Wiring-Lab-Setup-<เวอร์ชัน>.exe` (แนะนำ)** ตัวติดตั้ง: ไม่ต้องใช้สิทธิ์ผู้ดูแลระบบ มีไอคอนบนหน้าจอและในเมนู Start ลบได้ที่ การตั้งค่า › แอป ติดตั้งทับเวอร์ชันเดิมได้ งานยังอยู่ครบ
 - **`FACP-Wiring-Lab-Portable-<เวอร์ชัน>.exe`** ไม่ต้องติดตั้ง ดับเบิลคลิกแล้วใช้ได้เลย (เปิดช้ากว่าเล็กน้อย) งานเก็บในโฟลเดอร์ `FACP Wiring Lab data` ข้างไฟล์โปรแกรม ใส่แฟลชไดรฟ์พกไปใช้เครื่องอื่นได้
 
@@ -110,7 +110,8 @@ node build.js                            # ได้ dist/FACP-Wiring-Lab-Setup-
 npx electron .                           # ลองโปรแกรมบนเครื่องนี้ (หลัง node build.js --prepare)
 ```
 ออกเวอร์ชันใหม่: แก้ `"version"` ใน `fire-alarm/desktop/package.json` → `node build.js` → `node fire-alarm/tests/run.js desktop`
-→ สร้าง Release ที่ tag **`facp-desktop-v<เวอร์ชัน>`** (เช่น `facp-desktop-v1.0.1`) แนบไฟล์ .exe ทั้งสอง
+→ บน GitHub: Releases › Draft a new release › tag **`facp-desktop-v<เวอร์ชัน>`** (เช่น `facp-desktop-v1.0.1`) เลือก branch ที่มีโค้ดเวอร์ชันนั้น
+แนบไฟล์ .exe ทั้งสองจาก `dist/` แล้วกด Publish release
 (โปรแกรมที่ติดตั้งไว้ดู Release ที่ tag ขึ้นต้นด้วย `facp-desktop-v` เพื่อเตือนว่ามีเวอร์ชันใหม่ ข้าม draft และ pre-release)
 
 ## ชุดทดสอบอัตโนมัติ (`fire-alarm/tests/`)
