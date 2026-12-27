@@ -1,7 +1,7 @@
 {
   "name": "facp-wiring-lab",
   "productName": "FACP Wiring Lab",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "ฝึกต่อสายและใช้งานตู้แจ้งเหตุเพลิงไหม้ Notifier NFS2-3030 / NFS2-640 / NFS-320",
   "author": "FACP Wiring Lab",
   "private": true,

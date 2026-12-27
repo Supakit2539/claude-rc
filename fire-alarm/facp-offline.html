@@ -876,7 +876,17 @@ const TYPES = {
   eol39: {cat:'aux', name:'EOL 3.9kΩ', short:'EOL 3.9kΩ', w:110, h:70, role:'eol', val:3900, terms:[['a','',0,38,'l',''],['b','',0,58,'l','']], desc:'ตัวต้านทานปลายสายสำหรับโซน Conventional ของ FZM-1 (ตรวจค่า ELR กับคู่มือ FZM-1)'},
   eol22: {cat:'aux', name:'EOL 2.2kΩ', short:'EOL 2.2kΩ', w:110, h:70, role:'eol', val:2200, terms:[['a','',0,38,'l',''],['b','',0,58,'l','']], desc:'ตัวต้านทานปลายสาย 2.2kΩ ใช้กับวงจรที่คู่มืออุปกรณ์กำหนดค่านี้ (FMM-1 / FCM-1 ใช้ 47kΩ, FZM-1 ใช้ 3.9kΩ)'},
 };
-const CATS = [['det','หัวตรวจจับ'],['mod','โมดูล SLC'],['field','อุปกรณ์ปลายทาง'],['aux','อุปกรณ์เสริม']];
+// the device list on the left: groups in the order a technician looks for them, every device type in exactly one group
+// ('smoke:iso' = the smoke detector on an isolator base); a group the person closes stays closed next time
+const PALETTE = [
+  ['det', 'หัวตรวจจับ', ['smoke', 'smoke:iso', 'heat', 'multi', 'duct', 'beam', 'refl', 'conv', 'convh']],
+  ['call', 'แมนนวลและสวิตช์', ['apull', 'pull', 'flow', 'tamper']],
+  ['mod', 'โมดูล SLC', ['mm', 'fzm', 'cm', 'rm', 'crel', 'iso']],
+  ['nac', 'อุปกรณ์แจ้งเตือน', ['hs', 'strobe', 'bell', 'spk']],
+  ['rel', 'ระบบดับเพลิง FM-200', ['fm200', 'mrd', 'mrel', 'abort']],
+  ['ctl', 'ควบคุมระบบอาคาร', ['ahu', 'elev']],
+  ['aux', 'แหล่งจ่ายไฟและอุปกรณ์เสริม', ['psu', 'bat', 'ann', 'eol47', 'eol39', 'eol22']],
+];
 
 /* FACP chassis (NFS2-3030 in a CHS-M3): CPU2-3030D, LCM-320 / LEM-320 loop cards, optional voice, AMPS-24 */
 const CARDS = {loops:0, dvc:false, model:'3030', room:null};   // loops = SLC loops beyond Loop 1 (Loop 1 = LCM-320 #1); room = 3D room size {W, D, H} in metres (null = automatic)
@@ -2419,8 +2429,28 @@ $('swatches').innerHTML = SW.map(([k, n, t]) => `<button class="sw" type="button
 $('swatches').addEventListener('click', ev => { const b = ev.target.closest('.sw'); if (!b) return; color = b.dataset.c; $('swatches').querySelectorAll('.sw').forEach(s => s.setAttribute('aria-pressed', String(s === b))); });
 
 /* palette */
-const LIBICON = {det:'<circle cx="11" cy="9" r="6"/><circle cx="11" cy="9" r="2"/>', mod:'<rect x="3" y="3" width="16" height="12" rx="1"/><path d="M0 6h3M0 12h3M19 6h3M19 12h3"/>', field:'<path d="M3 6h5l6-4v14l-6-4H3z"/>', aux:'<rect x="3" y="4" width="16" height="10" rx="1"/><path d="M8 4V2M14 4V2"/>'};
-$('palette').innerHTML = CATS.map(([c, n]) => `<details open><summary>${n}</summary>${Object.entries(TYPES).filter(([, t]) => t.cat === c).map(([k, t]) => `<button class="lib-item" type="button" draggable="true" data-t="${k}"><svg viewBox="0 0 22 18">${LIBICON[c]}</svg><span>${t.name}<span class="lib-code">${PREFIX[k]} · ${t.short}</span></span></button>` + (k === 'smoke' ? `<button class="lib-item" type="button" draggable="true" data-t="smoke" data-base="iso"><svg viewBox="0 0 22 18">${LIBICON[c]}<path d="M4 16h5l3-2M14 16h4"/></svg><span>หัวควัน + ฐาน Isolator<span class="lib-code">SD · FSP-951 + B224BI</span></span></button>` : '')).join('')}</details>`).join('');
+const LIBICON = {
+  det:'<circle cx="11" cy="9" r="6"/><circle cx="11" cy="9" r="2"/>',
+  call:'<rect x="4" y="1.5" width="14" height="15" rx="1.5"/><path d="M8 6.5h6v5H8z"/>',
+  mod:'<rect x="3" y="3" width="16" height="12" rx="1"/><path d="M0 6h3M0 12h3M19 6h3M19 12h3"/>',
+  nac:'<path d="M3 6h5l6-4v14l-6-4H3z"/>',
+  rel:'<rect x="7" y="4" width="8" height="13" rx="3"/><path d="M9 4V2h4v2"/>',
+  ctl:'<path d="M2 12h5l7-6M15 12h5"/><circle cx="7" cy="12" r="1.2"/><circle cx="15" cy="12" r="1.2"/>',
+  aux:'<rect x="3" y="4" width="16" height="10" rx="1"/><path d="M8 4V2M14 4V2"/>'};
+const PAL_CLOSED = 'facp-palette-closed';
+function libItem(g, k) {
+  if (k === 'smoke:iso') return `<button class="lib-item" type="button" draggable="true" data-t="smoke" data-base="iso"><svg viewBox="0 0 22 18">${LIBICON[g]}<path d="M4 16h5l3-2M14 16h4"/></svg><span>หัวควัน + ฐาน Isolator<span class="lib-code">SD · FSP-951 + B224BI</span></span></button>`;
+  const t = TYPES[k];
+  return `<button class="lib-item" type="button" draggable="true" data-t="${k}"><svg viewBox="0 0 22 18">${LIBICON[g]}</svg><span>${t.name}<span class="lib-code">${PREFIX[k]} · ${t.short}</span></span></button>`;
+}
+(function renderPalette() {
+  let closed = []; try { closed = JSON.parse(localStorage.getItem(PAL_CLOSED) || '[]'); } catch (e) {}
+  $('palette').innerHTML = PALETTE.map(([g, n, ks]) => `<details data-g="${g}"${closed.includes(g) ? '' : ' open'}><summary>${n}</summary>${ks.map(k => libItem(g, k)).join('')}</details>`).join('');
+  // "toggle" does not bubble: listen while it travels down
+  $('palette').addEventListener('toggle', () => {
+    try { localStorage.setItem(PAL_CLOSED, JSON.stringify([...$('palette').querySelectorAll('details:not([open])')].map(d => d.dataset.g))); } catch (e) {}
+  }, true);
+})();
 $('palette').addEventListener('dragstart', ev => { const b = ev.target.closest('.lib-item'); if (!b) return; ev.dataTransfer.setData('text/plain', 'facp:' + b.dataset.t + (b.dataset.base ? ':' + b.dataset.base : '')); ev.dataTransfer.effectAllowed = 'copy'; });
 $('boardWrap').addEventListener('dragover', ev => { ev.preventDefault(); ev.dataTransfer.dropEffect = 'copy'; });
 $('boardWrap').addEventListener('drop', ev => {
