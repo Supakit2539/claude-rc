@@ -1,0 +1,60 @@
+// Saving work: projects kept in the browser, unsaved-change mark, undo/redo, work back after a reload,
+// export to a file and import it again (Thai names kept), panel model and settings travel with the project
+'use strict';
+const fs = require('fs'), path = require('path');
+const {suite, tmpDir} = require('./lib/harness');
+(async () => {
+  const T = await suite('projects');
+  const A = await T.open();
+  const NAME = 'งานทดสอบ อาคาร A', tmp = tmpDir('facp-proj-');
+  const count = () => A.x('({parts:parts.length, wires:wires.length})');
+  const title = () => A.x(`$('fileName').textContent`);
+  await A.fresh();
+  const c0 = await count();
+  await A.x('projSave(false)'); await A.wait(200);
+  await A.page.fill('#pjName', NAME); await A.x(`$('mFoot').lastChild.click()`); await A.wait(200);
+  let all = await A.x('projAll()'); const ids = Object.keys(all);
+  T.ok('save: project kept in the browser under its name', ids.length === 1 && all[ids[0]].name === NAME && all[ids[0]].data.parts.length === c0.parts, Object.values(all).map(p => p.name));
+  T.ok('save: title shows the project name, no unsaved mark', await title() === NAME, await title());
+  await A.x(`addPart('smoke', 1500, 900, {addr:20}); rebuildTerms(); changed();`); await A.wait(200);
+  T.ok('a change marks the project unsaved (•)', /•$/.test(await title()), await title());
+  await A.x('histGo(-1)'); await A.wait(200);
+  T.ok('undo removes the new device', (await count()).parts === c0.parts);
+  await A.x('histGo(1)'); await A.wait(200);
+  T.ok('redo brings it back', (await count()).parts === c0.parts + 1);
+  await A.x('document.activeElement.blur()'); await A.page.keyboard.press('Control+s'); await A.wait(300);
+  all = await A.x('projAll()');
+  T.ok('Ctrl+S saves the change into the project', all[ids[0]].data.parts.length === c0.parts + 1 && await title() === NAME, await title());
+  await A.page.reload(); await A.wait(900);
+  T.ok('reload: work is back as it was', (await count()).parts === c0.parts + 1);
+  T.ok('reload: still the same project', await title() === NAME, await title());
+  await A.x('build(false)'); await A.wait(200);
+  await A.x('projList()'); await A.wait(200);
+  T.ok('project list shows the saved project', (await A.x(`$('mBody').textContent`)).includes(NAME));
+  await A.page.click('#mBody .pjrow [data-a="open"]'); await A.wait(300);
+  T.ok('open from the list → the saved work', (await count()).parts === c0.parts + 1 && await title() === NAME);
+  const [dl] = await Promise.all([A.page.waitForEvent('download'), A.x('exportFile()')]);
+  const fname = dl.suggestedFilename(), doc = JSON.parse(fs.readFileSync(await dl.path(), 'utf8'));
+  T.ok('export: file named after the project, Thai kept', fname === NAME + '.fsim.json', fname);
+  T.ok('export: FACP Wiring Lab file with every device, wire and the panel program', doc.format === 'facp-wiring-lab' && doc.parts.length === c0.parts + 1 && doc.wires.length === c0.wires && Object.keys(doc.prog).length > 3, {format:doc.format, n:doc.parts.length});
+  await A.x('build(true)'); await A.wait(200);
+  doc.name = 'ไฟล์นำเข้า'; const f1 = path.join(tmp, 'ไฟล์นำเข้า.fsim.json'); fs.writeFileSync(f1, JSON.stringify(doc));
+  await A.page.setInputFiles('#fileIn', f1); await A.wait(600);
+  T.ok('import: file opens with all its devices', (await count()).parts === c0.parts + 1 && /เปิดไฟล์/.test(await A.hint()), await A.hint());
+  const before = await count(), f2 = path.join(tmp, 'broken.json'); fs.writeFileSync(f2, 'not a project');
+  await A.page.setInputFiles('#fileIn', f2); await A.wait(600);
+  T.ok('a broken file is refused with a message, work untouched', await A.x(`!$('modal').hidden && $('mTitle').textContent`) === 'เปิดไม่ได้' && (await count()).parts === before.parts);
+  await A.x('closeModal()');
+  // model and panel settings go with the project (NFS2-640 FM-200: releasing zone settings)
+  await A.fresh({model:'640', example:'fm200'});
+  await A.x(`PSET.rz[1].delay = 20; savePanel();`);
+  const [dl2] = await Promise.all([A.page.waitForEvent('download'), A.x(`exportFile(docOf('FM200 640'), 'FM200 640')`)]);
+  const f3 = path.join(tmp, 'fm.json'); fs.copyFileSync(await dl2.path(), f3);
+  await A.close();
+  const B = await T.open();   // a different browser profile: nothing saved there
+  await B.x('setModel("3030"); build(false);'); await B.wait(200);
+  await B.page.setInputFiles('#fileIn', f3); await B.wait(700);
+  const got = await B.x(`({model:CARDS.model, delay:rzCfg(1).delay, cross:rzCfg(1).cross, crel:parts.some(q => q.t === 'crel')})`);
+  T.ok('import in another browser: panel model and releasing-zone settings come with the file', got.model === '640' && got.delay === 20 && got.cross === 'YES' && got.crel, got);
+  await T.done();
+})();
