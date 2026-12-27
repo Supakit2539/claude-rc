@@ -1,6 +1,6 @@
 // The Windows program (fire-alarm/desktop, Electron), run here with the same main.js, preload.js and page on Linux:
 // window and title, no English menu, the simulator and 3D work, work survives closing, saving and opening files,
-// the unsaved-work question, links open in the browser, one window only, the portable data folder, the update notice.
+// the unsaved-work question, links open in the browser, one window only, where the portable exe keeps work, the update notice.
 // When a Windows build exists (fire-alarm/desktop/dist), also checks what went into it.
 // Needs `npm install` in fire-alarm/desktop; starts Xvfb when there is no display.
 'use strict';
@@ -26,15 +26,16 @@ async function display() {
 }
 process.on('exit', () => { if (xvfb) xvfb.kill(); });
 
-// a stand-in for the GitHub releases list
-const REL = {body:'[]', code:200};
+// a stand-in for the download page's facp-wiring-lab.json (downloads/ on GitHub Pages)
+const REL = {body:'{}', code:200};
 const server = http.createServer((req, res) => { res.writeHead(REL.code, {'Content-Type':'application/json'}); res.end(REL.body); });
-const rel = (tag, extra = {}) => ({tag_name:tag, html_url:`https://github.com/Supakit2539/claude-rc/releases/tag/${tag}`, draft:false, prerelease:false, ...extra});
+const latest = v => JSON.stringify({version:v, file:`FACP-Wiring-Lab-Portable-${v}.exe`, url:'https://example.com/not-used.exe'});
+const PAGE = 'https://supakit2539.github.io/claude-rc/downloads/';
 
 const T = new Suite('desktop');
 let UD = null;
 async function launch(env = {}) {
-  const base = {...process.env, DISPLAY, FACP_USER_DATA:UD, FACP_UPDATE_URL:`http://127.0.0.1:${server.address().port}/releases`, FACP_UPDATE_DELAY:'600000'};
+  const base = {...process.env, DISPLAY, FACP_USER_DATA:UD, FACP_UPDATE_URL:`http://127.0.0.1:${server.address().port}/facp-wiring-lab.json`, FACP_UPDATE_DELAY:'600000'};
   delete base.PORTABLE_EXECUTABLE_DIR;
   const all = {...base, ...env}; Object.keys(all).forEach(k => { if (all[k] == null) delete all[k]; });
   const app = await _electron.launch({executablePath:ELECTRON, args:['--no-sandbox', DESK], env:all});
@@ -125,24 +126,27 @@ const winCount = app => app.evaluate(({BrowserWindow}) => BrowserWindow.getAllWi
   // about the program: version, links open in the browser
   await D.page(() => document.getElementById('appBtn').click()); await D.w.waitForTimeout(200);
   const about = await D.page(() => ({t:document.getElementById('mTitle').textContent, b:document.getElementById('mBody').textContent, menu:document.querySelector('[data-do="appInst"]').textContent}));
-  T.ok('top-bar button → "เกี่ยวกับโปรแกรม" with the version; the file menu item renamed', about.t === 'เกี่ยวกับโปรแกรม' && about.b.includes(`เวอร์ชัน ${VERSION}`) && /เกี่ยวกับโปรแกรม/.test(about.menu), about);
+  T.ok('top-bar button → "เกี่ยวกับโปรแกรม" with the version and the download page; the file menu item renamed', about.t === 'เกี่ยวกับโปรแกรม' && about.b.includes(`เวอร์ชัน ${VERSION}`) && about.b.includes(PAGE) && /เกี่ยวกับโปรแกรม/.test(about.menu), about);
   await D.page(() => document.querySelector('#mBody a').click()); await D.w.waitForTimeout(300);
   const r1 = await D.rec();
   T.ok('link to the web version opens in the normal browser, no second window', r1.opened.includes('https://supakit2539.github.io/claude-rc/fire-alarm/') && await winCount(D.app) === 1, r1.opened);
 
   // update check from the about dialog
-  REL.body = JSON.stringify([rel('facp-desktop-v10.0.0', {draft:true}), rel('facp-desktop-v9.0.0-beta', {prerelease:true}), rel('v99.0.0'), rel('facp-desktop-v1.0.0'), rel('facp-desktop-v9.9.9'), rel('facp-desktop-v2.0.0')]);
+  REL.body = latest('9.9.9');
   await D.set({answer:0});
   await D.page(() => document.querySelector('#mFoot .btn.pri').click());
-  T.ok('"ตรวจหาเวอร์ชันใหม่" → newest real release (drafts, betas and other tags ignored) offered for download', await D.until(async () => (await D.rec()).boxes.some(b => b === 'มีโปรแกรมเวอร์ชันใหม่ 9.9.9')), (await D.rec()).boxes);
-  T.ok('"ดาวน์โหลด" opens the release page in the browser', (await D.rec()).opened.includes('https://github.com/Supakit2539/claude-rc/releases/tag/facp-desktop-v9.9.9'));
-  REL.body = JSON.stringify([rel('facp-desktop-v' + VERSION), rel('facp-desktop-v0.9.0')]);
+  T.ok('"ตรวจหาเวอร์ชันใหม่" → the newer version on the download page is offered', await D.until(async () => (await D.rec()).boxes.some(b => b === 'มีโปรแกรมเวอร์ชันใหม่ 9.9.9')), (await D.rec()).boxes);
+  T.ok('"ดาวน์โหลด" opens the download page itself in the browser (never a link from the file)', (await D.rec()).opened.includes(PAGE) && !(await D.rec()).opened.some(u => /example\.com/.test(u)), (await D.rec()).opened);
+  const boxes1 = (await D.rec()).boxes.length;
+  REL.body = latest(VERSION);
   await D.page(() => { document.getElementById('appBtn').click(); document.querySelector('#mFoot .btn.pri').click(); });
-  T.ok('no newer release → "ใช้เวอร์ชันล่าสุดอยู่แล้ว"', await D.until(async () => (await D.hint()).includes(`ใช้เวอร์ชันล่าสุดอยู่แล้ว (${VERSION})`)), await D.hint());
+  T.ok('same version → "ใช้เวอร์ชันล่าสุดอยู่แล้ว"', await D.until(async () => (await D.hint()).includes(`ใช้เวอร์ชันล่าสุดอยู่แล้ว (${VERSION})`)), await D.hint());
   REL.code = 503;
   await D.page(() => { document.getElementById('appBtn').click(); document.querySelector('#mFoot .btn.pri').click(); });
-  T.ok('GitHub not reachable → says it could not check', await D.until(async () => /ตรวจหาเวอร์ชันใหม่ไม่ได้/.test(await D.hint())), await D.hint());
-  REL.code = 200;
+  T.ok('download page not reachable → says it could not check', await D.until(async () => /ตรวจหาเวอร์ชันใหม่ไม่ได้/.test(await D.hint())), await D.hint());
+  REL.code = 200; REL.body = latest('99.0.0-beta');
+  await D.page(() => { document.getElementById('appBtn').click(); document.querySelector('#mFoot .btn.pri').click(); });
+  T.ok('a test version (99.0.0-beta) is not offered', await D.until(async () => (await D.hint()).includes(`ใช้เวอร์ชันล่าสุดอยู่แล้ว (${VERSION})`)) && (await D.rec()).boxes.length === boxes1, await D.hint());
 
   // only one program window: starting it again brings the open one forward
   const env2 = {...process.env, DISPLAY, FACP_USER_DATA:UD}; delete env2.PORTABLE_EXECUTABLE_DIR;
@@ -161,7 +165,7 @@ const winCount = app => app.evaluate(({BrowserWindow}) => BrowserWindow.getAllWi
   T.ok('"ปิดโปรแกรม" closes it', await closed);
 
   // next start: work, projects and window size are back; the daily update check runs once
-  REL.body = JSON.stringify([rel('facp-desktop-v9.9.9')]);
+  REL.body = latest('9.9.9');
   fs.writeFileSync(path.join(UD, 'program.json'), JSON.stringify({...JSON.parse(fs.readFileSync(path.join(UD, 'program.json'), 'utf8')), lastCheck:0}));
   D = await launch({FACP_UPDATE_DELAY:'2500'});
   const back = await D.page(() => ({m:localStorage.getItem('facp-desk-marker'), f:document.getElementById('fileName').textContent, n:Object.keys(JSON.parse(localStorage.getItem('facp-projects') || '{}')).length}));
@@ -187,13 +191,14 @@ const winCount = app => app.evaluate(({BrowserWindow}) => BrowserWindow.getAllWi
   T.ok('next start the same day: no update question', (await D.rec()).boxes.length === 0, (await D.rec()).boxes);
   await D.app.close();
 
-  // the portable exe keeps its work in a folder next to itself
-  const pdir = tmpDir('facp-portable-');
-  D = await launch({FACP_USER_DATA:null, PORTABLE_EXECUTABLE_DIR:pdir});
+  // the portable exe keeps its work where the installed program does (the user's app data folder, XDG_CONFIG_HOME on
+  // Linux), so a newer exe downloaded to any folder finds the same work; nothing is written next to the exe
+  const pdir = tmpDir('facp-portable-'), xdg = tmpDir('facp-appdata-');
+  D = await launch({FACP_USER_DATA:null, PORTABLE_EXECUTABLE_DIR:pdir, XDG_CONFIG_HOME:xdg});
   const pud = await D.app.evaluate(({app}) => app.getPath('userData'));
   await D.page(() => document.getElementById('appBtn').click()); await D.w.waitForTimeout(200);
   const pab = await D.page(() => document.getElementById('mBody').textContent);
-  T.ok('portable exe: work kept in "FACP Wiring Lab data" next to the exe, and the about dialog says so', pud === path.join(pdir, 'FACP Wiring Lab data') && fs.existsSync(pud) && /FACP Wiring Lab data/.test(pab), {pud});
+  T.ok('portable exe: work kept in the app data folder like the installed program, nothing next to the exe', pud === path.join(xdg, 'FACP Wiring Lab') && fs.existsSync(pud) && !fs.readdirSync(pdir).length && /ใช้ไฟล์โปรแกรมเวอร์ชันใหม่แทนไฟล์เดิมได้/.test(pab), {pud, nextToExe:fs.readdirSync(pdir)});
   await D.app.close();
 
   // the Windows build, when there is one: the same files went in

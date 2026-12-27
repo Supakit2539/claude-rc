@@ -1,23 +1,19 @@
 'use strict';
 // FACP Wiring Lab for Windows: one window around the offline copy of the simulator (app/index.html = ../facp-offline.html).
-// The page keeps the work in localStorage inside the program's data folder:
-//   installed:     %APPDATA%\FACP Wiring Lab
-//   portable exe:  "FACP Wiring Lab data" next to the exe (falls back to the folder above when that place is read-only)
+// The page keeps the work in localStorage inside the program's data folder, %APPDATA%\FACP Wiring Lab, for the installed
+// program and the portable exe alike: a newer portable exe downloaded anywhere finds the same work.
 const {app, BrowserWindow, Menu, dialog, shell, ipcMain, net, screen, session} = require('electron');
 const path = require('path'), fs = require('fs');
 
 const NAME = 'FACP Wiring Lab';
-// new versions: GitHub releases of the repo whose tag starts with TAG (facp-desktop-v1.0.1, ...)
-const UPDATE_URL = process.env.FACP_UPDATE_URL || 'https://api.github.com/repos/Supakit2539/claude-rc/releases?per_page=30';
-const TAG = 'facp-desktop-v';
+// new versions: the download page (downloads/ in the repo, on GitHub Pages) publishes facp-wiring-lab.json, {"version":"1.0.1", ...};
+// a newer version opens the download page itself, never a link from the file
+const DOWNLOAD_PAGE = 'https://supakit2539.github.io/claude-rc/downloads/';
+const UPDATE_URL = process.env.FACP_UPDATE_URL || DOWNLOAD_PAGE + 'facp-wiring-lab.json';
 const UPDATE_DELAY = +process.env.FACP_UPDATE_DELAY || 8000;
 
 const PORTABLE = process.env.PORTABLE_EXECUTABLE_DIR || '';
 if (process.env.FACP_USER_DATA) app.setPath('userData', process.env.FACP_USER_DATA);
-else if (PORTABLE) {
-  const d = path.join(PORTABLE, `${NAME} data`);
-  try { fs.mkdirSync(d, {recursive:true}); fs.accessSync(d, fs.constants.W_OK); app.setPath('userData', d); } catch (e) { /* read-only place */ }
-}
 // the 3D room still works on PCs without a usable graphics driver (software WebGL)
 app.commandLine.appendSwitch('enable-unsafe-swiftshader');
 
@@ -120,27 +116,26 @@ function onDownload(e, item, wc) {
   item.once('done', (ev, state) => { if (!wc.isDestroyed()) wc.send('facp:download', {ok:state === 'completed', path:file}); });
 }
 
-// a newer version on GitHub: say so once (at most once a day), the download opens in the browser
+// a newer version on the download page: say so once (at most once a day), the download page opens in the browser
 const newer = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
 async function checkUpdate(manual) {
   const st = readState();
   if (!manual && st.lastCheck && Date.now() - st.lastCheck < 864e5) return {status:'skipped'};
   let rel = null;
   try {
-    const r = await net.fetch(UPDATE_URL, {headers:{Accept:'application/vnd.github+json'}, signal:AbortSignal.timeout(15000)});
+    const r = await net.fetch(UPDATE_URL, {headers:{Accept:'application/json'}, signal:AbortSignal.timeout(15000)});
     if (!r.ok) throw new Error('HTTP ' + r.status);
-    const list = await r.json();
-    rel = list.filter(x => x && !x.draft && !x.prerelease && String(x.tag_name).startsWith(TAG) && /^\d+\.\d+\.\d+$/.test(String(x.tag_name).slice(TAG.length)))
-      .map(x => ({v:x.tag_name.slice(TAG.length), url:x.html_url})).sort((a, b) => newer(a.v, b.v) ? -1 : newer(b.v, a.v) ? 1 : 0)[0] || null;
+    const v = String((await r.json() || {}).version || '');
+    if (/^\d+\.\d+\.\d+$/.test(v)) rel = {v};   // "1.1.0-beta" and the like are not offered
   } catch (e) { return {status:'error'}; }   // offline: try again next time the program starts
   writeState({lastCheck:Date.now()});
   if (!rel || !newer(rel.v, app.getVersion())) return {status:'latest'};
   if (!manual && st.skip === rel.v) return {status:'new', version:rel.v};
   if (!win) return {status:'new', version:rel.v};
   const {response} = await dialog.showMessageBox(win, {type:'info', title:NAME, message:`มีโปรแกรมเวอร์ชันใหม่ ${rel.v}`,
-    detail:`เวอร์ชันที่ใช้อยู่ ${app.getVersion()} · กด "ดาวน์โหลด" เพื่อเปิดหน้าดาวน์โหลด แล้วติดตั้งทับได้เลย งานที่บันทึกไว้ยังอยู่ครบ`,
+    detail:`เวอร์ชันที่ใช้อยู่ ${app.getVersion()} · กด "ดาวน์โหลด" เพื่อเปิดหน้าดาวน์โหลด แล้วใช้ไฟล์ใหม่แทนไฟล์เดิมได้เลย งานที่บันทึกไว้ยังอยู่ครบ`,
     buttons:['ดาวน์โหลด', 'ภายหลัง', 'ไม่ต้องเตือนเวอร์ชันนี้'], defaultId:0, cancelId:1, noLink:true});
-  if (response === 0 && /^https:\/\/github\.com\//.test(rel.url)) shell.openExternal(rel.url);
+  if (response === 0) shell.openExternal(DOWNLOAD_PAGE);
   else if (response === 2) writeState({skip:rel.v});
   return {status:'new', version:rel.v};
 }

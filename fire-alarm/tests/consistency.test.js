@@ -16,6 +16,16 @@ const sync = require('./tools/sync');
   const man = JSON.parse(rd('manifest.webmanifest'));
   const icons = (man.icons || []).map(i => i.src).filter(s => !fs.existsSync(path.join(APP, s)));
   T.ok('manifest: valid, start page and icons present', man.name && man.start_url && man.icons.length && !icons.length, icons);
+  // the download page of the Windows program (downloads/, made by desktop/build.js --publish) offers this version's exe
+  const DL = path.join(APP, '..', 'downloads');
+  if (fs.existsSync(path.join(DL, 'facp-wiring-lab.json'))) {
+    const info = JSON.parse(fs.readFileSync(path.join(DL, 'facp-wiring-lab.json'), 'utf8')), ver = require(path.join(APP, 'desktop', 'package.json')).version;
+    const exe = path.join(DL, String(info.file)), page = fs.readFileSync(path.join(DL, 'index.html'), 'utf8');
+    const intact = fs.existsSync(exe) && fs.statSync(exe).size === info.size && require('crypto').createHash('sha256').update(fs.readFileSync(exe)).digest('hex') === info.sha256;
+    const others = fs.readdirSync(DL).filter(f => /\.exe$/i.test(f) && f !== info.file);
+    T.ok(`download page: version ${info.version} = desktop/package.json, its exe there and intact, the page links it` + (info.version === ver ? '' : ' → run: node build.js --publish (fire-alarm/desktop)'),
+      info.version === ver && info.file === `FACP-Wiring-Lab-Portable-${ver}.exe` && intact && page.includes(`href="${info.file}"`) && !/{{\w+}}/.test(page) && !others.length, {info, ver, intact, others});
+  }
   const off = rd('facp-offline.html');
   T.ok('offline file needs no files next to it', !/href="fonts\/|src="three\.min\.js"|url\((?!data:)[^)]*\.woff2\)/.test(off));
   T.ok('offline file has no install tags (it is opened from disk)', !off.includes('rel="manifest"'));
