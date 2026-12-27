@@ -5580,8 +5580,11 @@ function projList() {
 // files: inside a claude.ai link the page can only save through the platform's downloads capability, and claude.ai
 // allows that only for members of the organization that owns the link; everyone else is sent to the web version
 const WEB_URL = 'https://supakit2539.github.io/claude-rc/fire-alarm/';
+const WIN_URL = 'https://github.com/Supakit2539/claude-rc/releases';   // the Windows program (installer .exe)
 let DL_OFF = false;
 const inClaude = () => !!(window.claude && window.claude.use);
+// the Windows program (fire-alarm/desktop) gives its version, an update check and where a saved file went
+const DESK = window.facpDesktop || null;
 function noDownload(what, why) {
   DL_OFF = true;
   modal('ดาวน์โหลดจากลิงก์นี้ไม่ได้', `<p>${why || `ลิงก์ Claude นี้ให้บันทึก${what}ลงเครื่องได้เฉพาะสมาชิกขององค์กรเจ้าของงานเท่านั้น (เป็นข้อกำหนดของ claude.ai)`}</p>
@@ -5591,6 +5594,13 @@ function noDownload(what, why) {
 }
 // data: a string or an async function that returns it (fetched only once saving is possible)
 async function saveFile(filename, data, mime, what) {
+  if (DESK && DESK.saveFile) {   // the Windows program: its own save dialog; returns where the file went
+    if (typeof data === 'function') data = await data();
+    let r = null; try { r = await DESK.saveFile(filename, String(data)); } catch (e) { r = {ok:false, error:String(e && e.message || e)}; }
+    if (r && r.ok) return r.path || true;
+    hint(r && r.error ? `บันทึกไฟล์ไม่ได้: ${r.error}` : 'ยกเลิกการบันทึกไฟล์');
+    return false;
+  }
   if (inClaude()) {
     let dl = null;
     try { dl = await window.claude.use('downloads'); } catch (e) { dl = null; }
@@ -5614,7 +5624,8 @@ async function saveFile(filename, data, mime, what) {
 }
 async function exportFile(doc, name) {
   const data = JSON.stringify(doc || docOf(projName() || 'งาน FACP'), null, 1), filename = `${(name || projName() || 'งาน FACP').replace(/[\\/:*?"<>|]/g, '_')}.fsim.json`;
-  if (await saveFile(filename, data, 'application/json', 'ไฟล์งาน')) hint(`ส่งออกไฟล์ ${filename} แล้ว`);
+  const ok = await saveFile(filename, data, 'application/json', 'ไฟล์งาน');
+  if (ok) hint(`ส่งออกไฟล์ ${typeof ok === 'string' ? ok : filename} แล้ว`);
 }
 (function initProjects() {
   $('saveBtn').addEventListener('click', () => projSave(false));
@@ -6175,7 +6186,23 @@ async function saveOffline() {
   try { if (await saveFile('FACP-Wiring-Lab.html', offlineFile, 'text/html', 'ไฟล์ออฟไลน์')) hint('ดาวน์โหลดไฟล์ออฟไลน์แล้ว'); }
   catch (e) { modal('ดาวน์โหลดไม่ได้', '<p>หน้านี้ไม่มีไฟล์ออฟไลน์แนบมา หรือตอนนี้ไม่ได้ต่ออินเทอร์เน็ต</p>'); }
 }
+function deskDialog() {
+  modal('เกี่ยวกับโปรแกรม', `<p class="c-ok"><b>✓ FACP Wiring Lab สำหรับ Windows เวอร์ชัน ${String(DESK.version).replace(/[^\w.-]/g, '')}</b> · ใช้งานได้โดยไม่ต้องต่ออินเทอร์เน็ต</p>
+    <p>งานที่บันทึกเก็บอยู่ในเครื่องนี้${DESK.portable ? ' ในโฟลเดอร์ <b>FACP Wiring Lab data</b> ข้างไฟล์โปรแกรม (ย้ายโฟลเดอร์ไปพร้อมโปรแกรมได้)' : ''} แยกจากเวอร์ชันเว็บและแอปบนมือถือ
+      ย้ายงานไปเครื่องอื่นได้ด้วย ไฟล์ › ส่งออกเป็นไฟล์ แล้วใช้ เปิดไฟล์จากเครื่อง ที่เครื่องปลายทาง</p>
+    <p><b>ใช้บนมือถือ:</b> เปิด <a href="${WEB_URL}" target="_blank" rel="noopener">${WEB_URL}</a> แล้วติดตั้งเป็นแอป</p>
+    <p class="note">ปุ่มลัด: F11 เต็มจอ · Ctrl + / Ctrl − / Ctrl 0 ขยาย ย่อ หรือคืนขนาดตัวอักษร · F5 เริ่ม/หยุดจำลอง · Ctrl+S บันทึกงาน</p>`,
+    [['ปิด', ''], ['ตรวจหาเวอร์ชันใหม่', 'pri', deskUpdate]]);
+}
+async function deskUpdate() {
+  hint('กำลังตรวจหาเวอร์ชันใหม่…');
+  let r = null; try { r = await DESK.checkUpdate(); } catch (e) { r = null; }
+  if (!r || r.status === 'error') hint('ตรวจหาเวอร์ชันใหม่ไม่ได้ ตรวจการเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่');
+  else if (r.status === 'latest') hint(`ใช้เวอร์ชันล่าสุดอยู่แล้ว (${DESK.version})`);
+  else hint(`มีเวอร์ชันใหม่ ${r.version}`);   // the program shows the download dialog itself
+}
 function appDialog() {
+  if (DESK) return deskDialog();
   const inst = isStandalone(), can = !!APPV.prompt, pwa = hasManifest();
   let status;
   if (inst) status = `<p class="c-ok"><b>✓ เปิดอยู่ในรูปแบบแอปแล้ว</b>${APPV.ready ? ' · พร้อมใช้งานออฟไลน์' : ''}</p>`;
@@ -6188,7 +6215,8 @@ function appDialog() {
     ${pwa ? `<p><b>ติดตั้งเป็นแอปบนโทรศัพท์</b> ไอคอนจะอยู่บนหน้าจอโฮม เปิดเต็มจอเหมือนแอป และใช้งานได้แม้ไม่มีอินเทอร์เน็ต (งานที่บันทึกเก็บอยู่ในเครื่อง)</p>${can ? '' : inst ? '' : how}`
       : `<p><b>ติดตั้งเป็นแอป:</b> เปิดเวอร์ชันเว็บ <a href="${WEB_URL}" target="_blank" rel="noopener">${WEB_URL}</a> แล้วใช้คำสั่ง "เพิ่มไปยังหน้าจอโฮม" / "ติดตั้งแอป" ของเบราว์เซอร์</p>`}
     <p><b>ไฟล์ใช้งานออฟไลน์:</b> ${DL_OFF ? 'ลิงก์นี้ดาวน์โหลดไฟล์ไม่ได้ (claude.ai ให้เฉพาะสมาชิกองค์กรเจ้าของงาน) ให้ดาวน์โหลดจากเวอร์ชันเว็บด้านบน' : 'ดาวน์โหลดเป็นไฟล์ .html ไฟล์เดียว (มีฟอนต์ในตัว) เปิดได้ด้วยเบราว์เซอร์โดยไม่ต้องต่ออินเทอร์เน็ต เหมาะกับคอมพิวเตอร์และแท็บเล็ต'}</p>
-    <p class="note">งานที่บันทึกเก็บแยกตามที่เปิดใช้ (แอป / ไฟล์ / หน้าเว็บ) ย้ายงานได้ด้วย ไฟล์ › ส่งออกเป็นไฟล์ แล้ว เปิดไฟล์จากเครื่อง</p>`;
+    <p><b>โปรแกรมสำหรับคอม Windows:</b> ติดตั้งเป็นโปรแกรม (.exe) ใช้งานได้โดยไม่ต้องเปิดเบราว์เซอร์และไม่ต้องต่ออินเทอร์เน็ต ดาวน์โหลดที่ <a href="${WIN_URL}" target="_blank" rel="noopener">หน้าดาวน์โหลดบน GitHub</a></p>
+    <p class="note">งานที่บันทึกเก็บแยกตามที่เปิดใช้ (แอป / ไฟล์ / หน้าเว็บ / โปรแกรม) ย้ายงานได้ด้วย ไฟล์ › ส่งออกเป็นไฟล์ แล้ว เปิดไฟล์จากเครื่อง</p>`;
   const btns = [['ปิด', '']];
   if (!DL_OFF) btns.push(['ดาวน์โหลดไฟล์ออฟไลน์', '', saveOffline]);
   if (can && !inst) btns.push(['ติดตั้งแอป', 'pri', async () => { const p = APPV.prompt; APPV.prompt = null; p.prompt(); try { const r = await p.userChoice; if (r.outcome === 'accepted') hint('ติดตั้งแอปแล้ว เปิดได้จากไอคอนบนหน้าจอ'); } catch (e) {} }]);
@@ -6207,6 +6235,11 @@ function appDialog() {
     }).catch(() => {});
   }
   $('appBtn').addEventListener('click', appDialog);
+  if (DESK) {
+    const b = $('appBtn'); b.title = 'เกี่ยวกับโปรแกรม / ตรวจหาเวอร์ชันใหม่'; b.setAttribute('aria-label', b.title);
+    const m = document.querySelector('[data-do="appInst"]'); if (m) m.textContent = 'เกี่ยวกับโปรแกรม / ตรวจหาเวอร์ชันใหม่…';
+    if (DESK.onDownload) DESK.onDownload(d => hint(d.ok ? `บันทึกไฟล์ไว้ที่ ${d.path} แล้ว` : 'ยกเลิกการบันทึกไฟล์'));
+  }
 })();
 
 /* ================= NFS2-640 / NFS-320 (CPU2-640 board + KDM-R2) =================

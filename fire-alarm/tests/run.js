@@ -18,9 +18,12 @@ function runOne(f) {
     ch.on('close', code => {
       clearTimeout(kill);
       const pass = (out.match(/^PASS /gm) || []).length, fail = (out.match(/^FAIL /gm) || []).length, ok = code === 0 && fail === 0;
+      const skip = ok && !pass && (out.match(/^SKIP (.*)$/m) || [])[1];
       const r = {f, ok, pass, fail, s:((Date.now() - t) / 1000).toFixed(0), out};
       results.push(r);
-      console.log(`${ok ? 'ok  ' : 'FAIL'} ${f.padEnd(28)} ${String(pass).padStart(3)} passed ${fail ? fail + ' failed ' : ''}(${r.s} s)`);
+      if (skip) console.log(`skip ${f.padEnd(28)} ${skip}`);
+      else console.log(`${ok ? 'ok  ' : 'FAIL'} ${f.padEnd(28)} ${String(pass).padStart(3)} passed ${fail ? fail + ' failed ' : ''}(${r.s} s)`);
+      (out.match(/^NOTE .*$/gm) || []).forEach(l => console.log('     ' + l));
       if (!ok) console.log(out.split('\n').filter(l => /^(FAIL|PAGE ERROR|TIMEOUT|Error|    at )/.test(l) || /Error:/.test(l)).slice(0, 25).map(l => '     ' + l).join('\n'));
       res();
     });

@@ -1,0 +1,58 @@
+{
+  "name": "facp-wiring-lab",
+  "productName": "FACP Wiring Lab",
+  "version": "1.0.0",
+  "description": "ฝึกต่อสายและใช้งานตู้แจ้งเหตุเพลิงไหม้ Notifier NFS2-3030 / NFS2-640 / NFS-320",
+  "author": "FACP Wiring Lab",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "node build.js --prepare && electron .",
+    "build": "node build.js"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "lab.facp.wiring",
+    "productName": "FACP Wiring Lab",
+    "copyright": "FACP Wiring Lab",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json",
+      "app/**"
+    ],
+    "electronLanguages": [
+      "th",
+      "en-US"
+    ],
+    "compression": "maximum",
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "FACP-Wiring-Lab-Portable-${version}.${ext}"
+    },
+    "linux": {
+      "target": [
+        "dir"
+      ],
+      "icon": "build/icon.png",
+      "category": "Education"
+    }
+  }
+}
