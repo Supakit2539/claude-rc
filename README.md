@@ -87,3 +87,36 @@ UF ประมาณจากตารางตามดัชนีห้อ�
 - iPhone/iPad (Safari): ปุ่มแชร์ › เพิ่มไปยังหน้าจอโฮม
 
 เปิดครั้งแรกตอนมีอินเทอร์เน็ต หลังจากนั้นใช้งานออฟไลน์ได้ งานที่บันทึกเก็บไว้ในเครื่อง
+
+## ชุดทดสอบอัตโนมัติ (`fire-alarm/tests/`)
+เปิดแอปใน Chromium ผ่าน Playwright แล้วสั่งงานแบบเดียวกับผู้ใช้ ตรวจผลจากหน้าตู้ ประวัติเหตุการณ์ และผลตรวจวงจร (ERC)
+ต้องมี Node.js 18 ขึ้นไป และ Playwright พร้อม Chromium: ครั้งแรกให้รันที่โฟลเดอร์ repo `npm install --no-save playwright` แล้ว `npx playwright install chromium`
+
+```
+node fire-alarm/tests/run.js            # รันทุกชุด ทีละไฟล์ (ประมาณ 6 นาที)
+node fire-alarm/tests/run.js -j 4       # รันพร้อมกัน 4 ไฟล์ (ประมาณ 2 นาที)
+node fire-alarm/tests/run.js fm200 panel  # รันเฉพาะไฟล์ที่ชื่อมีคำนี้
+```
+
+| ไฟล์ | ตรวจอะไร |
+|---|---|
+| `consistency` | `index.html` = `wiring.html`, `facp-offline.html` และ `sw.js` ตรงกับ `wiring.html`, ไฟล์ที่แอปเก็บไว้ใช้ออฟไลน์มีครบ, หน้า claude.ai เปิดได้ |
+| `smoke` | ทุกรุ่น (3030 / 640 / 320) ทั้งตัวอย่างพื้นฐานและระบบเต็ม บนคอมและมือถือ: ไม่มี ERC error, ตู้ติด, สั่งงานอุปกรณ์ได้ทุกตัว, Reset แล้วกลับปกติ |
+| `panel` | หน้าตู้: Alarm, ACK, SILENCE, RESET, DRILL, ประวัติ, เมนู READ STATUS, รหัสผ่าน, Walk test, ปุ่มของ KDM-R2 (Disable/Enable จุด, BATTERY) |
+| `wiring` | ต่อสายผิดแบบต่างๆ (ไม่มี EOL, สายขาด, ช็อต, กลับขั้ว, Address ซ้ำ, แบตเตอรี่หลุด, ไฟ AC ดับ, ถอดหัว) → ERC และ Trouble ที่ตู้ และหายเองเมื่อแก้, Class A |
+| `analog` | ค่าควัน/ความร้อนขึ้นตามเวลา PREALARM ก่อน ALARM, ROR, Cooperative, หัวสกปรก, DET FAILED TEST, Beam, หัว Conventional ผ่าน FZM-1 ค้างจน Reset |
+| `flashscan` | Initialization 2.5 นาที, การรับรู้อินพุตและสั่งเอาต์พุตแบบ FlashScan / CLIP, กฎไฟ LED 30 วินาที, หน้าดูการ Poll |
+| `fm200` | Cross zone, นับถอยหลัง, Abort (ULI), ปล่อยสาร, Strobe ปิดเสียงไม่ได้, Manual release, MRD-1, กฎการต่อสาย FCM-1-REL (3030 และ 640) |
+| `actions` | ปุ่มพ่นควัน / หยุด / เป่าควันออก ในช่องคุณสมบัติ (คอม) และแถบอุปกรณ์ (มือถือ) |
+| `projects` | บันทึกงาน, เครื่องหมายยังไม่บันทึก, ย้อนกลับ/ทำซ้ำ, เปิดหน้าใหม่แล้วงานยังอยู่, ส่งออก/นำเข้าไฟล์ (ชื่อไทย), ไฟล์เสีย |
+| `downloads` | การบันทึกไฟล์ในลิงก์ claude.ai (สมาชิก, ยกเลิก, ไม่ใช่สมาชิก) และในเวอร์ชันเว็บ |
+| `phone` | หน้าจอมือถือ: แถบเมนูล่าง 5 หน้า, ไม่มีส่วนล้นจอ, ปุ่มซูม, แถบอุปกรณ์, ขนาดปุ่มหน้าตู้, หน้าต่างพอดีจอ |
+| `training` | โจทย์ฝึกติดตั้งทั้ง 7 ข้อ (เริ่ม/ออกแล้วงานเดิมกลับมา, ทำโจทย์ 1 จนผ่าน) และแบบฝึกหัดหาจุดเสีย |
+| `view3d` | มุมมอง 3D เปิดได้ (three.js ในโฟลเดอร์), ตามการจำลอง (ฮอร์น, พัดลม AHU, ถัง FM-200), ปิดด้วย Esc |
+| `offline` | `index.html` ผ่านเว็บเซิร์ฟเวอร์: Service worker เก็บไฟล์ครบ, ตัดเน็ตแล้วเปิดใหม่ได้ จำลองได้ 3D ได้; `facp-offline.html` เปิดจากเครื่องโดยไม่มีเน็ต |
+
+### ขั้นตอนเมื่อแก้แอป
+1. แก้ `fire-alarm/wiring.html` (ไฟล์หลัก)
+2. `node fire-alarm/tests/tools/sync.js` สร้าง `index.html`, `facp-offline.html` และอัปเดตชื่อแคชใน `sw.js` ให้ตรงกัน
+3. `node fire-alarm/tests/run.js` ต้องผ่านทุกชุด
+4. หน้าในลิงก์ claude.ai: `node fire-alarm/tests/tools/sync.js --artifact <ไฟล์>` แล้วเผยแพร่ไฟล์นั้นพร้อม `facp-offline.html`

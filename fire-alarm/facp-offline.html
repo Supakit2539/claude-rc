@@ -5236,10 +5236,10 @@ function render() {
   { const want = simOn && !!result.cpuPower;   // the panel only runs when AMPS-24 feeds J13
     if (want !== running) {
       running = want;
-      if (want) plog('POWER', `NFS2-3030 POWER UP · ${loopsList().length} SLC LOOP(S)`);
-      else if (simOn) { PX.events = []; PX.silenced = false; PX.drill = false; PM = null; plog('POWER', 'CPU POWER LOST'); $('testMsg').textContent = 'ตู้ดับ: CPU2-3030 ไม่มีไฟ ตรวจสาย J13 ↔ AMPS-24, ไฟ AC และแบตเตอรี่ (ERC หัวข้อ ภายในตู้)'; }
+      if (want) { PX.flash = null; PM = null; KM = null; plog('POWER', `${MD().name} POWER UP · ${loopsList().length} SLC LOOP(S)`); }   // boots to the normal screen
+      else if (simOn) { PX.events = []; PX.silenced = false; PX.drill = false; PM = null; KM = null; PX.flash = null; plog('POWER', 'CPU POWER LOST'); $('testMsg').textContent = isKdm() ? `ตู้ดับ: ${MD().cpu} ไม่มีไฟ ตรวจไฟ AC และแบตเตอรี่ (ERC หัวข้อ ภายในตู้)` : 'ตู้ดับ: CPU2-3030 ไม่มีไฟ ตรวจสาย J13 ↔ AMPS-24, ไฟ AC และแบตเตอรี่ (ERC หัวข้อ ภายในตู้)'; }
     }
-    if (simOn && !running) $('testMsg').textContent = 'เริ่มจำลองแล้วแต่ตู้ยังไม่ติด: ต่อไฟ AC 220V เข้า CPS-24E, สาย J13 ↔ AMPS-24 MAIN 24V (ดู ERC หัวข้อ ภายในตู้)';
+    if (simOn && !running) $('testMsg').textContent = isKdm() ? 'เริ่มจำลองแล้วแต่ตู้ยังไม่ติด: ต่อไฟ AC 220V และแบตเตอรี่เข้าบอร์ด ' + MD().cpu + ' (ดู ERC หัวข้อ ภายในตู้)' : 'เริ่มจำลองแล้วแต่ตู้ยังไม่ติด: ต่อไฟ AC 220V เข้า CPS-24E, สาย J13 ↔ AMPS-24 MAIN 24V (ดู ERC หัวข้อ ภายในตู้)';
     result = analyze(); }
   initTick(result);
   convTick(result);
