@@ -220,6 +220,8 @@ table.erc td.ic{width:22px;text-align:center;font-weight:700}
 .btn[disabled]{opacity:.45;cursor:default}
 .btn:focus-visible{outline:2px solid var(--sel);outline-offset:1px}
 .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.iacts{margin:2px 0 10px}
+.iacts .note{flex-basis:100%}
 .note{font-size:.76rem;color:var(--chrome-muted);margin:0}
 .dlg-b a{color:var(--info);font-weight:600;word-break:break-all}
 .pnl{background:linear-gradient(180deg,var(--enc),var(--enc-2));border-radius:6px;padding:10px;display:flex;flex-direction:column;gap:8px;color:var(--enc-fg)}
@@ -783,7 +785,7 @@ svg.board .term.snap .hit{fill:rgba(63,209,111,.28)}
     <li><b>Properties</b>: ตั้ง Loop และ Address ของอุปกรณ์ที่เลือก</li>
     <li><b>ERC</b>: ตรวจวงจรทุกครั้งที่แก้ไข ข้อความแสดงสิ่งที่ตู้จริงจะเห็น สายที่กะพริบคือจุดที่ตู้ตรวจสายขาดไม่ได้</li>
     <li><b>จำลอง</b>: กด ▶ เริ่มจำลอง (จ่ายไฟให้ตู้) สายที่มีไฟจะแสดงการไหลของกระแส</li>
-    <li><b>สั่ง Alarm ที่อุปกรณ์</b>: คลิกที่หัวตรวจจับเพื่อพ่นควัน คลิกที่แมนนวลเพื่อดึง (Flow / Tamper คลิกเพื่อให้ทำงาน) คลิกซ้ำเพื่อคืนสภาพ อุปกรณ์ที่คืนสภาพแล้วตู้ยังค้างเหตุไว้จนกว่าจะกด SYSTEM RESET ถ้ายังไม่คืนสภาพ RESET แล้วจะขึ้นใหม่</li>
+    <li><b>สั่ง Alarm ที่อุปกรณ์</b>: คลิกที่หัวตรวจจับเพื่อพ่นควัน คลิกที่แมนนวลเพื่อดึง (Flow / Tamper คลิกเพื่อให้ทำงาน) คลิกซ้ำเพื่อคืนสภาพ หรือใช้ปุ่มด้านบนของช่องคุณสมบัติ (พ่นควัน / หยุดพ่นควัน / <b>เป่าควันออก</b> = ล้างควันในหัวทันที · ถ้าไม่ได้เลือกอุปกรณ์จะมีปุ่มเป่าควันออกจากทุกหัว) อุปกรณ์ที่คืนสภาพแล้วตู้ยังค้างเหตุไว้จนกว่าจะกด SYSTEM RESET ถ้ายังไม่คืนสภาพ RESET แล้วจะขึ้นใหม่</li>
     <li><b>หน้าตู้ CPU2-3030D</b>: ฝึกตอบสนองเหมือนตู้จริง ACK/STEP รับทราบ (ไฟหยุดกะพริบ Piezo เงียบ) · SIGNAL SILENCE หยุดเสียง NAC · DRILL กดค้าง 2 วินาทีเพื่อสั่งอพยพ · SYSTEM RESET ล้างเหตุ (ถ้าต้นเหตุยังอยู่จะขึ้นใหม่) · Fire Alarm และ Supervisory ค้าง (Latching) ส่วน Trouble หายเองเมื่อแก้สายแล้ว</li>
     <li><b>ตั้งโปรแกรมที่หน้าตู้ (ตามคู่มือ NFS2-3030 Programming Manual P/N 52545:N4)</b>: Soft key ข้างจอ ซ้าย 5 ขวา 5 · กด Soft key ใดก็ได้เพื่อเปิด MAIN MENU › PROGRAM/ALTER STATUS › พิมพ์รหัส 8 หลัก (ค่าโรงงาน Master 00000000, User 11111111) › ACCEPT · เมนู PROGRAM/ALTER STATUS: ALTER STATUS MENU, AUTOPROGRAM MENU, PANEL PROGRAM MENU, POINT PROGRAM MENU, DELETE PROGRAM MENU · POINT PROGRAM: กด POINT SELECT: เลือก DETECTOR/MODULE แล้วพิมพ์ LyyDzzz (เช่น L01D004) › ACCEPT · หน้า DETECTOR POINT PROGRAMMING: TYPE:, FLASHSCAN TYPE:, POINT LABEL: (20 ตัว), EXTENDED LABEL: (12 ตัว), ZONE MAP:, MORE (หน้า 2–3: ALARM VERIFICATION, LOCAL MODE, SENSITIVITY, PREALARM, SILENCEABLE) · ACCEPT บันทึก BACK ไม่บันทึก · NEXT SEL / PREV SEL เลื่อนรายการ · AUTOPROGRAM: เลือก ALL, 1+2 … › ACCEPT › YES › หน้า CONFIRMATION › REVIEW (ADD POINT? YES/NO/EDIT, DELETE POINT?, MISMATCHED, DOUBLE ADDRESS) หรือ ACCEPT ALL · ALTER STATUS › DISABLE/ENABLE · ระหว่างโปรแกรมตู้ขึ้น Trouble "PROGRAM MODE ACTIVATED" ห้ามเข้าโปรแกรมขณะมี Alarm ที่ยังไม่ Acknowledge และถ้ามีเหตุเข้า ตู้ออกจากโปรแกรมไปหน้า EVENT COUNTS</li>
     <li><b>ย้อนกลับ / ทำซ้ำ และบันทึกงาน</b>: ↶ ย้อนกลับ (Ctrl+Z) ↷ ทำซ้ำ (Ctrl+Y) ได้ทุกการแก้ไข ทั้งเพิ่ม/ลบ/ย้ายอุปกรณ์ ต่อ/ลบสาย เปลี่ยน Address และการ์ด (สูงสุด 120 ขั้น ไม่รวมการตั้งโปรแกรมในตู้และสถานะจำลอง) · บันทึกงาน (Ctrl+S) เก็บได้หลายงานในเบราว์เซอร์ ชื่องานแสดงที่แถบบน มีจุด • เมื่อยังไม่ได้บันทึก · งานของฉัน (Ctrl+O): เปิด เปลี่ยนชื่อ ทำสำเนา ลบ ส่งออกไฟล์ · ส่งออกเป็นไฟล์ .fsim.json เพื่อเก็บหรือส่งให้คนอื่น และ เปิดไฟล์จากเครื่อง (รวมสาย อุปกรณ์ การ์ด โปรแกรมในตู้ และค่า Panel)</li>
@@ -793,7 +795,7 @@ svg.board .term.snap .hit{fill:rgba(63,209,111,.28)}
     <li><b>FlashScan / CLIP (SLC Wiring Manual 1.5, 1.9 · Programming Manual 3.3.4, ภาคผนวก F)</b>: ตั้งที่ PANEL PROGRAM › MORE › LOOP CONFIGURATION (DETECTOR POLL / MODULE POLL / RAPID POLL / BLINK MODE) · FlashScan ถามเป็นกลุ่ม พบข้อมูลใหม่จึงถามตัวนั้นตรงๆ (ตอบสนองเร็ว) · CLIP ถามทีละ Address และใช้ Address ได้แค่ 01–99 (เกินนั้นตู้แจ้ง NO ANSWER) เกิน 99 จุดตอบสนองช้า · ไฟ LED บนอุปกรณ์ตามตาราง 1.4: FlashScan ปกติกะพริบเขียว / CLIP กะพริบแดง (Control module กะพริบเขียว) · Alarm แดงค้าง · Control module ทำงานเขียวค้าง · Prealarm (FlashScan) เขียวค้าง · BLINK MODE OFF ไฟหัวและ Monitor ดับ · Walk Test แบบ FlashScan กะพริบเลข Address (37 = 3 ครั้ง เว้น 7 ครั้ง) · ทดสอบหัวเป็นระยะ ไฟเขียวค้างไม่กี่วินาที · หัวที่เพิ่ง Autoprogram เพิ่ม/เปลี่ยน หรือกลับมาจาก NO ANSWER ต้อง Initialize ~2.5 นาที (เขียวค้าง ไม่รายงานเหตุ ตู้ขึ้น SYSTEM INITIALIZATION) · เอาต์พุต (FCM-1 / FRM-1 / FCM-1-REL) ทำงานตามรอบสื่อสาร: FlashScan สั่งเป็นกลุ่มพร้อมกัน CLIP สั่งทีละ Address จึงทยอยติด · เปลี่ยนจาก FlashScan เป็น CLIP แล้วอุปกรณ์ยังกะพริบแบบ FlashScan จนกว่าจะตัดไฟลูปอย่างน้อย 30 วินาที (1.9) · FCM-1-REL ใช้ได้เฉพาะ FlashScan ตั้ง CLIP ตู้แจ้ง Trouble (1.6.2) · NFS2-640 / NFS-320 ตั้งโมดูล CLIP คู่กับหัว FlashScan ไม่ได้ (1.5.2 ใช้ได้เฉพาะ NFS2-3030) · FZM-1: ไฟ 24V แบบไม่ตัดตอน Reset ใช้ได้เฉพาะ FlashScan (FZM-1 Reset โซนเอง) ถ้าเป็น CLIP หัว Conventional จะค้าง Alarm หลัง RESET (6.1.2) · ตู้ทดสอบหัวอัตโนมัติทีละตัว หัวที่เสียขึ้น DET FAILED TEST · แท็บ "SLC Poll" แสดงการถามจริงแบบเคลื่อนไหว เวลาที่ตู้ใช้รับรู้เหตุ/สั่งเอาต์พุต และค่า Analog ที่ตู้อ่านได้ (ตัวเลขเวลาเป็นค่าสาธิต คู่มือไม่ได้ระบุ)</li>
     <li><b>เมนูที่เพิ่มครบตามคู่มือ</b>: MAIN MENU › HISTORY DISPLAY (ALL EVENTS / ALARMS / TROUBLES / SUPERVISORY / SECURITY-OTHERS / TIME-DATE INTERVAL / POINT RANGE) · PRINTER FUNCTIONS (ขึ้นเมื่อตั้ง SUPERVISION › PRINTER) พิมพ์ลงแท็บ "เครื่องพิมพ์" · EVENT COUNTS › MORE INFORMATION แสดง Custom Action Message · PANEL PROGRAM: NETWORK PARAMETERS (+IP ACCESS), NETWORK MAPPING (ต้องเปิด NETWORK DISPLAY MODE), PANEL SETTINGS 1–5 + REMINDER/REGIONAL (CHICAGO ปิดปุ่ม SILENCE/DRILL)/SCS/SOUNDER BASE/CUSTOM TONE, PRESIGNAL DELAY, LCD (ความสว่าง/BACKLIGHT มีผลกับจอ), ACS PROGRAMMING + POINT, SUPERVISION · หน้า 2: WEEKLY OCCUPANCY (ใช้เลือกค่า Sensitivity Occupied/Unoccupied), HOLIDAY, REMOTE DISPLAY, CUSTOM ACTION MESSAGE, EVENT LOGGING (บันทึก OUTPUT ON/OFF) · POINT PROGRAM: GENERAL ZONE, LOGIC ZONE / TROUBLE ZONE (สมการ AND OR NOT ONLY1 ANYX XZONE RANGE DIS PRE SUP FIRE DEL SDEL ใช้งานจริงใน CBE ใส่ใน Zone map ด้วยการพิมพ์ L/T นำหน้า เช่น L1 = ZL1), RELEASE ZONE, ACS BOARD, DAA/DVC · ALTER STATUS: CLEAR HISTORY (ALARM/EVENT/ALL), WIRELESS, FAAST (ไม่มีอุปกรณ์ในจำลอง) · กด LAMP TEST ค้างเกิน 5 วินาทีดู VERSION</li>
     <li><b>การต่อสาย SLC ตามคู่มือ (3.3.4 และภาคผนวก H)</b>: LOOP CONFIGURATION › WIRING CLASS ใช้ตรวจสายจริง · Class A สายขาดฝั่ง + ขึ้น CLASS A POS LOOP n ฝั่ง − ขึ้น CLASS A NEG LOOP n ตู้จ่ายสัญญาณทั้งสองปลายอุปกรณ์จึงยังทำงาน และ Trouble ค้างจนแก้สายแล้วกด RESET · ช็อตบน Class A ขึ้น CLASS A SHORT LOOP n · ตั้ง Class A แต่ต่อแบบ Class B ตู้แจ้ง Trouble · INSTALLED: NO ตู้ไม่สแกนลูปนั้น · ชื่อ Trouble อื่นตามภาคผนวก H: BATTERY, ANNUN n NO ANSWER, NO DEV. INST ON L1, MAN EVAC INITIATED, BUZZER OFF-LINE</li>
-    <li><b>ค่าควัน/ความร้อนแบบ Analog (ภาคผนวก D)</b>: เลือกหัว Addressable แล้วเลื่อนแถบ "ระดับควัน" ในแผง Properties (หัวควัน %/ft, หัวความร้อน °C, Beam % บังลำแสง) · ตู้เทียบกับค่าที่ตั้งใน SENSITIVITY: Alarm AL:1–9 และ Prealarm PA:0–9 (PA:0 = ปิด, PA:1 = AUTO) ค่าโรงงาน Photo AL:8 = 2.12%/ft, PA:8 = 1.33%/ft · เกิน Prealarm แต่ยังไม่ถึง Alarm ขึ้น PREALARM: ALERT หายเองเมื่อควันลด / ACTION ค้างจน RESET และสั่งโซนในช่องที่ 10 ของ Zone map · แถบ "ฝุ่นสะสม" ≥92% ขึ้น MAINTENANCE REQ, 100% MAINT URGENT, ≤5% LOW THRESHOLD · READ STATUS แสดง VALUES % OF ALARM / PREALARM, ACTION/STATUS, PEAKS, VERIFY COUNT · <b>คลิกที่หัว = เริ่ม/หยุดพ่นควัน (หรือเป่าลมร้อน)</b>: ค่าค่อยๆ ขึ้นตามเวลาจริง ตู้อ่านผ่าน FlashScan และกรองสัญญาณ (Smoothing D.2.1) จึงขึ้น PREALARM ก่อน ALARM · หยุดพ่นแล้วควันค่อยๆ จาง หัวความร้อนเย็นช้า ถ้ากด RESET ตอนค่ายังสูงตู้จะ Alarm ซ้ำ · Type HEAT(ROR) แจ้ง Alarm เมื่ออุณหภูมิขึ้นเร็วเกิน 8.3°C/นาที (FST-951R) · ตั้ง MULTI-DETECTOR แล้วหัวใช้ค่าของหัวข้างเคียงช่วยตัดสิน (Cooperative D.2.5 แบบจำลอง: ควันเท่ากันทุกหัว ไวขึ้นเกือบ 2 เท่า) · ช่องคุณสมบัติ: ปิด "ค่อยๆ ขึ้นลงตามเวลาจริง" ได้ (ค่าเปลี่ยนทันที) · จำลองห้องตรวจจับเสีย (ตู้พบตอนทดสอบหัว DET FAILED TEST) · Beam: สิ่งของบังลำแสง = BEAM BLOCKED เป็น Trouble ไม่ใช่ Alarm · หัวควัน Conventional ค้าง Alarm (LED แดงค้าง) แม้ควันหมดแล้ว จนกด RESET ให้ FZM-1 ตัดไฟโซน (time constant ของควัน/ความร้อนเป็นค่าสาธิต)</li>
+    <li><b>ค่าควัน/ความร้อนแบบ Analog (ภาคผนวก D)</b>: เลือกหัว Addressable แล้วเลื่อนแถบ "ระดับควัน" ในแผง Properties (หัวควัน %/ft, หัวความร้อน °C, Beam % บังลำแสง) · ตู้เทียบกับค่าที่ตั้งใน SENSITIVITY: Alarm AL:1–9 และ Prealarm PA:0–9 (PA:0 = ปิด, PA:1 = AUTO) ค่าโรงงาน Photo AL:8 = 2.12%/ft, PA:8 = 1.33%/ft · เกิน Prealarm แต่ยังไม่ถึง Alarm ขึ้น PREALARM: ALERT หายเองเมื่อควันลด / ACTION ค้างจน RESET และสั่งโซนในช่องที่ 10 ของ Zone map · แถบ "ฝุ่นสะสม" ≥92% ขึ้น MAINTENANCE REQ, 100% MAINT URGENT, ≤5% LOW THRESHOLD · READ STATUS แสดง VALUES % OF ALARM / PREALARM, ACTION/STATUS, PEAKS, VERIFY COUNT · <b>คลิกที่หัว (หรือปุ่มในช่องคุณสมบัติ) = เริ่ม/หยุดพ่นควัน (หรือเป่าลมร้อน)</b> · ปุ่ม <b>เป่าควันออก / ทำให้เย็นทันที</b> ล้างหัวทันทีเหมือนใช้ลมเป่าที่หน้างาน: ค่าค่อยๆ ขึ้นตามเวลาจริง ตู้อ่านผ่าน FlashScan และกรองสัญญาณ (Smoothing D.2.1) จึงขึ้น PREALARM ก่อน ALARM · หยุดพ่นแล้วควันค่อยๆ จาง หัวความร้อนเย็นช้า ถ้ากด RESET ตอนค่ายังสูงตู้จะ Alarm ซ้ำ · Type HEAT(ROR) แจ้ง Alarm เมื่ออุณหภูมิขึ้นเร็วเกิน 8.3°C/นาที (FST-951R) · ตั้ง MULTI-DETECTOR แล้วหัวใช้ค่าของหัวข้างเคียงช่วยตัดสิน (Cooperative D.2.5 แบบจำลอง: ควันเท่ากันทุกหัว ไวขึ้นเกือบ 2 เท่า) · ช่องคุณสมบัติ: ปิด "ค่อยๆ ขึ้นลงตามเวลาจริง" ได้ (ค่าเปลี่ยนทันที) · จำลองห้องตรวจจับเสีย (ตู้พบตอนทดสอบหัว DET FAILED TEST) · Beam: สิ่งของบังลำแสง = BEAM BLOCKED เป็น Trouble ไม่ใช่ Alarm · หัวควัน Conventional ค้าง Alarm (LED แดงค้าง) แม้ควันหมดแล้ว จนกด RESET ให้ FZM-1 ตัดไฟโซน (time constant ของควัน/ความร้อนเป็นค่าสาธิต)</li>
     <li><b>CBE / Zone (ภาคผนวก E)</b>: อุปกรณ์ตรวจจับมี Zone map ค่าเริ่ม Z0yy ตามลูป · Control/Relay module ค่าเริ่ม Z000 (General alarm = ทุก Fire alarm) · เอาต์พุตทำงานเมื่อโซนใน Zone map ของมัน Active · หน้า MODULE POINT PROGRAMMING (2) ของ Control module: LOCAL MODE, ZONE MAP, WALK TEST, SWITCH INHIBIT, SILENCEABLE (NO = ไม่ดับเมื่อกด SIGNAL SILENCE) · Disable ทั้งโซน: ALTER STATUS › DISABLE/ENABLE › พิมพ์ Zyyy (ห้าม Z000)</li>
     <li><b>PANEL PROGRAM MENU</b>: PANEL SETTINGS (LOCAL CONTROL = NO ปิดปุ่ม ACK/SILENCE/RESET/DRILL และ Piezo · PIEZO ON/OFF) · PANEL TIMERS (VERIFY TIME 0–240 วินาที, SILENCE INHIBIT 0–5 นาที, AUTO SILENCE 10/15/20 นาที, VERIFY=PREALARM) · MORE › หน้า 2: PASSWORD CHANGE (เฉพาะ Master: เปลี่ยน Master และ User 1–9 พร้อม REFERENCE และ MODE: PROGRAM/ALTER STATUS, ALTER STATUS, NONE) · LOOP CONFIGURATION (INSTALLED, DETECTOR/MODULE POLL, RAPID POLL, WIRING CLASS, BLINK MODE)</li>
     <li><b>ALTER STATUS</b>: WALK TEST (BASIC/ADVANCED, PARAMETER LOOPS/PANEL/DEVICES/ZONE › START TEST › ทดสอบอุปกรณ์จะถูกบันทึกเป็น TEST ในประวัติ เอาต์พุตที่ตั้ง WALK TEST: ON และ NAC ดัง 4 วินาที · Advanced ค้างจนกด NEXT TEST · ABORT จบ · หมดเวลา 1 ชั่วโมง · เริ่มไม่ได้ถ้ามีเหตุ Active) · CHANGE TIME/DATE (พิมพ์ HHMM A/P MMDDYY เช่น 0822A011526) · MORE › CONTROL ON/OFF (FORCE ON/OFF ของ Control/Relay module · SWITCH INHIBIT ห้ามสั่ง · SYSTEM RESET คืนเป็น AUTOMATIC) · Alarm Verification: หัวที่ตั้ง ON จะแจ้ง Alarm เมื่อยังมีควันครบ VERIFY TIME หรือมี Alarm อื่นอยู่แล้ว · System trouble ตามภาคผนวก H: PROG MODE ACTIVATED, BASIC WALK TEST, ADV WALK TEST</li>
@@ -1570,7 +1572,7 @@ function drawPart(p) {
     const det = ty.cat === 'det';
     el('text', {class:'actlbl', x:8, y:det ? (VIEW === 'real' ? 120 : 90) : (VIEW === 'real' ? ty.h + 13 : ty.h - 6), 'text-anchor':'start', id:'act-' + p.id}, g).textContent = p.act ? (det ? (isHeat(p) ? 'HEAT!' : 'SMOKE!') : ACTLBL[p.t]) : '';
     const hot = det ? el('circle', {class:'hot', cx:p.t === 'beam' ? 111 : ty.w / 2, cy:p.t === 'beam' ? 69 : 64, r:p.t === 'beam' ? 22 : 26, 'data-trig':p.id}, g) : el('rect', {class:'hot', x:56, y:26, width:68, height:44, rx:4, 'data-trig':p.id}, g);
-    el('title', {}, hot).textContent = p.t === 'beam' ? 'คลิกเพื่อปล่อยควันขวางลำแสง / คลิกอีกครั้งเพื่อไล่ควันออก' : det ? (isHeat(p) ? 'คลิกเพื่อให้ความร้อนกับหัว / คลิกอีกครั้งเพื่อให้หัวเย็นลง' : 'คลิกเพื่อพ่นควันเข้าหัว / คลิกอีกครั้งเพื่อไล่ควันออก') : p.t === 'pull' || p.t === 'apull' ? 'คลิกเพื่อดึงแมนนวล / คลิกอีกครั้งเพื่อใช้กุญแจรีเซ็ต' : 'คลิกเพื่อสั่งสวิตช์ทำงาน / คลิกอีกครั้งเพื่อคืนสภาพ';
+    el('title', {}, hot).textContent = p.t === 'beam' ? 'คลิกเพื่อปล่อยควันขวางลำแสง / คลิกอีกครั้งเพื่อหยุดปล่อยควัน · ไล่ควันทันทีได้ที่ปุ่มในช่องคุณสมบัติ' : det ? (isHeat(p) ? 'คลิกเพื่อให้ความร้อนกับหัว / คลิกอีกครั้งเพื่อหยุด · ทำให้เย็นทันทีได้ที่ปุ่มในช่องคุณสมบัติ' : 'คลิกเพื่อพ่นควันเข้าหัว / คลิกอีกครั้งเพื่อหยุดพ่น · ล้างควันทันทีได้ที่ปุ่ม เป่าควันออก ในช่องคุณสมบัติ') : p.t === 'pull' || p.t === 'apull' ? 'คลิกเพื่อดึงแมนนวล / คลิกอีกครั้งเพื่อใช้กุญแจรีเซ็ต' : 'คลิกเพื่อสั่งสวิตช์ทำงาน / คลิกอีกครั้งเพื่อคืนสภาพ';
   }
 }
 function drawIcon(p, ty, g) {
@@ -2496,7 +2498,8 @@ function renderWireInsp(w) {
     <span></span><span class="note">สายเส้นนี้ ${wOhm(w).toFixed(2)} Ω ต่อเส้น</span></div>
     <div class="row"><button class="btn" type="button" id="iWAll">ใช้ขนาดและชนิดนี้กับทุกเส้น</button></div>`;
 }
-function renderInsp() {
+function renderInsp() { renderInsp0(); inspActs(); }
+function renderInsp0() {
   { const w = !selP && wires.find(x => x.id === selW); if (w && TERM[w.a] && TERM[w.b]) { renderWireInsp(w); return; } }
   const p = byId(selP);
   if (!p) { $('insp').innerHTML = '<p>คลิกอุปกรณ์บนแผ่นงานเพื่อดูวิธีต่อ ตั้ง Loop และ Address หรือลบอุปกรณ์</p>'; return; }
@@ -2583,6 +2586,9 @@ $('insp').addEventListener('input', ev => {
   $('iTitle').textContent = `${refdes(p)} · ${label(p)}`;
 });
 $('insp').addEventListener('click', ev => {
+  if (ev.target.id === 'iAct') { triggerDevice(selP); inspActs(); return; }
+  if (ev.target.id === 'iPurge') { purgeDevice(selP); return; }
+  if (ev.target.id === 'iPurgeAll') { purgeAll(); return; }
   if (ev.target.id === 'iWireIn') { wireInternal(); changed({keepInsp:true}); hint('ต่อสายภายในตู้ครบแล้ว: J13 ↔ AMPS-24, สายแพ J7 → J1 → J3 → J1, ไฟ AC L N G'); return; }
   if (ev.target.id === 'iUnwireIn') { const n = unwireInternal(); changed({keepInsp:true}); hint(`ถอดสายภายในตู้ ${n} เส้น ลองต่อเองตามคู่มือ: J13 ↔ MAIN 24V, J7 → J1 (Data in), J3 → J1 ตัวถัดไป, AC L/N/G → CPS-24E`); return; }
   if (ev.target.id === 'iWAll') { const w = wires.find(x => x.id === selW); if (!w) return; wires.forEach(x => { x.awg = wAwg(w); x.kind = w.kind || 'tup'; }); save(); render(); hint(`ตั้งทุกเส้นเป็น ${wAwg(w)} AWG · ${WKIND[w.kind || 'tup']}`); return; }
@@ -3746,6 +3752,7 @@ function anLabel(p) {   // 2D label under an analog detector: rising / falling r
 let anLast = 0, anRend = 0;
 setInterval(() => {
   const now = performance.now(), dt = anLast ? Math.min(1, (now - anLast) / 1000) : 0.25; anLast = now;
+  inspActs();
   if (!simOn || !SIMR_REAL || !parts.some(isAnalog)) return;
   const sig = () => { analogTick(); return parts.filter(isAnalog).map(p => (p.act ? 2 : 0) + (paOver(p) ? 1 : 0)).join(''); };
   const before = sig();
@@ -5333,16 +5340,62 @@ function setMV(v) {
 const mBtn = (txt, fn, cls = '') => { const b = document.createElement('button'); b.type = 'button'; b.textContent = txt; if (cls) b.className = cls; b.addEventListener('click', fn); return b; };
 function actLabel(p) {
   const ty = T(p); if (!ty) return null;
-  if (ty.cat === 'det' && ty.role !== 'refl') return p.act ? (isHeat(p) ? 'ทำให้เย็น' : 'ไล่ควัน') : (isHeat(p) ? 'ให้ความร้อน' : 'พ่นควัน');
+  if (ty.cat === 'det' && ty.role !== 'refl') {   // the label says what the button does: triggerDevice toggles the smoke can (realistic analog, 2-wire) or the alarm (instant mode)
+    const heat = isHeat(p);
+    if ((isAnalog(p) && SIMR_REAL) || p.t === 'conv') return p.src ? (heat ? 'หยุดให้ความร้อน' : p.t === 'beam' ? 'หยุดปล่อยควัน' : 'หยุดพ่นควัน') : (heat ? 'ให้ความร้อน' : p.t === 'beam' ? 'ปล่อยควัน' : 'พ่นควัน');
+    return p.src || p.act ? (heat ? 'ทำให้เย็น' : 'ไล่ควัน') : (heat ? 'ให้ความร้อน' : 'พ่นควัน');
+  }
   if (p.t === 'pull' || p.t === 'apull') return p.act ? 'รีเซ็ตแมนนวล' : 'ดึงแมนนวล';
   if (p.t === 'mrd') return p.act ? 'บิดกลับ NORMAL' : 'บิดเป็น DISCONNECT';
   if (ty.role === 'contact') return p.act ? 'คืนสภาพ' : 'สั่งทำงาน';
   return null;
 }
+// clear a detector at once, as a technician blows the test smoke out of the chamber (or cools the heat sensor) on site
+function canPurge(p) {
+  if (!p) return false;
+  if (isAnalog(p)) { const S = sensTab(p), b = S.base + S.step / 2; return !!p.src || (p.man != null && p.man > b) || (p.raw != null && p.raw > b); }   // the chamber, not the panel's filtered reading
+  return p.t === 'conv' && !!p.src;
+}
+const purgeLabel = p => isHeat(p) ? 'ทำให้เย็นทันที' : p.t === 'beam' ? 'ไล่ควันออกทันที' : 'เป่าควันออก';
+function purgeCore(p) {
+  if (isAnalog(p)) { p.src = false; p.man = null; p.raw = sensTab(p).base; p.rate = 0; p.ror = false; }
+  else { p.src = false; p.act = !!p.latch; }
+  plog('INFO', `${refdes(p)} ${isHeat(p) ? 'COOLED DOWN' : 'SMOKE CLEARED'} (FIELD)`);
+}
+function purgeDone() { if (!SIMR_REAL || !simOn) analogStep(Infinity); analogTick(); save(); drawAll(); render(); renderInsp(); }
+function purgeDevice(id) {
+  const p = byId(id); if (!p) return;
+  if (!canPurge(p)) { hint(`${refdes(p)} ไม่มี${isHeat(p) ? 'ความร้อน' : 'ควัน'}ค้างอยู่`); return; }
+  purgeCore(p); purgeDone();
+  const latched = PX.events.some(e => e.src === p.id), slow = SIMR_REAL && simOn;
+  hint(p.t === 'conv' && p.latch ? `เป่าควันออกจาก ${refdes(p)} แล้ว แต่หัว Conventional ยังค้าง Alarm (LED แดงค้าง) จนกว่าไฟโซนจะถูกตัด → กด SYSTEM RESET ที่หน้าตู้`
+    : `${refdes(p)} ${isHeat(p) ? 'เย็นลงแล้ว' : p.t === 'beam' ? 'ไม่มีควันขวางลำแสงแล้ว' : 'ไม่มีควันในห้องตรวจจับแล้ว'}${slow ? ' ค่าที่ตู้อ่านได้จะลดลงเป็นปกติภายในไม่กี่วินาที (ตู้กรองสัญญาณ)' : ''}${latched ? ' · ตู้ยังค้างเหตุไว้ (Latching) กด SYSTEM RESET ที่หน้าตู้' : ''}`);
+}
+function purgeAll() {
+  const ps = parts.filter(canPurge); if (!ps.length) { hint('ไม่มีหัวที่มีควันหรือความร้อนค้างอยู่'); return; }
+  ps.forEach(purgeCore); purgeDone();
+  hint(`เป่าควัน/ความร้อนออกจาก ${ps.length} หัวแล้ว (${ps.map(refdes).join(', ')})${PX.events.length ? ' · ตู้ยังค้างเหตุไว้ กด SYSTEM RESET ที่หน้าตู้' : ''}`);
+}
+// action buttons at the top of the properties panel: the computer layout has no per-device bar like the phone layout
+function inspActs() {
+  let html = '', p = null;
+  try {
+    p = selP ? byId(selP) : null;
+    const wireSel = !p && selW != null && wires.some(w => w.id === selW);
+    if (p && p.t !== 'facp') { const a = actLabel(p); if (a) html = `<button class="btn pri" type="button" id="iAct">${a}</button>${canPurge(p) ? `<button class="btn" type="button" id="iPurge">${purgeLabel(p)}</button>` : ''}${simOn ? '' : '<span class="note">กด ▶ เริ่มจำลอง (จ่ายไฟให้ตู้) ก่อน จึงจะสั่งงานอุปกรณ์ได้</span>'}`; }
+    else if (!wireSel) { const n = parts.filter(canPurge).length; if (n) html = `<button class="btn" type="button" id="iPurgeAll">เป่าควัน/ความร้อนออกจากทุกหัว (${n} หัว)</button>`; }
+  } catch (e) { return; }   // during start-up, before the simulator state exists
+  const box = $('insp'); if (!box) return;
+  let el = $('iActs');
+  if (!html) { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement('div'); el.id = 'iActs'; el.className = 'row iacts'; const h = box.querySelector('h3'); if (h && p) h.after(el); else box.append(el); }
+  if (el.dataset.h !== html) { el.innerHTML = html; el.dataset.h = html; }
+}
 function mobSelButtons(p, m) {
   const tag = document.createElement('b'); tag.textContent = refdes(p); m.append(tag);
   const a = p.t !== 'facp' && actLabel(p);
   if (a) m.append(mBtn(a, () => triggerDevice(p.id), 'act'));
+  if (a && canPurge(p)) m.append(mBtn(purgeLabel(p), () => purgeDevice(p.id)));
   m.append(mBtn(p.t === 'facp' ? 'สายภายในตู้ ›' : 'ตั้งค่า ›', () => setMV('props')));
   if (p.t !== 'facp') { m.append(mBtn('ลบ', () => modal('ลบอุปกรณ์', `<p>ลบ ${refdes(p)} และสายที่ต่ออยู่? (กด ↶ เพื่อย้อนกลับได้)</p>`, [['ยกเลิก', ''], ['ลบ', 'dng', () => { selP = p.id; delPart(); }]]), 'del')); [['◀', -1, 0], ['▲', 0, -1], ['▼', 0, 1], ['▶', 1, 0]].forEach(([t, dx, dy]) => m.append(mBtn(t, () => nudge(dx, dy), 'nud'))); }
 }
